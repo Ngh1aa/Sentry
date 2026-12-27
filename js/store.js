@@ -49,7 +49,7 @@
     data.alerts.forEach(alert => { alert.assignee = alert.assignee || null; });
     data.rulesInventory.forEach(rule => { rule.lastTest = null; });
     return {
-      version: 1,
+      version: 2,
       seededAt: new Date().toISOString(),
       alerts: data.alerts,
       auditLog: data.auditLog,
@@ -65,7 +65,7 @@
     if (raw) {
       try {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.version === 1 && Array.isArray(parsed.alerts)) return parsed;
+        if (parsed && parsed.version === 2 && Array.isArray(parsed.alerts)) return parsed;
       } catch (error) { /* corrupted state falls back to seed */ }
     }
     const fresh = seed();

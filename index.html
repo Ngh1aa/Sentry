@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,59 +7,93 @@
   <meta name="description" content="Real-time fraud review console for digital wallets and payment gateways: risk breakdowns, spend velocity, login distance, device checks, and auditable decisions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/secondary.css">
   <link rel="stylesheet" href="css/motion.css?v=20260917-1">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23322761'><path d='M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4zm0 2.18l7 3.12v4.7c0 4.58-3.15 8.87-7 9.94-3.85-1.07-7-5.36-7-9.94V7.3l7-3.12z'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23066d5e'><path d='M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4zm0 2.18l7 3.12v4.7c0 4.58-3.15 8.87-7 9.94-3.85-1.07-7-5.36-7-9.94V7.3l7-3.12z'/></svg>">
 </head>
 <body>
 
-  <!-- Top Navigation Strip -->
+  <!-- Left Navigation Sidebar (Desktop App Shell per uiux-ai-workspace) -->
   <header class="sentry-top-bar">
     <div class="brand-section">
       <div class="brand-mark">
-        <svg class="brand-shield-svg sentry-icon sentry-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <path d="M12 8v4"/>
-          <path d="M12 16h.01"/>
-        </svg>
-        <span class="brand-name">SENTRY</span>
-        <span class="console-label">Payment &amp; Wallet Risk Operations</span>
+        <div class="brand-emblem" aria-hidden="true">
+          <svg class="brand-shield-svg sentry-icon sentry-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+        </div>
+        <div class="brand-text-stack">
+          <span class="brand-name">SENTRY</span>
+          <span class="console-label">Payment &amp; Wallet Risk</span>
+        </div>
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
+    <!-- Primary Vertical Navigation -->
     <nav class="nav-tabs-group" aria-label="Operations Navigation">
+      <div class="nav-group-label">WORKSPACE</div>
       <button class="nav-tab active" data-view="queue">
-        <span class="tab-idx">1</span> Alert Queue
+        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="nav-tab-label">Alert Queue</span>
+        <span class="tab-idx">1</span>
       </button>
       <button class="nav-tab" data-view="cases">
-        <span class="tab-idx">2</span> Cases
+        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="nav-tab-label">Cases</span>
+        <span class="tab-idx">2</span>
       </button>
       <button class="nav-tab" data-view="rules">
-        <span class="tab-idx">3</span> Rules Engine
+        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span class="nav-tab-label">Rules Engine</span>
+        <span class="tab-idx">3</span>
       </button>
       <button class="nav-tab" data-view="customers">
-        <span class="tab-idx">4</span> Customers
+        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="nav-tab-label">Customers</span>
+        <span class="tab-idx">4</span>
       </button>
+      <div class="nav-group-label">INSIGHTS</div>
       <button class="nav-tab" data-view="analytics">
-        <span class="tab-idx">5</span> Analytics
+        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="nav-tab-label">Analytics</span>
+        <span class="tab-idx">5</span>
       </button>
       <button class="nav-tab" data-view="audit">
-        <span class="tab-idx">6</span> Audit Log
+        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="nav-tab-label">Audit Log</span>
+        <span class="tab-idx">6</span>
       </button>
     </nav>
 
-    <!-- Header Right -->
+    <!-- Sidebar Footer: Live Status, Theme Toggle, Analyst Account -->
     <div class="header-right">
-      <div class="shift-status-pill">
-        <span class="shift-status-dot"></span>
-        <span>Payments Risk Desk</span>
+      <div class="sidebar-status-row">
+        <div class="shift-status-pill">
+          <span class="shift-status-dot"></span>
+          <span>Payments Risk Desk</span>
+        </div>
+        <div class="system-status-indicator" title="Payment Gateway Risk Engine Active">
+          <span class="pulse-dot"></span>
+          <span>Live</span>
+        </div>
       </div>
+
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-pressed="false">
+        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <span id="themeToggleLabel">Dark mode</span>
+      </button>
+
       <div class="account-menu">
         <button type="button" class="analyst-badge" id="accountMenuButton" aria-haspopup="true" aria-expanded="false" aria-controls="accountMenuPanel">
           <span class="analyst-avatar" aria-hidden="true">HC</span>
-          <span>Hannah Cole (Risk Lead)</span>
+          <span class="analyst-info">
+            <span class="analyst-name">Hannah Cole</span>
+            <span class="analyst-role">Payment Risk Lead</span>
+          </span>
         </button>
         <div class="account-menu-panel" id="accountMenuPanel" role="group" aria-label="Account" hidden>
           <div class="account-menu-name">Hannah Cole</div>
@@ -68,63 +102,62 @@
           <button type="button" class="account-menu-action" id="signOutButton">Sign out</button>
         </div>
       </div>
-      <div class="system-status-indicator" title="Payment Gateway Risk Engine Active">
-        <span class="pulse-dot"></span>
-        <span>Live</span>
-      </div>
     </div>
   </header>
 
-  <!-- Sub-Header KPI Ticker -->
+  <!-- Editorial Top Context Bar -->
   <aside class="sentry-kpi-strip" aria-label="Shift overview">
     <div class="kpi-block">
       <span class="kpi-lbl">Queue Workload:</span>
       <span class="kpi-val text-danger" id="kpiOpenAlerts">3 Pending Reviews</span>
     </div>
+    <div class="kpi-divider" aria-hidden="true"></div>
     <div class="kpi-block">
       <span class="kpi-lbl">Review SLA:</span>
-      <span class="kpi-val">15 min (High) / 60 min (Standard)</span>
+      <span class="kpi-val">15m High · 60m Standard</span>
     </div>
+    <div class="kpi-divider" aria-hidden="true"></div>
     <div class="kpi-block">
-      <span class="kpi-lbl">Verification Channels:</span>
-      <span class="kpi-val">In-App Biometric, SMS OTP</span>
+      <span class="kpi-lbl">Step-up:</span>
+      <span class="kpi-val">Biometric · SMS OTP</span>
     </div>
+    <div class="kpi-divider" aria-hidden="true"></div>
     <div class="kpi-block">
-      <span class="kpi-lbl">Auto-Hold Threshold:</span>
-      <span class="kpi-val">Score 75+</span>
+      <span class="kpi-lbl">Auto-Hold:</span>
+      <span class="kpi-val mono">Score 75+</span>
     </div>
   </aside>
 
-  <!-- Main View Router -->
+  <!-- Main Workspace -->
   <main>
 
-    <!-- HERO SCREEN: Split Investigation Workspace -->
+    <!-- VIEW 1: ALERT QUEUE — Master-Detail Clearing Dossier -->
     <section class="console-view active" id="view-queue">
       <div class="split-workspace-layout">
 
-        <!-- Left Rail: Alert Queue (300px) -->
+        <!-- Column 1: Review Queue Rail -->
         <aside class="split-queue-rail" aria-label="Investigation Queue">
           <div class="queue-header-box">
             <div class="queue-title-row">
               <span class="queue-title">Review Queue</span>
               <span class="queue-count-pill" id="queueCountBadge">4 Alerts</span>
             </div>
-            <input type="text" class="queue-search-input" id="alertSearchInput" placeholder="Search customer, alert ID, merchant, or IP...">
+            <input type="text" class="queue-search-input" id="alertSearchInput" placeholder="Search customer, ID, merchant, IP...">
             <div class="filter-buttons-row">
               <button class="filter-btn active" data-filter="ALL">All</button>
               <button class="filter-btn" data-filter="HIGH_RISK">High Risk</button>
-              <button class="filter-btn" data-filter="RULE_CONFLICT">Rule Conflicts</button>
+              <button class="filter-btn" data-filter="RULE_CONFLICT">Conflicts</button>
               <button class="filter-btn" data-filter="NEEDS_VERIFICATION">Verify</button>
               <button class="filter-btn" data-filter="FROZEN">Frozen</button>
               <button class="filter-btn" data-filter="RESOLVED">Resolved</button>
             </div>
             <div class="queue-tools-row">
               <button type="button" class="queue-tool-btn" id="queueSelectToggle" aria-pressed="false">Select alerts</button>
-              <button type="button" class="queue-tool-btn" id="queueRefresh">Refresh queue</button>
+              <button type="button" class="queue-tool-btn" id="queueRefresh">Refresh</button>
             </div>
             <div class="queue-bulk-bar" id="queueBulkBar" hidden>
               <div class="queue-bulk-count" id="queueBulkCount" role="status" aria-live="polite">0 selected</div>
-              <input type="text" class="queue-bulk-input" id="queueBulkRationale" aria-label="Bulk rationale" placeholder="Reason for this bulk action (min 20 chars)">
+              <input type="text" class="queue-bulk-input" id="queueBulkRationale" aria-label="Bulk rationale" placeholder="Reason for bulk action (min 20 chars)">
               <div class="queue-bulk-actions">
                 <button type="button" class="queue-tool-btn" data-bulk-action="assign">Assign to me</button>
                 <button type="button" class="queue-tool-btn" data-bulk-action="case">Create case</button>
@@ -140,168 +173,183 @@
           </div>
         </aside>
 
-        <!-- Center Canvas: Evidence Workspace (1fr) -->
+        <!-- Column 2: Unified Payment Clearing Dossier (Single Sheet with Dashed Dividers) -->
         <section class="split-evidence-canvas" aria-label="Transaction Evidence Workspace">
+          <article class="clearing-dossier">
 
-          <!-- Alert Summary Header Strip -->
-          <div class="evidence-header-strip">
-            <div class="evidence-header-left">
-              <span class="evidence-header-id mono" id="evidenceAlertId">ALT-8921</span>
-              <span class="evidence-header-case mono" id="evidenceCaseId">CASE-4401</span>
-              <span class="badge-status badge-danger" id="evidenceStateBadge">HIGH RISK</span>
-              <span class="evidence-cust-pill mono" id="evidenceCustomerInfo"></span>
+            <!-- Dossier Meta Strip -->
+            <div class="evidence-header-strip">
+              <div class="evidence-header-left">
+                <span class="evidence-header-id mono" id="evidenceAlertId">ALT-8921</span>
+                <span class="evidence-header-case mono" id="evidenceCaseId">CASE-4401</span>
+                <span class="badge-status badge-danger" id="evidenceStateBadge">HIGH RISK</span>
+                <span class="evidence-header-time mono" id="evidenceTimestamp">Today 01:14 UTC (6m ago)</span>
+              </div>
+              <div class="evidence-header-actions">
+                <span class="evidence-assignee" id="evidenceAssignee">Unassigned</span>
+                <button type="button" class="queue-tool-btn" id="btnAssignAlert">Assign to me</button>
+                <button type="button" class="queue-tool-btn" id="btnAlertCase">Open case</button>
+              </div>
             </div>
-            <div class="evidence-header-time mono" id="evidenceTimestamp">Today 01:14 UTC (6m ago)</div>
-            <div class="evidence-header-actions">
-              <span class="evidence-assignee" id="evidenceAssignee">Unassigned</span>
-              <button type="button" class="queue-tool-btn" id="btnAssignAlert">Assign to me</button>
-              <button type="button" class="queue-tool-btn" id="btnAlertCase">Open case</button>
-            </div>
-          </div>
 
-          <!-- TOP ROW: 3 Visual Widgets (Risk Score | Velocity Chart | Payment Method) -->
-          <div class="visual-top-row">
+            <!-- BAND 1: Editorial Dossier Hero (Customer + Amount + Inline Risk Breakdown) -->
+            <div class="dossier-hero-band">
+              <div class="dossier-hero-identity">
+                <div class="dossier-kicker" id="dossierTxType">INSTANT BANK PAYOUT</div>
+                <div class="dossier-headline-row">
+                  <h1 class="dossier-customer-heading" id="dossierCustomerTitle">Rachel Kim</h1>
+                  <span class="dossier-amount-figure" id="dossierAmountTitle">$4,850.00</span>
+                </div>
+                <div class="dossier-merchant-line" id="dossierMerchantSub">FastPay External Payout ••7741 · Seattle, US</div>
+                <div class="evidence-cust-pill" id="evidenceCustomerInfo"></div>
+              </div>
 
-            <!-- 1. Risk Score Breakdown -->
-            <div class="diagram-card donut-risk-card">
-              <div class="diagram-card-title">RISK SCORE BREAKDOWN</div>
-              <div class="donut-card-body">
+              <div class="dossier-risk-summary">
                 <div id="radialRiskGauge" class="donut-container"></div>
                 <div class="donut-legend-column" id="riskSpectrumBreakdown"></div>
               </div>
             </div>
 
-            <!-- 2. Spend Velocity Chart -->
-            <div class="diagram-card velocity-chart-card">
-              <div class="diagram-card-title-row">
-                <span class="diagram-card-title">SPEND VELOCITY VS. NORMAL</span>
-                <span class="chart-tag mono" id="velocityCardSubtitle">10m Window</span>
+            <!-- BAND 2: Spend Velocity & Payment Instrument (Asymmetric 7/5 Split) -->
+            <div class="dossier-band dossier-band-split-wide">
+              <div class="ledger-section">
+                <div class="ledger-section-head">
+                  <span class="diagram-card-title">SPEND VELOCITY VS. NORMAL</span>
+                  <span class="chart-tag mono" id="velocityCardSubtitle">INSTANT CASH-OUT SPIKE</span>
+                </div>
+                <div id="velocitySplineChart" class="spline-chart-container"></div>
               </div>
-              <div id="velocitySplineChart" class="spline-chart-container"></div>
-            </div>
 
-            <!-- 3. Payment Method Widget -->
-            <div class="diagram-card virtual-card-card">
-              <div class="diagram-card-title">CARD &amp; WALLET INSTRUMENT</div>
-              <div id="virtualCardContainer" class="virtual-card-wrapper"></div>
-            </div>
-
-          </div>
-
-          <!-- MIDDLE ROW: Location & Login Distance | Device & Network Check -->
-          <div class="visual-mid-row">
-
-            <!-- Location & Login Distance -->
-            <div class="diagram-card geo-hop-card">
-              <div class="diagram-card-title">LOCATION &amp; LOGIN DISTANCE</div>
-              <div id="geoHopDiagramContainer"></div>
-            </div>
-
-            <!-- Device & Network Check -->
-            <div class="diagram-card device-authenticity-card">
-              <div class="diagram-card-title">DEVICE &amp; NETWORK CHECK</div>
-              <div class="device-dissector-grid">
-                <div class="dissect-box">
-                  <div class="dissect-lbl">REPORTED DEVICE</div>
-                  <div class="dissect-val bold" id="evDeviceOS">macOS 14.5 (Chrome)</div>
-                  <div class="dissect-sub mono text-clean" id="evDeviceFormFactor">Browser session</div>
+              <div class="ledger-section ledger-section-bordered">
+                <div class="ledger-section-head">
+                  <span class="diagram-card-title">CARD &amp; WALLET INSTRUMENT</span>
                 </div>
-                <div class="dissect-box" id="evDeviceHardwareBox">
-                  <div class="dissect-lbl">DETECTED ENVIRONMENT</div>
-                  <div class="dissect-val bold" id="evDeviceCanvas">Headless Chrome (Cloud VM)</div>
-                  <div class="dissect-sub mono" id="evDeviceCanvasSub">Device mismatch flagged</div>
-                </div>
-                <div class="dissect-box">
-                  <div class="dissect-lbl">DEVICE ID</div>
-                  <div class="dissect-val mono" id="evDeviceFp">dev_8c41a9_f02e</div>
-                  <div class="dissect-sub mono" id="evDeviceHistory">First seen 38m ago</div>
-                </div>
-                <div class="dissect-box">
-                  <div class="dissect-lbl">CONNECTION &amp; IP</div>
-                  <div class="dissect-val" id="evNetProxy">Datacenter VPN / Proxy</div>
-                  <div class="dissect-sub mono text-danger" id="evDeviceTz">Location mismatch</div>
-                </div>
+                <div id="virtualCardContainer" class="virtual-card-wrapper"></div>
               </div>
             </div>
 
-          </div>
+            <!-- BAND 3: Login Distance & Flat Device/Network Ledger (Dashed Top Rule) -->
+            <div class="dossier-band dossier-band-split-even visual-mid-row">
+              <div class="ledger-section">
+                <div class="ledger-section-head">
+                  <span class="diagram-card-title">LOCATION &amp; LOGIN DISTANCE</span>
+                </div>
+                <div id="geoHopDiagramContainer"></div>
+              </div>
 
-          <!-- BOTTOM ROW: Payment Flow | Recent Activity | Triggered Rules -->
-          <div class="visual-bottom-row">
-
-            <!-- Payment & Session Flow -->
-            <div class="diagram-card entity-flow-card">
-              <div class="diagram-card-title">PAYMENT &amp; SESSION FLOW</div>
-              <div id="entityGraphContainer"></div>
+              <div class="ledger-section ledger-section-bordered">
+                <div class="ledger-section-head">
+                  <span class="diagram-card-title">DEVICE &amp; NETWORK CHECK</span>
+                </div>
+                <div class="device-dissector-grid">
+                  <div class="dissect-row">
+                    <div class="dissect-lbl">REPORTED DEVICE</div>
+                    <div class="dissect-val bold" id="evDeviceOS">macOS 14.5 (Chrome)</div>
+                    <div class="dissect-sub mono" id="evDeviceFormFactor">Desktop browser</div>
+                  </div>
+                  <div class="dissect-row" id="evDeviceHardwareBox">
+                    <div class="dissect-lbl">DETECTED ENVIRONMENT</div>
+                    <div class="dissect-val bold" id="evDeviceCanvas">Headless Chrome (Cloud VM)</div>
+                    <div class="dissect-sub mono" id="evDeviceCanvasSub">Device mismatch flagged</div>
+                  </div>
+                  <div class="dissect-row">
+                    <div class="dissect-lbl">DEVICE ID</div>
+                    <div class="dissect-val mono" id="evDeviceFp">dev_8c41a9_f02e</div>
+                    <div class="dissect-sub mono" id="evDeviceHistory">First seen 38m ago</div>
+                  </div>
+                  <div class="dissect-row">
+                    <div class="dissect-lbl">CONNECTION &amp; IP</div>
+                    <div class="dissect-val" id="evNetProxy">Datacenter VPN / Proxy</div>
+                    <div class="dissect-sub mono text-danger" id="evDeviceTz">Location mismatch</div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- Recent Account Activity -->
-            <div class="diagram-card evidence-timeline-card">
-              <div class="diagram-card-title">RECENT ACCOUNT ACTIVITY</div>
-              <div class="timeline-list" id="evidenceTimelineList"></div>
+            <!-- BAND 4: Payment Flow + Account Activity | Triggered Rules -->
+            <div class="dossier-band dossier-band-split-wide visual-bottom-row">
+              <div class="ledger-section">
+                <div class="ledger-section-head">
+                  <span class="diagram-card-title">PAYMENT &amp; SESSION FLOW</span>
+                </div>
+                <div id="entityGraphContainer"></div>
+
+                <div class="ledger-section-head ledger-subhead">
+                  <span class="diagram-card-title">RECENT ACCOUNT ACTIVITY</span>
+                </div>
+                <div class="timeline-list" id="evidenceTimelineList"></div>
+              </div>
+
+              <div class="ledger-section ledger-section-bordered">
+                <div class="ledger-section-head">
+                  <span class="diagram-card-title">TRIGGERED RULES &amp; POLICY CHECK</span>
+                </div>
+                <div id="evidenceRulesList"></div>
+              </div>
             </div>
 
-            <!-- Triggered Rules & Policy Check -->
-            <div class="diagram-card rules-card">
-              <div class="diagram-card-title">TRIGGERED RULES &amp; POLICY CHECK</div>
-              <div id="evidenceRulesList"></div>
-            </div>
-
-          </div>
-
+          </article>
         </section>
 
-        <!-- Right Dock: Review Decision Panel (300px) -->
+        <!-- Column 3: Focused Review Decision Rail -->
         <aside class="split-decision-dock" aria-label="Review Decision Dock">
-          <div class="decision-dock-title">Review Decision</div>
+          <div class="decision-dock-head">
+            <span class="decision-dock-eyebrow">DECISION</span>
+            <h2 class="decision-dock-title">Take Action</h2>
+          </div>
 
-          <!-- Score Card -->
+          <!-- Suggested Verdict Callout -->
           <div class="score-dock-card">
-            <span class="score-dock-lbl">SUGGESTED ACTION</span>
-            <div class="score-dock-val" id="decisionScoreDisplay">91 / 100</div>
+            <div class="score-dock-row">
+              <span class="score-dock-lbl">SUGGESTED ACTION</span>
+              <span class="score-dock-val mono" id="decisionScoreDisplay">91 / 100</span>
+            </div>
             <div class="score-dock-recommendation text-danger" id="decisionRecommendation">BLOCK &amp; FREEZE ACCOUNT</div>
           </div>
 
-          <!-- Decision Action Buttons -->
+          <!-- Primary & Secondary Actions (Clear Visual Hierarchy per PATTERNS.md) -->
           <div class="decision-actions-stack">
             <button class="btn-decision btn-freeze" id="btnActionFreeze">
               <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
                 BLOCK &amp; FREEZE
               </span>
               <span class="hotkey">B</span>
             </button>
             <button class="btn-decision btn-approve" id="btnActionApprove">
               <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                 APPROVE &amp; ALLOW
               </span>
               <span class="hotkey">A</span>
             </button>
+
+            <div class="decision-secondary-label">OTHER ACTIONS</div>
+
             <button class="btn-decision btn-stepup" id="btnActionStepUp">
               <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M9 7h6"/></svg>
+                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M9 7h6"/></svg>
                 REQUEST STEP-UP 2FA
               </span>
               <span class="hotkey">V</span>
             </button>
             <button class="btn-decision btn-escalate" id="btnActionEscalate">
               <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                 ESCALATE TO SUPERVISOR
               </span>
             </button>
             <button class="btn-decision btn-false-pos" id="btnActionFalsePositive">
               <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 MARK FALSE POSITIVE
               </span>
             </button>
           </div>
 
-          <!-- Analyst Rationale & Note Box -->
+          <!-- Analyst Rationale -->
           <div class="rationale-dock-box">
-            <span class="rationale-lbl">Decision Reason (Required):</span>
+            <span class="rationale-lbl">Decision Reason (Required)</span>
             <div class="tag-buttons-cloud">
               <button class="tag-btn" data-tag="Account Takeover (ATO)">Account Takeover</button>
               <button class="tag-btn" data-tag="Card Testing">Card Testing</button>
@@ -369,24 +417,6 @@
               <td class="mono-cell text-danger">08m 14s</td>
               <td><span class="badge-status badge-danger">UNDER_REVIEW</span></td>
             </tr>
-            <tr>
-              <td class="mono-cell">CASE-4402</td>
-              <td><span class="badge-status badge-conflict">RULE_CONFLICT (P1)</span></td>
-              <td class="bold">David Nguyen (Trusted Pro)</td>
-              <td>Hannah Cole</td>
-              <td class="mono-cell">1 Alert ($1,640.00 Hotel POS)</td>
-              <td class="mono-cell">32m 00s</td>
-              <td><span class="badge-status badge-conflict">CONFLICT_TRIAGE</span></td>
-            </tr>
-            <tr>
-              <td class="mono-cell">CASE-4403</td>
-              <td><span class="badge-status badge-frozen">AUTOMATED (P0)</span></td>
-              <td class="bold">Kevin Tran (Card Testing)</td>
-              <td>Sentry Autopilot</td>
-              <td class="mono-cell">34 Gift-Card Probes</td>
-              <td class="mono-cell text-clean">COMPLETED</td>
-              <td><span class="badge-status badge-frozen">FROZEN</span></td>
-            </tr>
           </tbody>
         </table>
       </div>
@@ -397,9 +427,7 @@
       <div class="view-header-row">
         <h2 class="view-heading">Rules Engine &amp; Velocity Controls</h2>
       </div>
-      <div class="rules-inventory-grid" id="rulesListContainer">
-        <!-- Rendered dynamically -->
-      </div>
+      <div class="rules-inventory-grid" id="rulesListContainer"></div>
     </section>
 
     <!-- VIEW 4: CUSTOMERS -->
@@ -421,9 +449,7 @@
               <th>ACTION</th>
             </tr>
           </thead>
-          <tbody id="customersTableBody">
-            <!-- Rendered dynamically -->
-          </tbody>
+          <tbody id="customersTableBody"></tbody>
         </table>
       </div>
     </section>
@@ -433,9 +459,7 @@
       <div class="view-header-row">
         <h2 class="view-heading">Payment Risk Analytics &amp; Rule Performance</h2>
       </div>
-      <div class="analytics-cards-grid" id="analyticsMetrics">
-        <!-- Rendered dynamically -->
-      </div>
+      <div class="analytics-cards-grid" id="analyticsMetrics"></div>
     </section>
 
     <!-- VIEW 6: AUDIT LOG -->
@@ -456,9 +480,7 @@
               <th>OUTCOME</th>
             </tr>
           </thead>
-          <tbody id="auditLogTableBody">
-            <!-- Rendered dynamically -->
-          </tbody>
+          <tbody id="auditLogTableBody"></tbody>
         </table>
       </div>
     </section>
@@ -473,6 +495,7 @@
   <script src="js/store.js"></script>
   <script src="js/visuals.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/secondary.js"></script>
   <script src="js/accessibility.js"></script>
 </body>
 </html>

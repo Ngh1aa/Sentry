@@ -1,63 +1,29 @@
-/* SENTRY — Visible Observability Motion
-   Observant / spatial / controlled, with unmistakable evidence acquisition. */
-:root{
-  --sentry-motion-micro:110ms;
-  --sentry-motion-fast:190ms;
-  --sentry-motion-base:380ms;
-  --sentry-motion-evidence:620ms;
-  --sentry-motion-ease:cubic-bezier(.2,.72,.25,1);
-  --sentry-motion-snap:cubic-bezier(.16,1,.3,1);
+/* SENTRY — Restrained Motion System (Ngh1aa/uiux-ai-workspace CRAFT.md)
+   120ms control feedback, 200ms subtle entry, static under prefers-reduced-motion. */
+
+:root {
+  --sentry-motion-fast: 120ms;
+  --sentry-motion-base: 200ms;
+  --sentry-motion-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@media (prefers-reduced-motion:no-preference){
-  .sentry-top-bar{animation:sentry-topbar-in 520ms var(--sentry-motion-snap) both}
-  .sentry-kpi-strip{animation:sentry-kpi-in 620ms var(--sentry-motion-snap) 80ms both}
-  .console-view.active{animation:sentry-view-acquire var(--sentry-motion-evidence) var(--sentry-motion-snap) both}
-  .split-queue-rail{animation:sentry-rail-in 620ms var(--sentry-motion-snap) 100ms both}
-  .split-decision-dock{animation:sentry-dock-in 620ms var(--sentry-motion-snap) 160ms both}
-  .visual-top-row>.diagram-card,.visual-mid-row>.diagram-card,.visual-bottom-row>.diagram-card{animation:sentry-card-acquire 640ms var(--sentry-motion-snap) both}
-  .visual-top-row>.diagram-card:nth-child(2),.visual-mid-row>.diagram-card:nth-child(2),.visual-bottom-row>.diagram-card:nth-child(2){animation-delay:90ms}
-  .visual-top-row>.diagram-card:nth-child(3),.visual-bottom-row>.diagram-card:nth-child(3){animation-delay:170ms}
-  .pulse-dot,.shift-status-dot{animation:sentry-live-pulse 1.7s ease-in-out infinite}
-}
-@keyframes sentry-topbar-in{from{opacity:0;transform:translate3d(0,-18px,0)}to{opacity:1;transform:none}}
-@keyframes sentry-kpi-in{from{opacity:0;transform:translate3d(0,-12px,0)}to{opacity:1;transform:none}}
-@keyframes sentry-view-acquire{from{opacity:.15;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
-@keyframes sentry-rail-in{from{opacity:0;transform:translate3d(-28px,0,0)}to{opacity:1;transform:none}}
-@keyframes sentry-dock-in{from{opacity:0;transform:translate3d(28px,0,0)}to{opacity:1;transform:none}}
-@keyframes sentry-card-acquire{from{opacity:0;transform:translate3d(0,20px,0) scale(.985);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
-@keyframes sentry-live-pulse{0%,100%{opacity:.45;box-shadow:0 0 0 0 rgba(73,214,164,0)}50%{opacity:1;box-shadow:0 0 0 6px rgba(73,214,164,.13)}}
-
-.queue-alert-card{
-  transition:transform var(--sentry-motion-base) var(--sentry-motion-snap),background-color var(--sentry-motion-fast) ease,border-color var(--sentry-motion-fast) ease,box-shadow var(--sentry-motion-base) ease;
-}
-@media (hover:hover) and (pointer:fine){
-  .queue-alert-card:hover{transform:translate3d(6px,0,0);box-shadow:-4px 0 0 rgba(101,88,255,.32)}
-  .diagram-card{transition:transform var(--sentry-motion-base) var(--sentry-motion-snap),border-color var(--sentry-motion-fast) ease,box-shadow var(--sentry-motion-base) ease}
-  .diagram-card:hover{transform:translate3d(0,-5px,0);box-shadow:0 16px 32px rgba(12,16,26,.14)}
-}
-.queue-alert-card.active{box-shadow:inset 0 0 0 2px var(--btn-primary),0 8px 24px rgba(12,16,26,.08)}
-
-.btn-decision,.filter-btn,.nav-tab,.tag-btn{
-  transition:transform var(--sentry-motion-fast) var(--sentry-motion-snap),box-shadow var(--sentry-motion-fast) ease,background-color var(--sentry-motion-fast) ease,border-color var(--sentry-motion-fast) ease,color var(--sentry-motion-fast) ease;
-}
-@media (hover:hover) and (pointer:fine){
-  .btn-decision:hover{transform:translate3d(4px,-3px,0);box-shadow:5px 5px 0 rgba(20,24,32,.14)}
-  .filter-btn:hover,.nav-tab:hover,.tag-btn:hover{transform:translate3d(0,-2px,0)}
-}
-.btn-decision:active,.filter-btn:active,.nav-tab:active,.tag-btn:active{transform:translate3d(0,1px,0) scale(.98)}
-
-.console-view.active .evidence-header-strip{animation:sentry-header-scan 720ms var(--sentry-motion-snap) both}
-@keyframes sentry-header-scan{from{opacity:.25;clip-path:inset(0 24% 0 0)}to{opacity:1;clip-path:inset(0)}}
-
-@media (max-width:900px){
-  @media (prefers-reduced-motion:no-preference){
-    .split-queue-rail,.split-decision-dock{animation-name:sentry-view-acquire}
-  }
+@keyframes sentry-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-@media (prefers-reduced-motion:reduce){
-  .sentry-top-bar,.sentry-kpi-strip,.console-view.active,.split-queue-rail,.split-decision-dock,.diagram-card,.pulse-dot,.shift-status-dot,.queue-alert-card,.btn-decision,.filter-btn,.nav-tab,.tag-btn,.evidence-header-strip{
-    animation:none!important;transition-duration:.01ms!important;transform:none!important;filter:none!important;opacity:1!important;clip-path:none!important;
+.console-view.active {
+  animation: sentry-fade-in var(--sentry-motion-base) var(--sentry-motion-ease) both;
+}
+
+.clearing-dossier {
+  animation: sentry-fade-in var(--sentry-motion-base) var(--sentry-motion-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -28,6 +28,7 @@ class SentryFraudConsole {
 
   init() {
     if (this.store) this.store.mountControls();
+    this.bindThemeToggle();
     this.bindNavigation();
     this.bindQueueWorkflow();
     this.bindFilters();
@@ -45,6 +46,28 @@ class SentryFraudConsole {
     if (this.missingAlertId) this.showToast(`Alert ${this.missingAlertId} was not found. Showing ${this.activeAlertId} instead.`);
     if (this.store && this.store.consumeResetNotice()) this.showToast('Demo data reset to the original seed.');
     this.loadQueue();
+  }
+
+  bindThemeToggle() {
+    const btn = document.getElementById('themeToggleBtn');
+    const lbl = document.getElementById('themeToggleLabel');
+    const apply = theme => {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      if (btn) btn.setAttribute('aria-pressed', String(next === 'dark'));
+      if (lbl) lbl.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+      try { window.sessionStorage.setItem('sentry.theme', next); } catch (e) { /* ignore */ }
+    };
+    let saved = 'light';
+    try { saved = window.sessionStorage.getItem('sentry.theme') || 'light'; } catch (e) { /* ignore */ }
+    apply(saved);
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        apply(cur === 'dark' ? 'light' : 'dark');
+      });
+    }
   }
 
   bindNavigation() {
@@ -657,10 +680,14 @@ class SentryFraudConsole {
       if (el && val !== undefined && val !== null) el.innerHTML = val;
     };
 
-    // Header strip
+    // Header strip & Editorial Dossier Hero
     setElemText('evidenceAlertId', alert.id);
     setElemText('evidenceCaseId', alert.caseId);
     setElemText('evidenceTimestamp', alert.transaction.timestamp);
+    setElemText('dossierTxType', alert.transaction.type);
+    setElemText('dossierCustomerTitle', alert.customer.name);
+    setElemText('dossierAmountTitle', alert.transaction.amountFormatted);
+    setElemText('dossierMerchantSub', `${alert.transaction.merchant} · ${alert.customer.homeLocation}`);
     
     const stateBadge = document.getElementById('evidenceStateBadge');
     if (stateBadge) {
@@ -716,7 +743,7 @@ class SentryFraudConsole {
         canvasSub.innerHTML = `${warnIco} Reported browser does not match environment`;
         canvasSub.className = 'dissect-sub mono text-danger';
       }
-      if (hwBox) hwBox.className = 'dissect-box highlight-danger';
+      if (hwBox) hwBox.className = 'dissect-row highlight-danger';
     } else {
       if (canvasEl) canvasEl.innerHTML = `<span class="badge-tag tag-clean">VERIFIED</span> ${alert.device.actualHardware || 'Verified Device'}`;
       if (canvasSub) {
@@ -724,7 +751,7 @@ class SentryFraudConsole {
         canvasSub.innerHTML = `${checkIco} Genuine device attestation`;
         canvasSub.className = 'dissect-sub mono text-clean';
       }
-      if (hwBox) hwBox.className = 'dissect-box';
+      if (hwBox) hwBox.className = 'dissect-row';
     }
 
     setElemText('evDeviceHistory', alert.device.deviceHistory);
@@ -826,9 +853,10 @@ class SentryFraudConsole {
         ? window.SentryIcons[iconKey] 
         : '';
 
+      const scoreColor = score >= 25 ? 'var(--ds-feedback-danger-text)' : (score < 0 ? 'var(--ds-feedback-success-text)' : 'var(--ds-text-primary)');
       pill.innerHTML = `
         <span class="spectrum-cat">${iconSvg}<span class="spectrum-dot" style="background-color: ${color};"></span>${label}</span>
-        <span class="spectrum-pts mono bold" style="color: ${/fe678a/i.test(color) ? 'var(--risk-high-text)' : 'var(--accent-blue-text)'};">${score >= 0 ? '+' : ''}${score}</span>
+        <span class="spectrum-pts mono bold" style="color: ${scoreColor};">${score >= 0 ? '+' : ''}${score}</span>
       `;
       container.appendChild(pill);
     });

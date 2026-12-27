@@ -39,9 +39,9 @@ const SENTRY_DATA = {
         panMasked: "•••• 8912",
         cardholder: "RACHEL KIM",
         expiry: "08/29",
-        gradient: "linear-gradient(135deg, #FE678A 0%, #FF85A0 100%)",
+        gradient: "linear-gradient(135deg, #67080f 0%, #3a1115 100%)",
         brand: "VISA",
-        chipColor: "#FDE047",
+        chipColor: "#e9bf8c",
         status: "FLAGGED_FOR_FREEZE"
       },
       transaction: {
@@ -100,10 +100,10 @@ const SENTRY_DATA = {
         grade: "HIGH_RISK",
         recommendation: "BLOCK & FREEZE ACCOUNT",
         breakdown: [
-          { category: "Unrecognized Cloud Device", score: 30, max: 35, color: "#FE678A", icon: "laptop" },
-          { category: "Impossible Login Distance", score: 26, max: 30, color: "#FE678A", icon: "plane" },
-          { category: "Instant Cash-Out Spike", score: 20, max: 20, color: "#4496C8", icon: "trendingUp" },
-          { category: "Newly Linked Payout Bank", score: 15, max: 15, color: "#4496C8", icon: "bank" }
+          { category: "Unrecognized Cloud Device", score: 30, max: 35, color: "#c33737", icon: "laptop" },
+          { category: "Impossible Login Distance", score: 26, max: 30, color: "#c33737", icon: "plane" },
+          { category: "Instant Cash-Out Spike", score: 20, max: 20, color: "#9a6406", icon: "trendingUp" },
+          { category: "Newly Linked Payout Bank", score: 15, max: 15, color: "#038471", icon: "bank" }
         ]
       },
       entityGraph: [
@@ -150,9 +150,9 @@ const SENTRY_DATA = {
         panMasked: "•••• 4091",
         cardholder: "DAVID NGUYEN",
         expiry: "11/28",
-        gradient: "linear-gradient(135deg, #4496C8 0%, #68B4E2 100%)",
+        gradient: "linear-gradient(135deg, #023f35 0%, #015649 100%)",
         brand: "MASTERCARD",
-        chipColor: "#E2E8F0",
+        chipColor: "#dfdcd7",
         status: "RULE_CONFLICT_HOLD"
       },
       transaction: {
@@ -211,10 +211,10 @@ const SENTRY_DATA = {
         grade: "RULE_CONFLICT",
         recommendation: "OVERRIDE & ALLOW (VERIFIED TRAVEL)",
         breakdown: [
-          { category: "Cross-Border Rule 301", score: 38, max: 40, color: "#FE678A", icon: "alertTriangle" },
-          { category: "Trusted Traveler Rule 012", score: -20, max: 20, color: "#4496C8", icon: "shieldCheck" },
-          { category: "Face ID + Known Merchant", score: 4, max: 20, color: "#4496C8", icon: "bank" },
-          { category: "Matches Recent Flight Spend", score: 0, max: 20, color: "#4496C8", icon: "checkCircle" }
+          { category: "Cross-Border Rule 301", score: 38, max: 40, color: "#9a6406", icon: "alertTriangle" },
+          { category: "Trusted Traveler Rule 012", score: -20, max: 20, color: "#038471", icon: "shieldCheck" },
+          { category: "Face ID + Known Merchant", score: 4, max: 20, color: "#038471", icon: "bank" },
+          { category: "Matches Recent Flight Spend", score: 0, max: 20, color: "#038471", icon: "checkCircle" }
         ]
       },
       entityGraph: [
@@ -258,9 +258,9 @@ const SENTRY_DATA = {
         panMasked: "•••• 1084",
         cardholder: "KEVIN TRAN",
         expiry: "03/27",
-        gradient: "linear-gradient(135deg, #322761 0%, #141527 100%)",
+        gradient: "linear-gradient(135deg, #211f1c 0%, #383531 100%)",
         brand: "VISA",
-        chipColor: "#4496C8",
+        chipColor: "#93908c",
         status: "FROZEN_CARDING"
       },
       transaction: {
@@ -319,10 +319,10 @@ const SENTRY_DATA = {
         grade: "HIGH_RISK",
         recommendation: "PERMANENT CARD & ACCOUNT LOCK",
         breakdown: [
-          { category: "Rapid Card Testing Burst", score: 38, max: 40, color: "#FE678A", icon: "zap" },
-          { category: "Automated Script Detected", score: 32, max: 35, color: "#FE678A", icon: "laptop" },
-          { category: "Disposable Email Signup", score: 16, max: 15, color: "#FE678A", icon: "alertTriangle" },
-          { category: "Rotating Proxy IP", score: 10, max: 10, color: "#4496C8", icon: "shield" }
+          { category: "Rapid Card Testing Burst", score: 38, max: 40, color: "#c33737", icon: "zap" },
+          { category: "Automated Script Detected", score: 32, max: 35, color: "#c33737", icon: "laptop" },
+          { category: "Disposable Email Signup", score: 16, max: 15, color: "#9a6406", icon: "alertTriangle" },
+          { category: "Rotating Proxy IP", score: 10, max: 10, color: "#9a6406", icon: "shield" }
         ]
       },
       entityGraph: [
@@ -365,9 +365,9 @@ const SENTRY_DATA = {
         panMasked: "•••• 6215",
         cardholder: "PRIYA SHARMA",
         expiry: "05/28",
-        gradient: "linear-gradient(135deg, #4496C8 0%, #322761 100%)",
+        gradient: "linear-gradient(135deg, #06488c 0%, #145dac 100%)",
         brand: "VISA",
-        chipColor: "#FDE047",
+        chipColor: "#e9bf8c",
         status: "VERIFY_PENDING"
       },
       transaction: {
@@ -426,10 +426,10 @@ const SENTRY_DATA = {
         grade: "NEEDS_VERIFICATION",
         recommendation: "REQUEST STEP-UP 2FA",
         breakdown: [
-          { category: "Newly Enrolled Phone", score: 28, max: 35, color: "#FE678A", icon: "laptop" },
-          { category: "First Transfer to Recipient", score: 22, max: 25, color: "#4496C8", icon: "bank" },
-          { category: "Above Typical Transfer Size", score: 16, max: 25, color: "#4496C8", icon: "trendingUp" },
-          { category: "Matched Home IP & Genuine App", score: 0, max: 15, color: "#4496C8", icon: "shieldCheck" }
+          { category: "Newly Enrolled Phone", score: 28, max: 35, color: "#9a6406", icon: "laptop" },
+          { category: "First Transfer to Recipient", score: 22, max: 25, color: "#2170cb", icon: "bank" },
+          { category: "Above Typical Transfer Size", score: 16, max: 25, color: "#2170cb", icon: "trendingUp" },
+          { category: "Matched Home IP & Genuine App", score: 0, max: 15, color: "#038471", icon: "shieldCheck" }
         ]
       },
       entityGraph: [
