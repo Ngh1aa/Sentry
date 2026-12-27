@@ -30,7 +30,7 @@
       lifetimeVolume: alert.customer.lifetimeVolume,
       disputes: alert.customer.priorDisputes,
       risk: alert.riskSpectrum.totalScore,
-      segment: alert.customer.kycLevel?.includes('Business') || alert.customer.trustTier.includes('Pro') ? 'Business Wallet' : 'Personal Wallet',
+      segment: alert.customer.trustTier.includes('VIP') ? 'VIP Express' : 'City Delivery',
       status: alert.status === 'FROZEN' ? 'RESTRICTED' : (alert.riskSpectrum.totalScore >= 75 ? 'REVIEW' : 'MONITOR'),
       devices: alert.customer.activeCards,
       home: alert.customer.homeLocation
@@ -49,7 +49,7 @@
     data.alerts.forEach(alert => { alert.assignee = alert.assignee || null; });
     data.rulesInventory.forEach(rule => { rule.lastTest = null; });
     return {
-      version: 3,
+      version: 4,
       seededAt: new Date().toISOString(),
       alerts: data.alerts,
       auditLog: data.auditLog,
@@ -65,7 +65,7 @@
     if (raw) {
       try {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.version === 3 && Array.isArray(parsed.alerts)) return parsed;
+        if (parsed && parsed.version === 4 && Array.isArray(parsed.alerts)) return parsed;
       } catch (error) { /* corrupted state falls back to seed */ }
     }
     const fresh = seed();
@@ -184,8 +184,8 @@
   const ACCOUNT = {
     name: 'Hannah Cole',
     initials: 'HC',
-    role: 'Payment Risk Lead',
-    email: 'hannah.cole@sentryrisk.app',
+    role: 'Dispatch Lead',
+    email: 'hannah.cole@sentryops.app',
     password: 'Sentry-2026'
   };
 
@@ -219,8 +219,8 @@
           <svg class="sentry-icon sentry-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
           <span>SENTRY</span>
         </div>
-        <h1 class="signin-title" id="signInTitle">Sign in to the risk console</h1>
-        <p class="signin-sub">Payment &amp; Wallet Risk Operations</p>
+        <h1 class="signin-title" id="signInTitle">Sign in to SENTRY</h1>
+        <p class="signin-sub">Smart Delivery Ops · SF Metro</p>
         <button type="button" class="signin-continue" id="signInContinue">
           <span class="analyst-avatar" aria-hidden="true">${ACCOUNT.initials}</span>
           <span>Continue as ${ACCOUNT.name}</span>

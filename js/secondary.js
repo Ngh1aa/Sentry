@@ -254,7 +254,7 @@
       const statuses = [...new Set([...CASE_STATUSES, CLOSED, ...S.cases.map(c => c.status)])];
 
       root.innerHTML = `
-        ${introHTML('Cases', 'Open Cases & SLA', 'Assign owners, attach evidence, and close payment investigations on time.', [['Open', open.length], ['P0', critical], ['Closed', S.cases.length - open.length]])}
+        ${introHTML('Incidents', 'Delivery Incidents', 'Resolve delays, pin shifts, and returns inside SLA.', [['Open', open.length], ['P0', critical], ['Closed', S.cases.length - open.length]])}
         <div class="ops-toolbar">
           <div class="ops-search-wrap">${icon('search')}<input id="caseSearch" class="ops-search" value="${esc(ui.caseQuery)}" placeholder="Search case, customer, alert or queue" aria-label="Search cases"></div>
           <select id="casePriority" class="ops-select" aria-label="Filter by priority">
@@ -559,7 +559,7 @@
       const counts = RULE_STATUSES.map(st => [st, S.rules.filter(r => r.status === st).length]);
 
       root.innerHTML = `
-        ${introHTML('Rules', 'Rules Engine', 'Edit risk rules, resolve conflicts, and backtest on 30 days of traffic.', [['Rules', S.rules.length], ['24h hits', hits.toLocaleString()], ['Conflicts', conflicts.length]])}
+        ${introHTML('Auto-Rules', 'Dispatch Rules', 'Automate reroutes, cold-chain alerts, and OTP handoffs.', [['Rules', S.rules.length], ['24h hits', hits.toLocaleString()], ['Conflicts', conflicts.length]])}
         <div class="ops-toolbar">
           <div class="ops-search-wrap">${icon('search')}<input id="ruleSearch" class="ops-search" value="${esc(ui.ruleQuery)}" placeholder="Search rule ID, logic or category" aria-label="Search rules"></div>
           <select id="ruleCategory" class="ops-select" aria-label="Filter by category"><option value="ALL">All categories</option>${[...new Set(S.rules.map(r => r.category))].map(cat => `<option value="${esc(cat)}">${esc(cat)}</option>`).join('')}</select>
@@ -804,7 +804,7 @@
         .map(([name, fn]) => [name, S.customers.filter(fn).length]);
       const total = Math.max(1, S.customers.length);
       root.innerHTML = `
-        ${introHTML('Customers', 'Customer Risk Directory', 'Check wallet trust, devices, disputes, and freeze or watchlist accounts.', [['Profiles', S.customers.length], ['High risk', high], ['Frozen', S.customers.filter(c => c.accountStatus === 'FROZEN').length]])}
+        ${introHTML('Couriers', 'Fleet & Customers', 'Track live courier ratings, zone load, and delivery status.', [['Active', S.customers.length], ['Alert', high], ['Paused', S.customers.filter(c => c.accountStatus === 'FROZEN').length]])}
         <div class="ops-toolbar">
           <div class="ops-search-wrap">${icon('search')}<input id="customerSearch" class="ops-search" value="${esc(ui.customerQuery)}" placeholder="Search customer, email, geography or segment" aria-label="Search customers"></div>
           <select id="customerRisk" class="ops-select" aria-label="Filter by risk"><option value="ALL">All risk</option><option value="HIGH">High, 75 and above</option><option value="MEDIUM">Medium, 50 to 74</option><option value="LOW">Low, under 50</option></select>
@@ -990,7 +990,7 @@
       const rangeError = ui.errors.analyticsRange;
 
       root.innerHTML = `
-        ${introHTML('Analytics', 'Risk Performance', 'Alert volume, block rate, and rule performance by date and channel.', [['Range', `${from} to ${to}`], ['Alerts', totalAlerts.toLocaleString()], ['Blocked', sum('blocked').toLocaleString()]])}
+        ${introHTML('Analytics', 'Fleet Performance', 'Delay trends, reassignment rates, and vehicle volume.', [['Range', `${from} to ${to}`], ['Alerts', totalAlerts.toLocaleString()], ['Rerouted', sum('blocked').toLocaleString()]])}
         <div class="ops-toolbar" role="group" aria-label="Analytics filters">
           <div class="ops-segmented" role="group" aria-label="Date range">${['7d', '30d', '90d'].map(range => `<button type="button" class="ops-btn small ${ui.analyticsRange === range ? 'primary' : ''}" data-analytics-range="${range}" aria-pressed="${ui.analyticsRange === range}">${range.toUpperCase()}</button>`).join('')}</div>
           <label class="ops-date-field"><span>From</span><input type="date" class="ops-select" id="analyticsFrom" value="${esc(from)}" min="${DATA_START}" max="${DATA_END}" ${rangeError ? 'aria-invalid="true" aria-describedby="err-analyticsRange"' : ''}></label>
@@ -1084,10 +1084,10 @@
     function entityLinks(entity) {
       return String(entity).split(/\s*\/\s*/).map(part => {
         const p = part.trim();
-        if (/^ALT-/.test(p) && S.alerts.some(a => a.id === p)) return `<a class="ops-link" href="#queue/${esc(p)}">${esc(p)}</a>`;
-        if (/^CASE-/.test(p) && S.cases.some(c => c.id === p)) return `<a class="ops-link" href="#cases/${esc(p)}">${esc(p)}</a>`;
+        if (/^(ALT|ORD)-/.test(p) && S.alerts.some(a => a.id === p)) return `<a class="ops-link" href="#queue/${esc(p)}">${esc(p)}</a>`;
+        if (/^(CASE|INC)-/.test(p) && S.cases.some(c => c.id === p)) return `<a class="ops-link" href="#cases/${esc(p)}">${esc(p)}</a>`;
         if (/^RULE-/.test(p) && S.rules.some(r => r.id === p)) return `<a class="ops-link" href="#rules/${esc(p)}">${esc(p)}</a>`;
-        if (/^CUST-/.test(p) && S.customers.some(c => c.id === p)) return `<a class="ops-link" href="#customers/${esc(p)}">${esc(p)}</a>`;
+        if (/^(CUST|COU)-/.test(p) && S.customers.some(c => c.id === p)) return `<a class="ops-link" href="#customers/${esc(p)}">${esc(p)}</a>`;
         return `<span>${esc(p)}</span>`;
       }).join(' / ');
     }
@@ -1103,7 +1103,7 @@
       const headHash = tinyHash(all.map(r => `${r.id}:${r.timestamp}:${r.action}`).join('|'));
       const verify = ui.auditVerify;
       root.innerHTML = `
-        ${introHTML('Audit', 'Audit Log', 'Search every analyst and automated decision with verified ledger integrity.', [['Events', all.length], ['Analyst', all.filter(r => !r.actor.includes('SENTRY')).length], ['Integrity', verify ? (verify.ok ? 'VERIFIED' : 'MISMATCH') : 'UNCHECKED']])}
+        ${introHTML('Activity', 'Dispatch Activity', 'Every manual and automated dispatch action in real time.', [['Events', all.length], ['Manual', all.filter(r => !r.actor.includes('SENTRY')).length], ['Status', verify ? (verify.ok ? 'VERIFIED' : 'MISMATCH') : 'LIVE']])}
         <div class="ops-integrity-banner"><div class="ops-integrity-copy"><div class="ops-integrity-icon">${icon('shieldCheck')}</div><div><div class="ops-integrity-title">${verify ? `Chain verified at ${esc(verify.at)} across ${verify.count} events` : 'Ledger chain not yet verified'}</div><div class="ops-integrity-sub">Head ${headHash}</div></div></div><button type="button" class="ops-btn" id="verifyAuditBtn">Verify chain</button></div>
         <div class="ops-toolbar" role="group" aria-label="Audit filters">
           <div class="ops-search-wrap">${icon('search')}<input id="auditSearch" class="ops-search" value="${esc(ui.auditQuery)}" placeholder="Search actor, entity, action, rationale or outcome" aria-label="Search audit ledger"></div>

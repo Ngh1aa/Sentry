@@ -1,127 +1,115 @@
-// SENTRY // Payment & Wallet Risk Operations Dataset
-// Realistic daily workflows for digital wallets, payment gateways, and fintech ops teams
+// SENTRY // Smart Delivery Ops Dataset
+// Visual-first dispatch queue: delayed orders, reroutes, fleet couriers, and SLA rules
 
 const SENTRY_DATA = {
   systemMetrics: {
-    shift: "Payments Risk Desk",
+    shift: "City Dispatch",
     analyst: "Hannah Cole",
-    analystRole: "Payment Risk Lead",
+    analystRole: "Dispatch Lead",
     openAlertsCount: 3,
     criticalQueueCount: 1,
-    mttdSeconds: 42,
-    mttrMinutes: 3.4,
-    falsePositiveRate: "2.1%",
-    totalExaminedToday: 142,
-    autoBlockedToday: 1840,
+    mttdSeconds: 28,
+    mttrMinutes: 1.8,
+    falsePositiveRate: "1.4%",
+    totalExaminedToday: 164,
+    autoBlockedToday: 42,
     riskAppetiteThreshold: 75
   },
 
   alerts: [
     {
-      id: "ALT-8921",
-      caseId: "CASE-4401",
+      id: "ORD-8921",
+      legacyId: "ALT-8921",
+      caseId: "INC-4401",
       customer: {
-        id: "CUST-90412",
+        id: "COU-9041",
         name: "Rachel Kim",
-        email: "rachel.kim@studio-k.co",
-        phone: "+1 (206) 555-0194",
-        accountAge: "3y 4m",
-        kycLevel: "Verified Business",
-        trustTier: "Verified Pro (At Risk)",
-        lifetimeVolume: "$148,200",
+        email: "rachel.kim@freshbox.co",
+        phone: "+1 (415) 555-0194",
+        accountAge: "4.9★ VIP",
+        kycLevel: "Express Cold Chain",
+        trustTier: "VIP Member",
+        lifetimeVolume: "142 orders",
         priorDisputes: 0,
-        activeCards: 2,
-        avgMonthlySpend: "$3,600",
-        homeLocation: "Seattle, US"
+        activeCards: 3,
+        avgMonthlySpend: "14 / mo",
+        homeLocation: "420 Pine St · Downtown"
       },
       cardVisual: {
-        type: "Business Wallet Visa",
-        panMasked: "•••• 8912",
-        cardholder: "RACHEL KIM",
-        expiry: "08/29",
+        type: "E-Bike #14 · Cold Bag",
+        panMasked: "ALEX MENDEZ",
+        cardholder: "SF-8912 · 4°C",
+        expiry: "4.9★",
         gradient: "linear-gradient(135deg, #322761 0%, #b8254d 100%)",
-        brand: "VISA",
+        brand: "LIVE",
         chipColor: "#fde68a",
-        status: "FLAGGED_FOR_FREEZE"
+        status: "STALLED"
       },
       transaction: {
-        id: "TX-9904218",
-        amount: 4850.00,
-        currency: "USD",
-        amountFormatted: "$4,850.00",
-        type: "Instant Bank Payout",
-        merchant: "FastPay External Payout ••7741",
-        mcc: "4829 — Instant Wallet Payout",
-        paymentMethod: "Wallet Balance (•••• 8912)",
-        timestamp: "Today 01:14 UTC (6m ago)",
-        velocity10m: "$4,850.00",
-        velocity24h: "$5,190.00",
-        baselineNormal: "$280.00"
+        id: "DLV-99042",
+        amount: 24,
+        currency: "MIN",
+        amountFormatted: "+24m late",
+        type: "Express · Cold Chain",
+        merchant: "FreshBox Market",
+        mcc: "3 items · Perishable",
+        paymentMethod: "E-Bike #14",
+        timestamp: "01:14 (6m ago)",
+        velocity10m: "+24m",
+        velocity24h: "2.8 km",
+        baselineNormal: "18m ETA"
       },
       velocityCurve: {
-        labels: ["00:15", "00:30", "00:45", "00:55", "01:02", "01:10", "01:14"],
-        baselineValues: [180, 240, 210, 260, 290, 250, 280],
-        actualValues:   [180, 240, 210, 260, 620, 1450, 4850],
-        spikeValue: "$4,850",
-        spikeLabel: "INSTANT CASH-OUT SPIKE"
+        labels: ["00:50", "00:55", "01:00", "01:04", "01:08", "01:11", "01:14"],
+        baselineValues: [10, 12, 14, 15, 16, 17, 18],
+        actualValues:   [10, 12, 15, 22, 29, 36, 42],
+        spikeValue: "+24 min",
+        spikeLabel: "ETA DRIFT"
       },
       geoHop: {
-        origin: { name: "Seattle (Home)", lat: 47.61, lon: -122.33, ip: "73.118.42.19", country: "US" },
-        destination: { name: "Frankfurt (VPN)", lat: 50.11, lon: 8.68, ip: "185.199.104.22", country: "DE" },
-        distanceKm: "8,210 km",
-        timeDeltaMin: "38 min",
-        speedKmh: "12,960 km/h",
+        origin: { name: "Pier 14 Hub", lat: 37.79, lon: -122.39, ip: "ZONE-NE", country: "SF" },
+        destination: { name: "Downtown", lat: 37.79, lon: -122.40, ip: "ZONE-DT", country: "SF" },
+        distanceKm: "2.8 km",
+        timeDeltaMin: "18m left",
+        speedKmh: "Stalled",
         isImpossible: true,
-        verdict: "Impossible travel · 38m after Seattle login"
-      },
-      beneficiary: {
-        name: "External Checking •••• 7741",
-        bank: "GreenDot / FastPay Clearing",
-        accountNumber: "US-ACH-0210-7741",
-        addedAgo: "14m before payout",
-        isNew: true,
-        riskRating: "UNVERIFIED_NEW_PAYOUT",
-        fatfJurisdiction: "Unverified External Bank"
+        verdict: "Heavy rain jam near Embarcadero"
       },
       device: {
-        fingerprint: "dev_8c41a9_f02e",
-        osReported: "macOS 14.5 (Chrome)",
-        actualHardware: "Headless Chrome (Cloud VM)",
-        formFactor: "Desktop browser",
+        fingerprint: "3 items · Cold",
+        osReported: "Alex M. · E-Bike",
+        actualHardware: "Stalled 11m · Pier 14",
+        formFactor: "Battery 68%",
         isMismatch: true,
         isTor: false,
         isVpn: true,
-        proxyLabel: "Datacenter VPN / Proxy",
-        screenRes: "1920x1080 (Remote VM)",
-        deviceHistory: "First seen 38 min ago"
+        proxyLabel: "Heavy Rain",
+        screenRes: "4°C Insulated",
+        deviceHistory: "Cold bag · 18m left"
       },
       riskSpectrum: {
         totalScore: 91,
         grade: "HIGH_RISK",
-        recommendation: "BLOCK & FREEZE ACCOUNT",
+        recommendation: "REASSIGN COURIER",
         breakdown: [
-          { category: "Cloud VM mismatch", score: 30, max: 35, color: "#fe678a", icon: "laptop" },
-          { category: "Impossible travel", score: 26, max: 30, color: "#fe678a", icon: "plane" },
-          { category: "Payout spike", score: 20, max: 20, color: "#5c49a8", icon: "trendingUp" },
-          { category: "New payout bank", score: 15, max: 15, color: "#4496c8", icon: "bank" }
+          { category: "Traffic stall", score: 38, max: 40, color: "#fe678a" },
+          { category: "Cold chain SLA", score: 32, max: 35, color: "#5c49a8" },
+          { category: "VIP priority", score: 21, max: 25, color: "#4496c8" }
         ]
       },
       entityGraph: [
-        { from: "Rachel Kim", to: "Wallet ••8912", status: "clean", label: "Owner (3y)" },
-        { from: "Wallet ••8912", to: "Frankfurt VPN", status: "danger", label: "OTP Reset" },
-        { from: "Frankfurt VPN", to: "Bank ••7741", status: "danger", label: "Payout $4,850" }
+        { from: "FreshBox Hub", to: "Picked up", status: "clean", label: "00:52" },
+        { from: "Pier 14", to: "Stalled 11m", status: "danger", label: "Now" },
+        { from: "420 Pine St", to: "ETA +24m", status: "warning", label: "Target" }
       ],
       timeline: [
-        { time: "Baseline", title: "Normal spend", desc: "$120–$450 vendor payments from Seattle MacBook", type: "clean" },
-        { time: "00:36", title: "Password reset", desc: "SMS recovery triggered from unknown session", type: "warning" },
-        { time: "00:42", title: "VPN login", desc: "Frankfurt cloud browser (headless Chrome)", type: "critical" },
-        { time: "01:00", title: "New bank linked", desc: "External checking ••••7741 added", type: "critical" },
-        { time: "01:14", title: "Payout held ($4,850)", desc: "Flagged by RULE-402 & RULE-109", type: "current" }
+        { time: "00:52", title: "Picked up", desc: "3 cold-chain items scanned", type: "clean" },
+        { time: "01:03", title: "Route stalled", desc: "No GPS movement for 11 min", type: "critical" },
+        { time: "01:14", title: "SLA alert", desc: "Nearby courier #22 is 400m away", type: "current" }
       ],
       triggeredRules: [
-        { id: "RULE-402", name: "NEW_PAYOUT_ACCOUNT_GT_3K", label: "New payout bank > $3,000", severity: "CRITICAL", condition: "Added < 2h ago · $4,850 transfer", action: "Hold payout" },
-        { id: "RULE-109", name: "IMPOSSIBLE_LOGIN_DISTANCE", label: "Impossible login distance", severity: "CRITICAL", condition: "8,210 km jump in 38 min", action: "Hold & review" },
-        { id: "RULE-214", name: "DATACENTER_VPN_PAYOUT", label: "VPN on instant payout", severity: "HIGH", condition: "Datacenter IP during cash-out", action: "Route to queue" }
+        { id: "RULE-402", name: "COLD_CHAIN_STALL_GT_10M", label: "Cold bag stalled > 10m", severity: "CRITICAL", condition: "11m no movement · 4°C bag" },
+        { id: "RULE-109", name: "VIP_SLA_BREACH_RISK", label: "VIP ETA drift > 15m", severity: "HIGH", condition: "+24m over promised window" }
       ],
       status: "HIGH_RISK",
       ruleConflict: false,
@@ -129,106 +117,98 @@ const SENTRY_DATA = {
     },
 
     {
-      id: "ALT-8920",
-      caseId: "CASE-4402",
+      id: "ORD-8920",
+      legacyId: "ALT-8920",
+      caseId: "INC-4402",
       customer: {
-        id: "CUST-38109",
+        id: "COU-3810",
         name: "David Nguyen",
-        email: "david@northstar-design.com",
+        email: "david@northstar.co",
         phone: "+1 (415) 555-0842",
-        accountAge: "4y 6m",
-        kycLevel: "Verified Business",
-        trustTier: "Trusted Pro",
-        lifetimeVolume: "$312,400",
+        accountAge: "4.8★ Pro",
+        kycLevel: "Scheduled Drop",
+        trustTier: "Pro Account",
+        lifetimeVolume: "86 orders",
         priorDisputes: 0,
-        activeCards: 3,
-        avgMonthlySpend: "$6,800",
-        homeLocation: "San Francisco, US"
+        activeCards: 2,
+        avgMonthlySpend: "9 / mo",
+        homeLocation: "88 Howard St · SoMa"
       },
       cardVisual: {
-        type: "Multi-Currency Travel Card",
-        panMasked: "•••• 4091",
-        cardholder: "DAVID NGUYEN",
-        expiry: "11/28",
+        type: "Scooter #09 · Express",
+        panMasked: "MAYA CHEN",
+        cardholder: "SF-4091 · 24 km/h",
+        expiry: "5.0★",
         gradient: "linear-gradient(135deg, #322761 0%, #5c49a8 100%)",
-        brand: "MASTERCARD",
+        brand: "LIVE",
         chipColor: "#e2e8f0",
-        status: "RULE_CONFLICT_HOLD"
+        status: "REROUTE"
       },
       transaction: {
-        id: "TX-9904215",
-        amount: 1640.00,
-        currency: "USD",
-        amountFormatted: "$1,640.00",
-        type: "Card Present / Apple Pay POS",
-        merchant: "Shibuya Excel Hotel Tokyo",
-        mcc: "7011 — Hotels & Lodging",
-        paymentMethod: "Multi-Currency Card (•••• 4091)",
-        timestamp: "Today 01:08 UTC (12m ago)",
-        velocity10m: "$1,640.00",
-        velocity24h: "$1,724.00",
-        baselineNormal: "$480.00"
+        id: "DLV-99041",
+        amount: 6,
+        currency: "MIN",
+        amountFormatted: "Pin check",
+        type: "Priority · Office Drop",
+        merchant: "Blue Bottle Roastery",
+        mcc: "2 boxes · Fragile",
+        paymentMethod: "Scooter #09",
+        timestamp: "01:08 (12m ago)",
+        velocity10m: "On time",
+        velocity24h: "1.9 km",
+        baselineNormal: "14m ETA"
       },
       velocityCurve: {
-        labels: ["00:10", "00:25", "00:40", "00:50", "00:58", "01:04", "01:08"],
-        baselineValues: [140, 210, 180, 290, 320, 280, 310],
-        actualValues:   [140, 210, 180, 290, 320, 364, 1640],
-        spikeValue: "$1,640",
-        spikeLabel: "HOTEL CHECK-IN AUTH"
+        labels: ["00:54", "00:57", "01:00", "01:02", "01:04", "01:06", "01:08"],
+        baselineValues: [8, 10, 11, 12, 13, 14, 14],
+        actualValues:   [8, 10, 11, 12, 13, 16, 20],
+        spikeValue: "+6 min",
+        spikeLabel: "GATE HOLD"
       },
       geoHop: {
-        origin: { name: "San Francisco (Home)", lat: 37.77, lon: -122.42, ip: "76.102.19.84", country: "US" },
-        destination: { name: "Tokyo (Hotel POS)", lat: 35.66, lon: 139.70, ip: "210.148.92.14", country: "JP" },
-        distanceKm: "8,280 km",
-        timeDeltaMin: "14h 30m",
-        speedKmh: "571 km/h",
+        origin: { name: "Ferry Plaza", lat: 37.79, lon: -122.39, ip: "ZONE-FP", country: "SF" },
+        destination: { name: "SoMa Loft", lat: 37.78, lon: -122.40, ip: "ZONE-SM", country: "SF" },
+        distanceKm: "1.9 km",
+        timeDeltaMin: "4m left",
+        speedKmh: "24 km/h",
         isImpossible: false,
-        verdict: "Plausible travel · Matches ANA flight"
-      },
-      beneficiary: {
-        name: "Shibuya Excel Hotel Tokyo",
-        bank: "Sumitomo Mitsui Card Co.",
-        accountNumber: "JP-POS-7011-8841",
-        addedAgo: "In-person card tap",
-        isNew: false,
-        riskRating: "VERIFIED_MERCHANT",
-        fatfJurisdiction: "Standard Japan"
+        verdict: "Arrived · Lobby drop-off approved by recipient"
       },
       device: {
-        fingerprint: "dev_applepay_iphone15_4091",
-        osReported: "Apple Pay (iPhone 15 Pro)",
-        actualHardware: "Biometric Tokenized NFC Tap",
-        formFactor: "In-person contactless",
+        fingerprint: "2 boxes · Coffee",
+        osReported: "Maya C. · Scooter",
+        actualHardware: "GPS Verified · At Gate",
+        formFactor: "Battery 84%",
         isMismatch: false,
         isTor: false,
         isVpn: false,
-        proxyLabel: "Verified POS Terminal",
-        screenRes: "Face ID Verified",
-        deviceHistory: "Customer primary phone (14 mo)"
+        proxyLabel: "Clear Sky",
+        screenRes: "Photo Ready",
+        deviceHistory: "Lobby pin confirmed"
       },
       riskSpectrum: {
         totalScore: 58,
         grade: "RULE_CONFLICT",
-        recommendation: "OVERRIDE & ALLOW (VERIFIED TRAVEL)",
+        recommendation: "APPROVE DROP-OFF",
         breakdown: [
-          { category: "Cross-border rule", score: 38, max: 40, color: "#fe678a", icon: "alertTriangle" },
-          { category: "Trusted traveler", score: -20, max: 20, color: "#12805c", icon: "shieldCheck" },
-          { category: "Face ID POS tap", score: 4, max: 20, color: "#4496c8", icon: "bank" }
+          { category: "Pin moved 120m", score: 34, max: 40, color: "#b4690e" },
+          { category: "Trusted customer", score: -18, max: 20, color: "#12805c" },
+          { category: "Photo proof ready", score: 6, max: 20, color: "#4496c8" }
         ]
       },
       entityGraph: [
-        { from: "David Nguyen", to: "Card ••4091", status: "clean", label: "Trusted 4y" },
-        { from: "Card ••4091", to: "Apple Pay NFC", status: "clean", label: "Face ID" },
-        { from: "Apple Pay NFC", to: "Shibuya Hotel", status: "warning", label: "Rule Conflict" }
+        { from: "Blue Bottle", to: "Picked up", status: "clean", label: "00:55" },
+        { from: "SoMa Gate", to: "Pin shifted", status: "warning", label: "120m" },
+        { from: "Lobby Desk", to: "Ready to drop", status: "clean", label: "Photo" }
       ],
       timeline: [
-        { time: "2d ago", title: "Flight booked", desc: "SFO → Tokyo on ANA ($1,380)", type: "clean" },
-        { time: "14h ago", title: "SFO airport tap", desc: "Verified Apple Pay coffee ($12.40)", type: "clean" },
-        { time: "01:08", title: "Hotel check-in ($1,640)", desc: "RULE-301 conflicted with RULE-012", type: "warning" }
+        { time: "00:55", title: "Picked up", desc: "2 coffee catering boxes", type: "clean" },
+        { time: "01:05", title: "Drop pin updated", desc: "Moved 120m to South Lobby", type: "warning" },
+        { time: "01:08", title: "Awaiting release", desc: "Courier ready with lobby photo", type: "warning" }
       ],
       triggeredRules: [
-        { id: "RULE-301", name: "CROSS_BORDER_HIGH_TICKET_HOLD", label: "Cross-border hold > $1,000", severity: "HIGH", condition: "Foreign hotel tap ($1,640)", action: "Conflict review" },
-        { id: "RULE-012", name: "TRUSTED_TRAVELER_EXEMPTION", label: "Trusted traveler exemption", severity: "LOW", condition: "4y tenure · 0 disputes", action: "Allow silently" }
+        { id: "RULE-301", name: "PIN_SHIFT_GT_100M", label: "Drop pin shifted > 100m", severity: "HIGH", condition: "120m shift to South Lobby" },
+        { id: "RULE-012", name: "TRUSTED_LOBBY_DROP", label: "Verified office lobby", severity: "LOW", condition: "0 missing claims · 86 orders" }
       ],
       status: "RULE_CONFLICT",
       ruleConflict: true,
@@ -236,212 +216,193 @@ const SENTRY_DATA = {
     },
 
     {
-      id: "ALT-8919",
-      caseId: "CASE-4403",
+      id: "ORD-8919",
+      legacyId: "ALT-8919",
+      caseId: "INC-4403",
       customer: {
-        id: "CUST-10492",
+        id: "COU-1049",
         name: "Kevin Tran",
-        email: "ktran.shop88@tempmail.plus",
-        phone: "+1 (512) 555-0812",
-        accountAge: "4 days",
-        kycLevel: "Basic Email Only",
-        trustTier: "New Account",
-        lifetimeVolume: "$42.00",
+        email: "ktran@eastside.io",
+        phone: "+1 (415) 555-0812",
+        accountAge: "New",
+        kycLevel: "Standard Parcel",
+        trustTier: "Standard",
+        lifetimeVolume: "2 orders",
         priorDisputes: 1,
         activeCards: 1,
-        avgMonthlySpend: "$0.00",
-        homeLocation: "Austin, US"
+        avgMonthlySpend: "1 / mo",
+        homeLocation: "910 Oak Ave · Eastside"
       },
       cardVisual: {
-        type: "Virtual Prepaid Card",
-        panMasked: "•••• 1084",
-        cardholder: "KEVIN TRAN",
-        expiry: "03/27",
+        type: "Van #03 · Heavy",
+        panMasked: "OMAR FARUK",
+        cardholder: "SF-1084 · RETURN",
+        expiry: "4.7★",
         gradient: "linear-gradient(135deg, #1b1438 0%, #322761 100%)",
-        brand: "VISA",
+        brand: "HOLD",
         chipColor: "#4496c8",
-        status: "FROZEN_CARDING"
+        status: "FROZEN"
       },
       transaction: {
-        id: "TX-9904209",
-        amount: 9.99,
-        currency: "USD",
-        amountFormatted: "$9.99",
-        type: "Online Checkout / Card Probe",
-        merchant: "Razer Gold Digital Gift Cards",
-        mcc: "5816 — Digital Goods & Gift Cards",
-        paymentMethod: "Virtual Card (•••• 1084)",
-        timestamp: "Today 01:02 UTC (18m ago)",
-        velocity10m: "34 attempts / 90s",
-        velocity24h: "86 attempts",
-        baselineNormal: "1 tx / week"
+        id: "DLV-99039",
+        amount: 3,
+        currency: "TRY",
+        amountFormatted: "3× failed",
+        type: "Signature Required",
+        merchant: "TechZone Hub",
+        mcc: "1 box · Electronics",
+        paymentMethod: "Van #03",
+        timestamp: "01:02 (18m ago)",
+        velocity10m: "3 attempts",
+        velocity24h: "5.4 km",
+        baselineNormal: "1 attempt"
       },
       velocityCurve: {
-        labels: ["00:55", "00:58", "01:00", "01:01", "01:02", "01:02:30", "01:02:45"],
-        baselineValues: [0, 0, 0, 1, 1, 1, 1],
-        actualValues:   [0, 2, 6, 14, 24, 30, 34],
-        spikeValue: "34 req/90s",
-        spikeLabel: "CARD TESTING BURST"
+        labels: ["00:35", "00:40", "00:45", "00:50", "00:54", "00:58", "01:02"],
+        baselineValues: [10, 12, 14, 15, 16, 17, 18],
+        actualValues:   [10, 14, 20, 26, 32, 38, 46],
+        spikeValue: "3 fails",
+        spikeLabel: "NO ANSWER"
       },
       geoHop: {
-        origin: { name: "Austin (Signup)", lat: 30.27, lon: -97.74, ip: "24.155.82.11", country: "US" },
-        destination: { name: "Singapore (Proxy)", lat: 1.35, lon: 103.82, ip: "103.214.68.90", country: "SG" },
-        distanceKm: "15,820 km",
-        timeDeltaMin: "Instant",
-        speedKmh: "Automated",
+        origin: { name: "TechZone Hub", lat: 37.76, lon: -122.41, ip: "ZONE-TZ", country: "SF" },
+        destination: { name: "Eastside", lat: 37.77, lon: -122.44, ip: "ZONE-ES", country: "SF" },
+        distanceKm: "5.4 km",
+        timeDeltaMin: "Return",
+        speedKmh: "Paused",
         isImpossible: true,
-        verdict: "Automated script · 34 probes via proxy"
-      },
-      beneficiary: {
-        name: "Razer Gold Digital Store",
-        bank: "Stripe Merchant Settlement",
-        accountNumber: "MERCH-5816-RAZER",
-        addedAgo: "Online checkout",
-        isNew: false,
-        riskRating: "HIGH_FRAUD_TARGET_MCC",
-        fatfJurisdiction: "Digital Gift Cards"
+        verdict: "3 failed doorbells · Auto-return to hub"
       },
       device: {
-        fingerprint: "dev_auto_script_91a",
-        osReported: "Windows 11 (Chrome)",
-        actualHardware: "Automated Browser Script (Playwright)",
-        formFactor: "Automated container",
+        fingerprint: "1 box · Laptop",
+        osReported: "Omar F. · Van #03",
+        actualHardware: "3× Unreachable Door",
+        formFactor: "Signature lock",
         isMismatch: true,
         isTor: false,
         isVpn: true,
-        proxyLabel: "Rotating Residential Proxy",
-        screenRes: "800x600 (Headless)",
-        deviceHistory: "Shared across 14 failed cards"
+        proxyLabel: "No Answer",
+        screenRes: "Locked Vault",
+        deviceHistory: "Returning to TechZone"
       },
       riskSpectrum: {
         totalScore: 96,
         grade: "HIGH_RISK",
-        recommendation: "PERMANENT CARD & ACCOUNT LOCK",
+        recommendation: "RETURN TO HUB",
         breakdown: [
-          { category: "Card testing burst", score: 38, max: 40, color: "#fe678a", icon: "zap" },
-          { category: "Automated script", score: 32, max: 35, color: "#fe678a", icon: "laptop" },
-          { category: "Disposable email", score: 16, max: 15, color: "#5c49a8", icon: "alertTriangle" },
-          { category: "Rotating proxy", score: 10, max: 10, color: "#4496c8", icon: "shield" }
+          { category: "3 failed handoffs", score: 40, max: 40, color: "#fe678a" },
+          { category: "High-value parcel", score: 34, max: 35, color: "#5c49a8" },
+          { category: "No phone reply", score: 22, max: 25, color: "#4496c8" }
         ]
       },
       entityGraph: [
-        { from: "SG Proxy Bot", to: "Card ••1084", status: "danger", label: "34 Probes" },
-        { from: "Card ••1084", to: "Razer Gold", status: "danger", label: "Auto-Locked" }
+        { from: "TechZone Hub", to: "Van #03", status: "clean", label: "00:34" },
+        { from: "910 Oak Ave", to: "3× No Answer", status: "danger", label: "Blocked" },
+        { from: "Return Route", to: "Hub Locker", status: "danger", label: "Auto-Hold" }
       ],
       timeline: [
-        { time: "4d ago", title: "Account signup", desc: "Disposable email @tempmail.plus", type: "warning" },
-        { time: "01:00", title: "Card testing burst", desc: "34 rapid charges ($1.99–$9.99)", type: "critical" },
-        { time: "01:02", title: "Auto-frozen", desc: "Locked by RULE-001", type: "critical" }
+        { time: "00:34", title: "Dispatched", desc: "High-value electronics parcel", type: "clean" },
+        { time: "00:54", title: "3rd failed knock", desc: "Phone unreachable, gate locked", type: "critical" },
+        { time: "01:02", title: "Return triggered", desc: "Auto-routed back to TechZone Hub", type: "critical" }
       ],
       triggeredRules: [
-        { id: "RULE-001", name: "RAPID_CARD_TESTING_VELOCITY", label: "Rapid card testing velocity", severity: "CRITICAL", condition: "34 attempts in 90s (< $15)", action: "Auto-lock card" },
-        { id: "RULE-509", name: "MULTI_CARD_DEVICE_CLUSTER", label: "Multi-card device cluster", severity: "CRITICAL", condition: "14 failed cards on same device", action: "Freeze account" }
+        { id: "RULE-001", name: "MAX_ATTEMPTS_RETURN", label: "3 failed attempts → Return", severity: "CRITICAL", condition: "Signature parcel unreachable" }
       ],
       status: "FROZEN",
       ruleConflict: false,
-      analystDecision: "AUTOMATED_FROZEN"
+      analystDecision: "Auto-returned to hub after 3 failed attempts"
     },
 
     {
-      id: "ALT-8918",
-      caseId: "CASE-4404",
+      id: "ORD-8918",
+      legacyId: "ALT-8918",
+      caseId: "INC-4404",
       customer: {
-        id: "CUST-55201",
+        id: "COU-5520",
         name: "Priya Sharma",
-        email: "priya.sharma@brightmail.com",
-        phone: "+1 (416) 555-0148",
-        accountAge: "2y 1m",
-        kycLevel: "Verified Personal",
-        trustTier: "Standard Verified",
-        lifetimeVolume: "$28,450",
+        email: "priya@brightmail.com",
+        phone: "+1 (415) 555-0148",
+        accountAge: "4.9★",
+        kycLevel: "Rx Verified",
+        trustTier: "Verified",
+        lifetimeVolume: "34 orders",
         priorDisputes: 0,
-        activeCards: 2,
-        avgMonthlySpend: "$1,150",
-        homeLocation: "Toronto, CA"
+        activeCards: 1,
+        avgMonthlySpend: "4 / mo",
+        homeLocation: "1450 Market · Midtown"
       },
       cardVisual: {
-        type: "Personal Wallet Debit",
-        panMasked: "•••• 6215",
-        cardholder: "PRIYA SHARMA",
-        expiry: "05/28",
+        type: "E-Bike #22 · MedPack",
+        panMasked: "LIAM PATEL",
+        cardholder: "SF-6215 · 2m AWAY",
+        expiry: "4.9★",
         gradient: "linear-gradient(135deg, #4496c8 0%, #322761 100%)",
-        brand: "VISA",
+        brand: "OTP",
         chipColor: "#fde68a",
-        status: "VERIFY_PENDING"
+        status: "VERIFY"
       },
       transaction: {
-        id: "TX-9904204",
-        amount: 1250.00,
-        currency: "CAD",
-        amountFormatted: "$1,250.00",
-        type: "Instant P2P Wallet Transfer",
-        merchant: "Apex Residential Rentals",
-        mcc: "6513 — Rent & Property Management",
-        paymentMethod: "Wallet Balance (•••• 6215)",
-        timestamp: "Today 00:54 UTC (26m ago)",
-        velocity10m: "$1,250.00",
-        velocity24h: "$1,310.00",
-        baselineNormal: "$220.00"
+        id: "DLV-99038",
+        amount: 2,
+        currency: "MIN",
+        amountFormatted: "2m away",
+        type: "Pharmacy · OTP Required",
+        merchant: "MedCare Pharmacy",
+        mcc: "1 sealed pack · Rx",
+        paymentMethod: "E-Bike #22",
+        timestamp: "00:54 (26m ago)",
+        velocity10m: "2m ETA",
+        velocity24h: "1.4 km",
+        baselineNormal: "15m ETA"
       },
       velocityCurve: {
-        labels: ["00:00", "00:10", "00:20", "00:30", "00:40", "00:48", "00:54"],
-        baselineValues: [90, 140, 120, 180, 210, 190, 220],
-        actualValues:   [90, 140, 120, 180, 210, 250, 1250],
-        spikeValue: "$1,250",
-        spikeLabel: "NEW DEVICE TRANSFER"
+        labels: ["00:40", "00:43", "00:46", "00:48", "00:50", "00:52", "00:54"],
+        baselineValues: [6, 8, 9, 11, 12, 13, 14],
+        actualValues:   [6, 8, 9, 11, 12, 14, 15],
+        spikeValue: "2m ETA",
+        spikeLabel: "OTP READY"
       },
       geoHop: {
-        origin: { name: "Toronto (Home)", lat: 43.65, lon: -79.38, ip: "99.241.18.104", country: "CA" },
-        destination: { name: "Toronto (Mobile)", lat: 43.66, lon: -79.39, ip: "99.241.18.104", country: "CA" },
+        origin: { name: "MedCare Hub", lat: 37.78, lon: -122.42, ip: "ZONE-MC", country: "SF" },
+        destination: { name: "Midtown", lat: 37.77, lon: -122.41, ip: "ZONE-MT", country: "SF" },
         distanceKm: "1.4 km",
-        timeDeltaMin: "2h 15m",
-        speedKmh: "Local",
+        timeDeltaMin: "2m left",
+        speedKmh: "On Time",
         isImpossible: false,
-        verdict: "Same home Wi-Fi · Likely new phone"
-      },
-      beneficiary: {
-        name: "Apex Residential Rentals Ltd.",
-        bank: "RBC Royal Bank",
-        accountNumber: "CA-EFT-003-88210",
-        addedAgo: "First-time transfer",
-        isNew: true,
-        riskRating: "STANDARD_BUSINESS",
-        fatfJurisdiction: "Verified Canadian Business"
+        verdict: "Arriving in 2 min · Send handoff OTP"
       },
       device: {
-        fingerprint: "dev_ios18_new_772b",
-        osReported: "iOS 18.2 (Wallet App)",
-        actualHardware: "iPhone 16 Pro (Genuine App Attest)",
-        formFactor: "Mobile app",
+        fingerprint: "1 sealed Rx pack",
+        osReported: "Liam P. · E-Bike",
+        actualHardware: "GPS Live · 200m Away",
+        formFactor: "Battery 91%",
         isMismatch: false,
         isTor: false,
         isVpn: false,
-        proxyLabel: "Home ISP (Rogers Canada)",
-        screenRes: "Genuine iOS Device",
-        deviceHistory: "New device enrolled 22m ago"
+        proxyLabel: "Clear Route",
+        screenRes: "Tamper Seal OK",
+        deviceHistory: "Awaiting customer OTP"
       },
       riskSpectrum: {
-        totalScore: 66,
+        totalScore: 54,
         grade: "NEEDS_VERIFICATION",
-        recommendation: "REQUEST STEP-UP 2FA",
+        recommendation: "PING CUSTOMER (OTP)",
         breakdown: [
-          { category: "New iPhone 16 Pro", score: 28, max: 35, color: "#b4690e", icon: "laptop" },
-          { category: "First-time payee", score: 22, max: 25, color: "#5c49a8", icon: "bank" },
-          { category: "Larger transfer", score: 16, max: 25, color: "#4496c8", icon: "trendingUp" }
+          { category: "Rx OTP required", score: 32, max: 40, color: "#5c49a8" },
+          { category: "2 min to arrival", score: 22, max: 30, color: "#4496c8" }
         ]
       },
       entityGraph: [
-        { from: "Priya Sharma", to: "New iPhone", status: "warning", label: "22m old" },
-        { from: "New iPhone", to: "Home Wi-Fi", status: "clean", label: "Known ISP" },
-        { from: "Home Wi-Fi", to: "Apex Rentals", status: "warning", label: "2FA Hold" }
+        { from: "MedCare", to: "Sealed Pack", status: "clean", label: "00:41" },
+        { from: "E-Bike #22", to: "200m away", status: "clean", label: "On time" },
+        { from: "Midtown", to: "OTP Handoff", status: "warning", label: "Ping" }
       ],
       timeline: [
-        { time: "2h ago", title: "Local grocery tap", desc: "Loblaws Toronto ($60) on previous iPhone", type: "clean" },
-        { time: "00:32", title: "New phone login", desc: "iPhone 16 Pro on usual home Wi-Fi", type: "warning" },
-        { time: "00:54", title: "Rent transfer ($1,250)", desc: "Waiting for 2FA confirmation", type: "current" }
+        { time: "00:41", title: "Pharmacy pickup", desc: "Tamper-sealed Rx bag scanned", type: "clean" },
+        { time: "00:54", title: "Arriving soon", desc: "200m from drop-off · OTP pending", type: "current" }
       ],
       triggeredRules: [
-        { id: "RULE-208", name: "NEW_DEVICE_FIRST_TRANSFER_GT_1K", label: "New device transfer > $1,000", severity: "MEDIUM", condition: "Device age < 24h · $1,250 P2P", action: "Request 2FA" }
+        { id: "RULE-208", name: "RX_HANDOFF_OTP", label: "Pharmacy OTP handoff", severity: "MEDIUM", condition: "Send 4-digit code before drop" }
       ],
       status: "NEEDS_VERIFICATION",
       ruleConflict: false,
@@ -452,59 +413,59 @@ const SENTRY_DATA = {
   rulesInventory: [
     {
       id: "RULE-402",
-      name: "NEW_PAYOUT_ACCOUNT_GT_3K",
-      category: "Account Takeover & Payouts",
+      name: "COLD_CHAIN_STALL_GT_10M",
+      category: "Cold Chain & SLA",
       status: "ACTIVE",
-      logic: "PayoutAccountAge < 2h AND TransferAmount > $3,000 USD",
+      logic: "BagType == 'Cold' AND StationaryMinutes > 10",
       action: "HOLD_TRANSACTION_FOR_ANALYST_QUEUE",
-      triggered24h: 38,
-      falsePositiveRate: "1.8%",
-      author: "Payments Risk Team"
+      triggered24h: 18,
+      falsePositiveRate: "1.2%",
+      author: "Dispatch Ops"
     },
     {
       id: "RULE-109",
-      name: "IMPOSSIBLE_LOGIN_DISTANCE",
-      category: "Location & Session",
+      name: "VIP_SLA_BREACH_RISK",
+      category: "ETA & Routing",
       status: "ACTIVE",
-      logic: "LoginDistanceKm(Session_N, Session_N-1) / DeltaHours > 900",
+      logic: "CustomerTier == 'VIP' AND EtaDriftMin > 15",
       action: "SUSPEND_SESSION_AND_REQUIRE_STEP_UP",
-      triggered24h: 84,
-      falsePositiveRate: "3.2%",
-      author: "Fraud Engineering"
+      triggered24h: 34,
+      falsePositiveRate: "2.4%",
+      author: "Routing Engine"
     },
     {
       id: "RULE-001",
-      name: "RAPID_CARD_TESTING_VELOCITY",
-      category: "Card Testing & Bots",
+      name: "MAX_ATTEMPTS_RETURN",
+      category: "Handoff & Returns",
       status: "ACTIVE",
-      logic: "AuthAttempts60s > 10 AND AvgAmount < $15 FROM SameDeviceOrIP",
+      logic: "FailedAttempts >= 3 AND SignatureRequired == true",
       action: "IMMEDIATE_CARD_LOCK_AND_IP_DROP",
-      triggered24h: 312,
-      falsePositiveRate: "0.1%",
-      author: "Automated Edge Controls"
+      triggered24h: 12,
+      falsePositiveRate: "0.0%",
+      author: "Hub Automation"
     },
     {
       id: "RULE-301",
-      name: "CROSS_BORDER_HIGH_TICKET_HOLD",
-      category: "Cross-Border Cards",
+      name: "PIN_SHIFT_GT_100M",
+      category: "Drop-Off Safety",
       status: "ACTIVE",
-      logic: "Country(Tx) != HomeCountry AND MCC in [7011, 5732, 5944] AND Amount > $1,000",
+      logic: "PinMoveDistanceMeters > 100 AND OrderValue > $40",
       action: "INTERACTIVE_HOLD",
-      triggered24h: 64,
-      falsePositiveRate: "12.4%",
-      author: "Card Risk Policy",
-      hasConflictNotice: "Conflicts with RULE-012 on Trusted Pro accounts"
+      triggered24h: 27,
+      falsePositiveRate: "9.8%",
+      author: "Delivery Quality",
+      hasConflictNotice: "Conflicts with RULE-012 on verified office lobbies"
     },
     {
       id: "RULE-012",
-      name: "TRUSTED_TRAVELER_EXEMPTION",
-      category: "Customer Experience",
+      name: "TRUSTED_LOBBY_DROP",
+      category: "VIP Experience",
       status: "ACTIVE",
-      logic: "TrustTier == 'Trusted Pro' AND AccountAge > 2y AND PriorDisputes == 0",
+      logic: "CompletedOrders > 25 AND MissingClaims == 0",
       action: "BYPASS_FRICTION_SEND_SILENT_SMS",
-      triggered24h: 19,
+      triggered24h: 41,
       falsePositiveRate: "0.0%",
-      author: "Payments Growth & Risk"
+      author: "Customer Ops"
     }
   ],
 
@@ -512,80 +473,60 @@ const SENTRY_DATA = {
     {
       id: "AUD-99120",
       timestamp: "2026-09-16 01:22:14 UTC",
-      actor: "Hannah Cole (Payment Risk Lead)",
-      entity: "ALT-8919 / CUST-10492",
-      action: "PERMANENT_FREEZE_ACCOUNT",
-      rationale: "Confirmed card testing script. 34 rapid gift-card attempts with disposable email and rotating proxy.",
-      verdict: "CONFIRMED_FRAUD",
+      actor: "Hannah Cole (Dispatch Lead)",
+      entity: "ORD-8919 / COU-1049",
+      action: "RETURN_TO_HUB",
+      rationale: "3 failed delivery attempts. Parcel routed back to TechZone Hub locker.",
+      verdict: "RETURNED",
       riskScoreAfter: 96
     },
     {
       id: "AUD-99119",
       timestamp: "2026-09-16 01:04:38 UTC",
-      actor: "SENTRY Autopilot Engine",
-      entity: "TX-9904209",
-      action: "VELOCITY_AUTO_RATE_LIMIT",
-      rationale: "Velocity threshold exceeded: 34 card probes in 90 seconds. RULE-001 locked virtual card.",
-      verdict: "SYSTEM_CONTAINMENT",
+      actor: "SENTRY Auto-Dispatch",
+      entity: "ORD-8919",
+      action: "AUTO_RETURN_TRIGGERED",
+      rationale: "3rd failed doorbell logged by Van #03.",
+      verdict: "CONTAINED",
       riskScoreAfter: 96
     },
     {
       id: "AUD-99118",
       timestamp: "2026-09-16 00:32:10 UTC",
-      actor: "Sarah Jenkins (Risk Manager)",
-      entity: "ALT-8894 / CUST-77219",
-      action: "APPROVE_AND_UNFREEZE",
-      rationale: "Customer verified purchase via in-app callback. Legitimate laptop order for design agency.",
-      verdict: "FALSE_POSITIVE_RESOLVED",
+      actor: "Sarah Jenkins (Zone Lead)",
+      entity: "ORD-8894 / COU-7721",
+      action: "REASSIGN_COURIER",
+      rationale: "Swapped to E-Bike #19 (300m away). Delivered 4m early.",
+      verdict: "ON_TIME",
       riskScoreAfter: 12
     }
   ]
 };
 
-// ---------------------------------------------------------------------------
-// Workflow seed (cases, customers, extra ledger rows, analytics series).
-// This file is the single seed for the local data store (js/store.js). User changes
-// are written to sessionStorage and never back into this file.
-// ---------------------------------------------------------------------------
 SENTRY_DATA.cases = [
-  { id: "CASE-4401", alertIds: ["ALT-8921"], priority: "P0 CRITICAL", status: "UNDER_REVIEW", owner: "Hannah Cole", queue: "ATO / Payouts", sla: "08m 14s", opened: "18m ago", customerId: "CUST-90412", customer: "Rachel Kim", amount: "$4,850.00", risk: 91, title: "NEW PAYOUT ACCOUNT GT 3K", summary: "Instant bank payout after SMS password reset from remote VPN", notes: [], evidence: [], resolution: null },
-  { id: "CASE-4402", alertIds: ["ALT-8920"], priority: "P1 CONFLICT", status: "CONFLICT_TRIAGE", owner: "Hannah Cole", queue: "Travel Exceptions", sla: "32m 00s", opened: "24m ago", customerId: "CUST-38109", customer: "David Nguyen", amount: "$1,640.00", risk: 58, title: "CROSS BORDER HIGH TICKET HOLD", summary: "Apple Pay hotel check-in at Shibuya Excel Hotel Tokyo", notes: [], evidence: [], resolution: null },
-  { id: "CASE-4403", alertIds: ["ALT-8919"], priority: "P0 AUTO", status: "CONTAINED", owner: "SENTRY Autopilot", queue: "Card Testing", sla: "COMPLETED", opened: "41m ago", customerId: "CUST-10492", customer: "Kevin Tran", amount: "$9.99", risk: 96, title: "RAPID CARD TESTING VELOCITY", summary: "34 rapid gift-card probes at Razer Gold Digital Store", notes: [], evidence: [], resolution: null },
-  { id: "CASE-4404", alertIds: ["ALT-8918"], priority: "P1 VERIFY", status: "AWAITING_CUSTOMER", owner: "Hannah Cole", queue: "Wallet Transfers", sla: "44m 10s", opened: "26m ago", customerId: "CUST-55201", customer: "Priya Sharma", amount: "$1,250.00", risk: 66, title: "NEW DEVICE FIRST TRANSFER GT 1K", summary: "First rent transfer from newly upgraded iPhone on home Wi-Fi", notes: [], evidence: [], resolution: null },
-  { id: "CASE-4398", alertIds: [], priority: "P1 HIGH", status: "PENDING_EVIDENCE", owner: "Mina Patel", queue: "Account Takeover", sla: "51m 20s", opened: "11m ago", customerId: "CUST-77219", customer: "Sarah Keene", amount: "$2,890.00", risk: 81, title: "PASSWORD RESET & ELECTRONICS CHECKOUT", summary: "Password reset followed by high-value electronics order",
-    drivers: [{ category: "Device reset", score: 29 }, { category: "Credential change", score: 25 }, { category: "Spend anomaly", score: 27 }],
-    timeline: [{ time: "00:44", title: "Password reset", desc: "Recovery completed from an unrecognized Android browser." }, { time: "00:52", title: "New device signed in", desc: "Session started without prior wallet cookie history." }, { time: "01:06", title: "Checkout held", desc: "$2,890 electronics checkout routed for manual check." }],
-    notes: [{ id: "N-1", author: "Mina Patel", at: "2026-09-16 00:58 UTC", text: "Requested device login history and sent in-app verification prompt." }], evidence: [{ id: "E-1", name: "device-session-log.pdf", addedBy: "Mina Patel", at: "2026-09-16 01:02 UTC" }], resolution: null },
-  { id: "CASE-4396", alertIds: [], priority: "P2 MEDIUM", status: "AWAITING_CUSTOMER", owner: "Leo Martins", queue: "Chargebacks", sla: "2h 18m", opened: "36m ago", customerId: "CUST-22018", customer: "Nora Jensen", amount: "$428.50", risk: 58, title: "REPEAT DISPUTE CLUSTER", summary: "Three chargeback disputes filed on digital delivery orders in 14 days",
-    drivers: [{ category: "Dispute frequency", score: 22 }, { category: "Same device delivery", score: 18 }, { category: "Account history", score: 18 }],
-    timeline: [{ time: "Yesterday", title: "Third dispute filed", desc: "Cardholder disputed a food & subscription order marked delivered." }, { time: "Today 00:18", title: "Pattern flagged", desc: "All three disputed orders came from the same home Wi-Fi and phone." }],
-    notes: [], evidence: [], resolution: null },
-  { id: "CASE-4391", alertIds: [], priority: "P2 REVIEW", status: "SUPERVISOR_REVIEW", owner: "Sarah Jenkins", queue: "Merchant Risk", sla: "3h 42m", opened: "1h ago", customerId: "MERCH-1182", customer: "GreenWave Ticketing", amount: "$34,600.00", risk: 73, title: "MERCHANT REFUND SPIKE", summary: "Merchant refund ratio jumped 4.2× above 30-day average after event cancellation",
-    drivers: [{ category: "Refund surge", score: 31 }, { category: "Payout exposure", score: 24 }, { category: "Rolling reserve check", score: 18 }],
-    timeline: [{ time: "23:10", title: "Refund spike begins", desc: "86 ticket refunds triggered within 22 minutes." }, { time: "00:03", title: "Reserve review opened", desc: "Payout reserve threshold crossed; routed to risk manager." }],
-    notes: [], evidence: [], resolution: null }
+  { id: "INC-4401", alertIds: ["ORD-8921"], priority: "P0 CRITICAL", status: "UNDER_REVIEW", owner: "Hannah Cole", queue: "Cold Chain", sla: "08m 14s", opened: "6m ago", customerId: "COU-9041", customer: "Rachel Kim", amount: "+24m late", risk: 91, title: "COLD CHAIN STALL · PIER 14", summary: "FreshBox cold bag stalled 11m in heavy rain", notes: [], evidence: [], resolution: null },
+  { id: "INC-4402", alertIds: ["ORD-8920"], priority: "P1 CONFLICT", status: "CONFLICT_TRIAGE", owner: "Hannah Cole", queue: "Office Drop", sla: "12m 00s", opened: "12m ago", customerId: "COU-3810", customer: "David Nguyen", amount: "Pin check", risk: 58, title: "PIN SHIFT · SOMA LOFT", summary: "Lobby drop-off moved 120m; photo ready", notes: [], evidence: [], resolution: null },
+  { id: "INC-4403", alertIds: ["ORD-8919"], priority: "P0 AUTO", status: "CONTAINED", owner: "SENTRY Auto-Dispatch", queue: "Returns", sla: "COMPLETED", opened: "18m ago", customerId: "COU-1049", customer: "Kevin Tran", amount: "3× failed", risk: 96, title: "3 FAILED ATTEMPTS · RETURN", summary: "TechZone parcel returning to hub locker", notes: [], evidence: [], resolution: null },
+  { id: "INC-4404", alertIds: ["ORD-8918"], priority: "P1 VERIFY", status: "AWAITING_CUSTOMER", owner: "Hannah Cole", queue: "Pharmacy", sla: "02m 10s", opened: "26m ago", customerId: "COU-5520", customer: "Priya Sharma", amount: "2m away", risk: 54, title: "RX OTP HANDOFF · MIDTOWN", summary: "Courier 200m away; waiting on 4-digit OTP", notes: [], evidence: [], resolution: null }
 ];
 
 SENTRY_DATA.extraCustomers = [
-  { id: "CUST-77219", name: "Sarah Keene", email: "s.keene@northline.co", trustTier: "Verified Standard", accountAge: "2y 9m", lifetimeVolume: "$64,240", disputes: 1, risk: 81, segment: "Business Wallet", status: "REVIEW", devices: 4, home: "Chicago, US" },
-  { id: "CUST-22018", name: "Nora Jensen", email: "nora.jensen@mailbox.dk", trustTier: "Standard", accountAge: "1y 4m", lifetimeVolume: "$11,980", disputes: 3, risk: 58, segment: "Personal Wallet", status: "MONITOR", devices: 2, home: "Copenhagen, DK" },
-  { id: "CUST-66104", name: "Amir Haddad", email: "amir@starlane.ae", trustTier: "Trusted Pro", accountAge: "5y 1m", lifetimeVolume: "$214,320", disputes: 0, risk: 22, segment: "Business Wallet", status: "CLEAR", devices: 3, home: "Dubai, AE" },
-  { id: "CUST-51029", name: "Maya Ito", email: "maya@shiro-studio.jp", trustTier: "Verified Standard", accountAge: "3y 7m", lifetimeVolume: "$52,430", disputes: 0, risk: 34, segment: "Business Wallet", status: "CLEAR", devices: 2, home: "Tokyo, JP" }
+  { id: "COU-7721", name: "Alex Mendez", email: "ebike-14@sentryfleet.app", trustTier: "4.9★ E-Bike", accountAge: "2y 4m", lifetimeVolume: "3,420 drops", disputes: 0, risk: 82, segment: "Downtown Zone", status: "STALLED", devices: 1, home: "Pier 14 · SF" },
+  { id: "COU-2201", name: "Maya Chen", email: "scooter-09@sentryfleet.app", trustTier: "5.0★ Scooter", accountAge: "1y 8m", lifetimeVolume: "2,180 drops", disputes: 0, risk: 24, segment: "SoMa Zone", status: "ACTIVE", devices: 1, home: "SoMa · SF" },
+  { id: "COU-6610", name: "Liam Patel", email: "ebike-22@sentryfleet.app", trustTier: "4.9★ MedPack", accountAge: "3y 1m", lifetimeVolume: "4,890 drops", disputes: 0, risk: 18, segment: "Midtown Zone", status: "ACTIVE", devices: 1, home: "Midtown · SF" },
+  { id: "COU-5102", name: "Omar Faruk", email: "van-03@sentryfleet.app", trustTier: "4.7★ Van", accountAge: "1y 2m", lifetimeVolume: "1,140 drops", disputes: 1, risk: 64, segment: "Eastside Zone", status: "RETURNING", devices: 1, home: "Eastside · SF" }
 ];
 
 SENTRY_DATA.auditLog.push(
-  { id: "AUD-99117", timestamp: "2026-09-15 23:51:12 UTC", actor: "SENTRY Rule Service", entity: "RULE-301", action: "POLICY_EVALUATED", rationale: "Cross-border hotel hold evaluated against Trusted Pro traveler exemption.", verdict: "CONFLICT_ROUTED", riskScoreAfter: 58 },
-  { id: "AUD-99116", timestamp: "2026-09-15 23:42:09 UTC", actor: "Mina Patel (Fraud Analyst)", entity: "CASE-4398", action: "EVIDENCE_REQUESTED", rationale: "Requested device session history and sent customer verification prompt before final decision.", verdict: "PENDING_EVIDENCE", riskScoreAfter: 81 },
-  { id: "AUD-99115", timestamp: "2026-09-15 23:18:44 UTC", actor: "SENTRY Auth Gateway", entity: "CUST-66104", action: "STEP_UP_PASSED", rationale: "Face ID check completed on the customer's registered phone.", verdict: "ALLOWED_CLEAN", riskScoreAfter: 18 }
+  { id: "AUD-99117", timestamp: "2026-09-15 23:51:12 UTC", actor: "SENTRY Auto-Dispatch", entity: "RULE-301", action: "PIN_CHECK_ROUTED", rationale: "120m lobby pin move matched verified office drop.", verdict: "REVIEW", riskScoreAfter: 58 },
+  { id: "AUD-99115", timestamp: "2026-09-15 23:18:44 UTC", actor: "SENTRY OTP Service", entity: "COU-6610", action: "STEP_UP_PASSED", rationale: "Customer confirmed 4-digit pharmacy handoff code.", verdict: "DELIVERED", riskScoreAfter: 12 }
 );
 
-// Daily operational series: 90 days ending on the scenario date.
-// Deterministic (seeded PRNG) so every reset produces identical numbers.
 SENTRY_DATA.analyticsDaily = (() => {
   let seed = 4401;
   const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-  const typologies = ["Account takeover", "Carding / bots", "Friendly fraud", "Merchant abuse"];
-  const channels = ["Wire", "Card", "ACH"];
+  const typologies = ["Traffic delay", "Pin mismatch", "Failed handoff", "Weather surge"];
+  const channels = ["E-Bike", "Scooter", "Van"];
   const end = Date.UTC(2026, 8, 16);
   const rows = [];
   for (let d = 89; d >= 0; d--) {
@@ -593,10 +534,10 @@ SENTRY_DATA.analyticsDaily = (() => {
     const weekday = new Date(end - d * 86400000).getUTCDay();
     typologies.forEach((typology, ti) => {
       channels.forEach((channel, ci) => {
-        const base = [9, 14, 6, 4][ti] * [0.8, 1.4, 0.6][ci] * (weekday === 0 || weekday === 6 ? 0.7 : 1);
-        const alerts = Math.max(0, Math.round(base * (0.6 + rand() * 0.9)));
-        const blocked = Math.round(alerts * (0.18 + rand() * 0.14));
-        const stepUp = Math.round(alerts * (0.05 + rand() * 0.06));
+        const base = [12, 9, 5, 6][ti] * [1.3, 1.0, 0.7][ci] * (weekday === 0 || weekday === 6 ? 1.25 : 1);
+        const alerts = Math.max(0, Math.round(base * (0.65 + rand() * 0.85)));
+        const blocked = Math.round(alerts * (0.20 + rand() * 0.14));
+        const stepUp = Math.round(alerts * (0.08 + rand() * 0.08));
         const escalated = Math.round(alerts * (0.02 + rand() * 0.04));
         rows.push({ date, typology, channel, alerts, blocked, stepUp, escalated, approved: Math.max(0, alerts - blocked - stepUp - escalated) });
       });

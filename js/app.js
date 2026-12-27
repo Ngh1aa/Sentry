@@ -4,12 +4,12 @@
 class SentryFraudConsole {
   constructor() {
     this.currentView = 'queue';
-    this.activeAlertId = 'ALT-8921';
+    this.activeAlertId = 'ORD-8921';
     this.currentFilter = 'ALL';
     this.searchTerm = '';
     this.selectedTag = '';
     this.pendingDecision = null;
-    this.decisionMinRationaleLength = 20;
+    this.decisionMinRationaleLength = 0;
     this.routableViews = new Set(['queue', 'cases', 'rules', 'customers', 'analytics', 'audit']);
     this.routeSyncMuted = false;
     this.store = window.SentryStore;
@@ -96,7 +96,7 @@ class SentryFraudConsole {
       // preventDefault() is required because validation may focus the rationale
       // textarea during keydown; without it, the shortcut key itself is typed
       // into the rationale field after the guard blocks the action.
-      else if (this.currentView === 'queue' && (e.key === 'b' || e.key === 'B')) {
+      else if (this.currentView === 'queue' && (e.key === 'r' || e.key === 'R' || e.key === 'b' || e.key === 'B')) {
         e.preventDefault();
         this.requestDecision('FROZEN');
       } else if (this.currentView === 'queue' && (e.key === 'a' || e.key === 'A')) {
@@ -107,7 +107,7 @@ class SentryFraudConsole {
         this.requestDecision('NEEDS_VERIFICATION');
       } else if (this.currentView === 'queue' && e.key === 'Escape' && this.pendingDecision) {
         e.preventDefault();
-        this.cancelPendingDecision('Pending decision cancelled.');
+        this.cancelPendingDecision('Action cancelled.');
       }
     });
   }
@@ -162,11 +162,12 @@ class SentryFraudConsole {
       };
     }
 
-    const requestedAlertId = parts[1] || fallbackAlertId;
-    const alertExists = this.alerts.some(alert => alert.id === requestedAlertId);
+    const rawRequested = parts[1] || fallbackAlertId;
+    const matchedAlert = this.alerts.find(alert => alert.id === rawRequested || alert.legacyId === rawRequested);
+    const alertExists = Boolean(matchedAlert);
     return {
       view: 'queue',
-      alertId: alertExists ? requestedAlertId : fallbackAlertId,
+      alertId: matchedAlert ? matchedAlert.id : fallbackAlertId,
       missingAlertId: parts[1] && !alertExists ? parts[1] : null,
       valid: parts.length <= 2 && alertExists
     };
@@ -237,15 +238,15 @@ class SentryFraudConsole {
 
   updateDocumentTitle() {
     const labels = {
-      queue: 'Alert Queue',
-      cases: 'Cases',
-      rules: 'Rules Engine',
-      customers: 'Customers',
+      queue: 'Live Queue',
+      cases: 'Incidents',
+      rules: 'Auto-Rules',
+      customers: 'Couriers',
       analytics: 'Analytics',
-      audit: 'Audit Log'
+      audit: 'Activity'
     };
     const context = this.currentView === 'queue' ? ` · ${this.activeAlertId}` : (this.routeParam ? ` · ${this.routeParam}` : '');
-    document.title = `SENTRY — ${labels[this.currentView] || 'Fraud & Risk Operations Console'}${context}`;
+    document.title = `SENTRY — ${labels[this.currentView] || 'Smart Delivery Ops'}${context}`;
   }
 
   // Programmatic navigation used by the secondary workspaces (detail routes).
@@ -611,15 +612,15 @@ class SentryFraudConsole {
       
       let statusBadge = '';
       if (alert.status === 'HIGH_RISK') {
-        statusBadge = `<span class="badge-status badge-danger">RISK ${alert.riskSpectrum.totalScore}</span>`;
+        statusBadge = `<span class="badge-status badge-danger">DELAYED</span>`;
       } else if (alert.ruleConflict && alert.status === 'RULE_CONFLICT') {
-        statusBadge = `<span class="badge-status badge-conflict">RULE CONFLICT</span>`;
+        statusBadge = `<span class="badge-status badge-conflict">REROUTE</span>`;
       } else if (alert.status === 'NEEDS_VERIFICATION') {
-        statusBadge = `<span class="badge-status badge-warning">VERIFY</span>`;
+        statusBadge = `<span class="badge-status badge-warning">OTP</span>`;
       } else if (alert.status === 'FROZEN') {
-        statusBadge = `<span class="badge-status badge-frozen">FROZEN</span>`;
+        statusBadge = `<span class="badge-status badge-frozen">HOLD</span>`;
       } else if (alert.status === 'APPROVED' || alert.status === 'RESOLVED') {
-        statusBadge = `<span class="badge-status badge-clean">RESOLVED</span>`;
+        statusBadge = `<span class="badge-status badge-clean">CLEARED</span>`;
       } else {
         statusBadge = `<span class="badge-status badge-neutral">${alert.status.replaceAll('_', ' ')}</span>`;
       }
@@ -665,7 +666,7 @@ class SentryFraudConsole {
     });
 
     // Update queue count pill
-    if (countEl) countEl.textContent = `${filtered.length} Alerts`;
+    if (countEl) countEl.textContent = `${filtered.length} Orders`;
   }
 
   renderActiveAlert() {
@@ -692,14 +693,23 @@ class SentryFraudConsole {
     
     const stateBadge = document.getElementById('evidenceStateBadge');
     if (stateBadge) {
-      stateBadge.textContent = alert.status.replace('_', ' ');
+      const badgeLabel = {
+        HIGH_RISK: 'DELAYED',
+        RULE_CONFLICT: 'REROUTE',
+        NEEDS_VERIFICATION: 'OTP',
+        FROZEN: 'HOLD',
+        APPROVED: 'CLEARED',
+        FALSE_POSITIVE: 'ON TIME',
+        ESCALATED: 'ESCALATED'
+      }[alert.status] || alert.status.replace('_', ' ');
+      stateBadge.textContent = badgeLabel;
       stateBadge.className = `badge-status badge-${alert.status.toLowerCase()}`;
     }
 
     // Customer Identity Summary in Header Strip
     const custInfoEl = document.getElementById('evidenceCustomerInfo');
     if (custInfoEl) {
-      custInfoEl.innerHTML = `<a class="evidence-cust-link" href="#customers/${encodeURIComponent(alert.customer.id)}">${alert.customer.id}</a> <span class="badge-tag tag-clean">${alert.customer.trustTier}</span> <span class="cust-stat-chip">${alert.customer.accountAge}</span> <span class="cust-stat-chip">${alert.customer.lifetimeVolume} vol</span> <span class="cust-stat-chip">${alert.customer.priorDisputes} disputes</span>`;
+      custInfoEl.innerHTML = `<a class="evidence-cust-link" href="#customers/${encodeURIComponent(alert.customer.id)}">${alert.customer.accountAge}</a> <span class="cust-stat-chip">${alert.customer.lifetimeVolume}</span> <span class="cust-stat-chip">${alert.transaction.velocity24h}</span>`;
     }
 
     // Render Visual Diagrams via SentryVisuals (Visual-First Architecture)
@@ -738,18 +748,16 @@ class SentryFraudConsole {
     const hwBox = document.getElementById('evDeviceHardwareBox');
 
     if (alert.device.isMismatch) {
-      if (canvasEl) canvasEl.innerHTML = `<span class="badge-tag tag-danger">MISMATCH</span> ${alert.device.actualHardware}`;
+      if (canvasEl) canvasEl.innerHTML = `<span class="badge-tag tag-danger">ALERT</span> ${alert.device.actualHardware}`;
       if (canvasSub) {
-        const warnIco = window.SentryIcons ? window.SentryIcons.alertTriangle : '';
-        canvasSub.innerHTML = `${warnIco} Reported browser does not match environment`;
+        canvasSub.textContent = alert.geoHop?.origin?.name || 'Check GPS';
         canvasSub.className = 'dissect-sub mono text-danger';
       }
       if (hwBox) hwBox.className = 'dissect-row highlight-danger';
     } else {
-      if (canvasEl) canvasEl.innerHTML = `<span class="badge-tag tag-clean">VERIFIED</span> ${alert.device.actualHardware || 'Verified Device'}`;
+      if (canvasEl) canvasEl.innerHTML = `<span class="badge-tag tag-clean">LIVE</span> ${alert.device.actualHardware || 'GPS Active'}`;
       if (canvasSub) {
-        const checkIco = window.SentryIcons ? window.SentryIcons.check : '';
-        canvasSub.innerHTML = `${checkIco} Genuine device attestation`;
+        canvasSub.textContent = alert.device.screenRes || 'Signal steady';
         canvasSub.className = 'dissect-sub mono text-clean';
       }
       if (hwBox) hwBox.className = 'dissect-row';
@@ -759,27 +767,17 @@ class SentryFraudConsole {
     
     const proxyEl = document.getElementById('evNetProxy');
     if (proxyEl) {
-      if (alert.device.isTor) {
-        proxyEl.innerHTML = `<span class="badge-tag tag-danger">ANONYMIZER</span> ${alert.device.proxyLabel || 'Masked Exit Node'}`;
-      } else if (alert.device.isVpn) {
-        proxyEl.innerHTML = `<span class="badge-tag tag-warning">VPN / PROXY</span> ${alert.device.proxyLabel || 'Datacenter IP'}`;
+      if (alert.device.isVpn) {
+        proxyEl.innerHTML = `<span class="badge-tag tag-warning">${alert.device.proxyLabel || 'Traffic Delay'}</span>`;
       } else {
-        proxyEl.innerHTML = `<span class="badge-tag tag-clean">DIRECT</span> ${alert.device.proxyLabel || 'Trusted ISP / POS'}`;
+        proxyEl.innerHTML = `<span class="badge-tag tag-clean">${alert.device.proxyLabel || 'Clear Route'}</span>`;
       }
     }
 
     const tzEl = document.getElementById('evDeviceTz');
-    if (tzEl) {
-      if (alert.geoHop && alert.geoHop.isImpossible) {
-        tzEl.textContent = `Distance: ${alert.geoHop.distanceKm} (${alert.geoHop.speedKmh})`;
-        tzEl.className = 'dissect-sub mono text-danger';
-      } else if (alert.geoHop) {
-        tzEl.textContent = `Travel: ${alert.geoHop.distanceKm} (${alert.geoHop.timeDeltaMin})`;
-        tzEl.className = 'dissect-sub mono text-clean';
-      } else {
-        tzEl.textContent = 'Matched Location';
-        tzEl.className = 'dissect-sub mono';
-      }
+    if (tzEl && alert.geoHop) {
+      tzEl.textContent = `${alert.geoHop.distanceKm} · ${alert.geoHop.speedKmh}`;
+      tzEl.className = `dissect-sub mono ${alert.geoHop.isImpossible ? 'text-danger' : 'text-clean'}`;
     }
 
     // Evidence Section 5: Beneficiary & Counterparty
@@ -900,11 +898,8 @@ class SentryFraudConsole {
       conflictBanner.className = 'rule-conflict-banner';
       const warnIcon = window.SentryIcons ? window.SentryIcons.alertTriangle : '';
       conflictBanner.innerHTML = `
-        <div class="conflict-title">${warnIcon} RULE CONFLICT DETECTED</div>
-        <div class="conflict-detail">
-          <strong>RULE-301 (Cross-Border High-Ticket Hold)</strong> conflicts with <strong>RULE-012 (Trusted Traveler Exemption)</strong>.
-          Confirm travel signals to prevent blocking a legitimate customer abroad.
-        </div>
+        <div class="conflict-title">${warnIcon} PIN CONFLICT</div>
+        <div class="conflict-detail">Pin moved 120m vs. verified office drop. Confirm release.</div>
       `;
       container.appendChild(conflictBanner);
     }
@@ -934,54 +929,43 @@ class SentryFraudConsole {
 
   getDecisionLabel(verdict) {
     return {
-      FROZEN: 'BLOCK & FREEZE',
-      APPROVED: 'APPROVE & ALLOW',
-      NEEDS_VERIFICATION: 'REQUEST STEP-UP 2FA',
-      ESCALATED: 'ESCALATE TO SUPERVISOR',
-      FALSE_POSITIVE: 'MARK FALSE POSITIVE'
+      FROZEN: 'REASSIGN COURIER',
+      APPROVED: 'APPROVE & CLEAR',
+      NEEDS_VERIFICATION: 'PING CUSTOMER (OTP)',
+      ESCALATED: 'ESCALATE TO LEAD',
+      FALSE_POSITIVE: 'MARK ON TIME'
     }[verdict] || verdict;
   }
 
   getDecisionImpact(verdict) {
     return {
-      FROZEN: 'High impact: blocks the transaction and freezes the account.',
-      APPROVED: 'High impact: allows the held transaction to proceed.',
-      NEEDS_VERIFICATION: 'Customer impact: requests an additional authentication step before release.',
-      ESCALATED: 'Workflow impact: transfers decision authority to a supervisor.',
-      FALSE_POSITIVE: 'Model impact: closes the alert as benign and sends the case to the tuning loop.'
-    }[verdict] || 'Review the consequence before committing this action.';
+      FROZEN: 'Swaps order to the nearest available courier.',
+      APPROVED: 'Releases order hold and clears courier to drop.',
+      NEEDS_VERIFICATION: 'Sends a 4-digit SMS handoff code to customer.',
+      ESCALATED: 'Routes this delivery to the zone lead.',
+      FALSE_POSITIVE: 'Clears delay flag and marks order on track.'
+    }[verdict] || 'Confirm this dispatch action.';
   }
 
   normalizeRationaleText(value) {
     return (value || '').trim().replace(/^\[[^\]]+\]\s*/, '').trim();
   }
 
-  validateDecisionRationale({ focus = false } = {}) {
+  validateDecisionRationale() {
     const noteArea = document.getElementById('analystNoteInput');
     const message = document.getElementById('rationaleValidationMessage');
     const raw = noteArea ? noteArea.value.trim() : '';
-    const meaningful = this.normalizeRationaleText(raw);
     const resolved = raw.startsWith('[Resolved]');
-    const valid = meaningful.length >= this.decisionMinRationaleLength && !resolved;
+    const valid = !resolved;
 
     if (message) {
-      if (resolved) {
-        message.textContent = 'Committed rationale is read-only and preserved in the audit trail.';
-        message.className = 'rationale-validation-message';
-      } else if (!meaningful) {
-        message.textContent = `Rationale required. Explain the evidence and reasoning in at least ${this.decisionMinRationaleLength} characters.`;
-        message.className = 'rationale-validation-message is-error';
-      } else if (!valid) {
-        message.textContent = `${meaningful.length}/${this.decisionMinRationaleLength} rationale characters — add the evidence and reasoning behind the action.`;
-        message.className = 'rationale-validation-message is-error';
-      } else {
-        message.textContent = `Rationale ready: ${meaningful.length} characters of analyst reasoning.`;
-        message.className = 'rationale-validation-message is-valid';
-      }
+      message.textContent = resolved
+        ? 'Action recorded in Activity Log.'
+        : (raw ? 'Note ready · click an action above.' : '1-tap actions ready.');
+      message.className = `rationale-validation-message ${raw && !resolved ? 'is-valid' : ''}`;
     }
 
-    if (!valid && focus && noteArea) noteArea.focus();
-    return { valid, raw, meaningful };
+    return { valid, raw: raw || this.selectedTag || 'Quick dispatch action', meaningful: raw || 'Quick dispatch action' };
   }
 
   updateRationaleValidation() {
@@ -990,24 +974,20 @@ class SentryFraudConsole {
 
   recommendationExpectedVerdict(recommendation) {
     const rec = (recommendation || '').toUpperCase();
-    if (rec.includes('BLOCK') || rec.includes('FREEZE')) return 'FROZEN';
-    if (rec.includes('ALLOW') || rec.includes('APPROVE')) return 'APPROVED';
-    if (rec.includes('VERIFY') || rec.includes('STEP-UP') || rec.includes('2FA')) return 'NEEDS_VERIFICATION';
+    if (rec.includes('REASSIGN') || rec.includes('RETURN')) return 'FROZEN';
+    if (rec.includes('APPROVE') || rec.includes('ALLOW')) return 'APPROVED';
+    if (rec.includes('PING') || rec.includes('OTP')) return 'NEEDS_VERIFICATION';
     if (rec.includes('ESCALATE')) return 'ESCALATED';
-    if (rec.includes('FALSE POSITIVE')) return 'FALSE_POSITIVE';
     return null;
   }
 
   resetDecisionGuard() {
     const panel = document.getElementById('decisionConfirmPanel');
-    const ack = document.getElementById('decisionEvidenceAck');
     const confirm = document.getElementById('btnConfirmDecision');
     if (panel) panel.hidden = true;
     const commitError = document.getElementById('decisionCommitError');
     if (commitError) commitError.hidden = true;
-    if (confirm) confirm.textContent = 'Commit decision';
-    if (ack) ack.checked = false;
-    if (confirm) confirm.disabled = true;
+    if (confirm) { confirm.textContent = 'Confirm'; confirm.disabled = false; }
     this.pendingDecision = null;
   }
 
@@ -1023,8 +1003,8 @@ class SentryFraudConsole {
     });
     if (status) {
       status.textContent = locked
-        ? `Decision committed: ${alert.status.replaceAll('_', ' ')}. Select another pending alert to take a new action.`
-        : 'Rationale + evidence-review confirmation required before any decision is committed.';
+        ? `Done: ${this.getDecisionLabel(alert.status)}.`
+        : 'Ready · Press R, A, or V.';
       status.className = `decision-safety-status ${locked ? 'is-locked' : ''}`;
     }
   }
@@ -1040,21 +1020,12 @@ class SentryFraudConsole {
     const alert = this.alerts.find(a => a.id === this.activeAlertId);
     if (!alert) return;
     if (this.isFinalDecisionStatus(alert.status)) {
-      this.showToast(`Decision already committed for ${alert.id}. Select another pending alert.`);
+      this.showToast(`${alert.id} is already completed.`);
       this.syncDecisionPanelState(alert);
       return;
     }
 
-    const validation = this.validateDecisionRationale({ focus: true });
-    if (!validation.valid) {
-      const noteArea = document.getElementById('analystNoteInput');
-      const message = document.getElementById('rationaleValidationMessage');
-      if (noteArea) noteArea.setAttribute('aria-invalid', 'true');
-      if (message) message.textContent = `Rationale required before ${this.getDecisionLabel(verdict)}. Explain the evidence and reasoning in at least ${this.decisionMinRationaleLength} characters.`;
-      this.showToast('Add a meaningful analyst rationale before staging this decision.');
-      return;
-    }
-
+    const validation = this.validateDecisionRationale();
     const expectedVerdict = this.recommendationExpectedVerdict(alert.riskSpectrum.recommendation);
     const override = Boolean(expectedVerdict && expectedVerdict !== verdict);
     this.pendingDecision = {
@@ -1069,77 +1040,62 @@ class SentryFraudConsole {
     const panel = document.getElementById('decisionConfirmPanel');
     const title = document.getElementById('pendingDecisionTitle');
     const impact = document.getElementById('pendingDecisionImpact');
-    const ack = document.getElementById('decisionEvidenceAck');
     const confirm = document.getElementById('btnConfirmDecision');
     const status = document.getElementById('decisionSafetyStatus');
 
-    if (title) title.textContent = `Confirm ${this.getDecisionLabel(verdict)}`;
+    if (title) title.textContent = this.getDecisionLabel(verdict);
     if (impact) {
-      const overrideCopy = override
-        ? ` This overrides the model recommendation: ${alert.riskSpectrum.recommendation.replaceAll('_', ' ')}.`
-        : ` This is aligned with the current model recommendation: ${alert.riskSpectrum.recommendation.replaceAll('_', ' ')}.`;
-      impact.textContent = `${this.getDecisionImpact(verdict)}${overrideCopy}`;
+      impact.textContent = this.getDecisionImpact(verdict);
       impact.className = `decision-confirm-impact ${override ? 'is-override' : ''}`;
     }
-    if (ack) ack.checked = false;
-    if (confirm) confirm.disabled = true;
+    if (confirm) confirm.disabled = false;
     if (panel) panel.hidden = false;
     if (status) {
-      status.textContent = 'Decision staged — review impact, acknowledge the evidence review, then commit.';
+      status.textContent = 'Click Confirm to execute.';
       status.className = 'decision-safety-status is-staged';
     }
+    confirm?.focus();
   }
 
   confirmPendingDecision() {
     if (!this.pendingDecision) return;
     const pending = this.pendingDecision;
-    const ack = document.getElementById('decisionEvidenceAck');
-    const validation = this.validateDecisionRationale({ focus: true });
-
     if (pending.alertId !== this.activeAlertId) {
-      this.cancelPendingDecision('Active alert changed — stage the decision again.');
+      this.cancelPendingDecision('Order changed.');
       return;
     }
-    if (!validation.valid || validation.raw !== pending.rationale) {
-      this.cancelPendingDecision('Rationale changed — stage the decision again.');
-      return;
-    }
-    if (!ack || !ack.checked) {
-      this.showToast('Confirm that you reviewed the alert evidence before committing.');
-      return;
-    }
-
     if (this.commitInFlight) return;
+
     const confirm = document.getElementById('btnConfirmDecision');
     const cancel = document.getElementById('btnCancelDecision');
     const noteArea = document.getElementById('analystNoteInput');
     const errorBox = document.getElementById('decisionCommitError');
     if (errorBox) errorBox.hidden = true;
     this.commitInFlight = true;
-    if (confirm) { confirm.disabled = true; confirm.textContent = 'Committing…'; confirm.setAttribute('aria-busy', 'true'); }
+    if (confirm) { confirm.disabled = true; confirm.textContent = 'Saving…'; confirm.setAttribute('aria-busy', 'true'); }
     if (cancel) cancel.disabled = true;
     if (noteArea) noteArea.readOnly = true;
 
     const finish = () => {
       this.commitInFlight = false;
-      if (confirm) { confirm.textContent = 'Commit decision'; confirm.removeAttribute('aria-busy'); }
+      if (confirm) { confirm.textContent = 'Confirm'; confirm.removeAttribute('aria-busy'); }
       if (cancel) cancel.disabled = false;
     };
-    const request = this.store ? this.store.request('Writing the decision to the audit ledger', null) : Promise.resolve();
+    const request = this.store ? this.store.request('Dispatching action', null) : Promise.resolve();
     return request.then(() => {
       finish();
       this.executeDecision(pending.verdict, pending.rationale, { ...pending, evidenceReviewAcknowledged: true });
     }).catch(error => {
       finish();
       if (noteArea) noteArea.readOnly = false;
-      if (confirm) { confirm.disabled = !(ack && ack.checked); confirm.textContent = 'Retry commit'; }
+      if (confirm) { confirm.disabled = false; confirm.textContent = 'Retry'; }
       if (errorBox) {
-        errorBox.textContent = `Audit write failed. ${error.message} Your rationale and acknowledgement are preserved; retry or cancel.`;
+        errorBox.textContent = `Could not save. ${error.message}`;
         errorBox.hidden = false;
       }
       const status = document.getElementById('decisionSafetyStatus');
       if (status) {
-        status.textContent = 'Decision NOT committed. Auto-advance is blocked until the audit write succeeds.';
+        status.textContent = 'Action not saved. Retry or cancel.';
         status.className = 'decision-safety-status is-error';
       }
     });
@@ -1310,7 +1266,7 @@ class SentryFraudConsole {
     const openBadge = document.getElementById('kpiOpenAlerts');
     if (openBadge) {
       const activePending = this.alerts.filter(a => a.status === 'HIGH_RISK' || a.status === 'RULE_CONFLICT' || a.status === 'NEEDS_VERIFICATION').length;
-      openBadge.textContent = `${activePending} Pending Reviews`;
+      openBadge.textContent = `${activePending} Active`;
     }
   }
 
