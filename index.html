@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/secondary.css">
   <link rel="stylesheet" href="css/motion.css?v=20260917-1">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23066d5e'><path d='M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4zm0 2.18l7 3.12v4.7c0 4.58-3.15 8.87-7 9.94-3.85-1.07-7-5.36-7-9.94V7.3l7-3.12z'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23322761'><path d='M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4zm0 2.18l7 3.12v4.7c0 4.58-3.15 8.87-7 9.94-3.85-1.07-7-5.36-7-9.94V7.3l7-3.12z'/></svg>">
 </head>
 <body>
 
@@ -214,7 +214,7 @@
             <div class="dossier-band dossier-band-split-wide">
               <div class="ledger-section">
                 <div class="ledger-section-head">
-                  <span class="diagram-card-title">SPEND VELOCITY VS. NORMAL</span>
+                  <span class="diagram-card-title">SPEND VELOCITY</span>
                   <span class="chart-tag mono" id="velocityCardSubtitle">INSTANT CASH-OUT SPIKE</span>
                 </div>
                 <div id="velocitySplineChart" class="spline-chart-container"></div>
@@ -222,43 +222,43 @@
 
               <div class="ledger-section ledger-section-bordered">
                 <div class="ledger-section-head">
-                  <span class="diagram-card-title">CARD &amp; WALLET INSTRUMENT</span>
+                  <span class="diagram-card-title">PAYMENT CARD</span>
                 </div>
                 <div id="virtualCardContainer" class="virtual-card-wrapper"></div>
               </div>
             </div>
 
-            <!-- BAND 3: Login Distance & Flat Device/Network Ledger (Dashed Top Rule) -->
+            <!-- BAND 3: Login Distance & Flat Device/Network Ledger -->
             <div class="dossier-band dossier-band-split-even visual-mid-row">
               <div class="ledger-section">
                 <div class="ledger-section-head">
-                  <span class="diagram-card-title">LOCATION &amp; LOGIN DISTANCE</span>
+                  <span class="diagram-card-title">LOCATION &amp; TRAVEL</span>
                 </div>
                 <div id="geoHopDiagramContainer"></div>
               </div>
 
               <div class="ledger-section ledger-section-bordered">
                 <div class="ledger-section-head">
-                  <span class="diagram-card-title">DEVICE &amp; NETWORK CHECK</span>
+                  <span class="diagram-card-title">DEVICE &amp; NETWORK</span>
                 </div>
                 <div class="device-dissector-grid">
                   <div class="dissect-row">
-                    <div class="dissect-lbl">REPORTED DEVICE</div>
+                    <div class="dissect-lbl">DEVICE</div>
                     <div class="dissect-val bold" id="evDeviceOS">macOS 14.5 (Chrome)</div>
                     <div class="dissect-sub mono" id="evDeviceFormFactor">Desktop browser</div>
                   </div>
                   <div class="dissect-row" id="evDeviceHardwareBox">
-                    <div class="dissect-lbl">DETECTED ENVIRONMENT</div>
+                    <div class="dissect-lbl">CHECK</div>
                     <div class="dissect-val bold" id="evDeviceCanvas">Headless Chrome (Cloud VM)</div>
-                    <div class="dissect-sub mono" id="evDeviceCanvasSub">Device mismatch flagged</div>
+                    <div class="dissect-sub mono" id="evDeviceCanvasSub">Mismatch detected</div>
                   </div>
                   <div class="dissect-row">
-                    <div class="dissect-lbl">DEVICE ID</div>
+                    <div class="dissect-lbl">HISTORY</div>
                     <div class="dissect-val mono" id="evDeviceFp">dev_8c41a9_f02e</div>
                     <div class="dissect-sub mono" id="evDeviceHistory">First seen 38m ago</div>
                   </div>
                   <div class="dissect-row">
-                    <div class="dissect-lbl">CONNECTION &amp; IP</div>
+                    <div class="dissect-lbl">NETWORK</div>
                     <div class="dissect-val" id="evNetProxy">Datacenter VPN / Proxy</div>
                     <div class="dissect-sub mono text-danger" id="evDeviceTz">Location mismatch</div>
                   </div>
@@ -266,23 +266,19 @@
               </div>
             </div>
 
-            <!-- BAND 4: Payment Flow + Account Activity | Triggered Rules -->
+            <!-- BAND 4: Payment Flow + Timeline | Triggered Rules -->
             <div class="dossier-band dossier-band-split-wide visual-bottom-row">
               <div class="ledger-section">
                 <div class="ledger-section-head">
-                  <span class="diagram-card-title">PAYMENT &amp; SESSION FLOW</span>
+                  <span class="diagram-card-title">PAYMENT FLOW &amp; ACTIVITY</span>
                 </div>
                 <div id="entityGraphContainer"></div>
-
-                <div class="ledger-section-head ledger-subhead">
-                  <span class="diagram-card-title">RECENT ACCOUNT ACTIVITY</span>
-                </div>
                 <div class="timeline-list" id="evidenceTimelineList"></div>
               </div>
 
               <div class="ledger-section ledger-section-bordered">
                 <div class="ledger-section-head">
-                  <span class="diagram-card-title">TRIGGERED RULES &amp; POLICY CHECK</span>
+                  <span class="diagram-card-title">TRIGGERED RULES</span>
                 </div>
                 <div id="evidenceRulesList"></div>
               </div>
@@ -349,29 +345,28 @@
 
           <!-- Analyst Rationale -->
           <div class="rationale-dock-box">
-            <span class="rationale-lbl">Decision Reason (Required)</span>
+            <span class="rationale-lbl">Reason (Required)</span>
             <div class="tag-buttons-cloud">
-              <button class="tag-btn" data-tag="Account Takeover (ATO)">Account Takeover</button>
+              <button class="tag-btn" data-tag="Account Takeover (ATO)">ATO</button>
               <button class="tag-btn" data-tag="Card Testing">Card Testing</button>
-              <button class="tag-btn" data-tag="Unusual Location">Location Jump</button>
-              <button class="tag-btn" data-tag="Friendly Fraud">Dispute Abuse</button>
-              <button class="tag-btn" data-tag="Verified Travel">Verified Travel</button>
+              <button class="tag-btn" data-tag="Unusual Location">Location</button>
+              <button class="tag-btn" data-tag="Verified Travel">Valid Travel</button>
             </div>
-            <textarea class="analyst-note-textarea" id="analystNoteInput" aria-describedby="rationaleValidationMessage" placeholder="Summarize the signals you checked and why you chose this action..."></textarea>
-            <div class="rationale-validation-message" id="rationaleValidationMessage" role="status" aria-live="polite">Explain the evidence and reasoning in at least 20 characters. Classification tags do not count as rationale.</div>
+            <textarea class="analyst-note-textarea" id="analystNoteInput" aria-describedby="rationaleValidationMessage" placeholder="Why this action? (min 20 chars)"></textarea>
+            <div class="rationale-validation-message" id="rationaleValidationMessage" role="status" aria-live="polite">Add at least 20 characters explaining your decision.</div>
           </div>
 
           <!-- Decision Safety Gate -->
           <div class="decision-safety-status" id="decisionSafetyStatus" role="status" aria-live="polite">
-            Rationale + evidence-review confirmation required before any decision is committed.
+            Enter a reason and confirm to commit.
           </div>
           <div class="decision-confirm-panel" id="decisionConfirmPanel" hidden>
-            <div class="decision-confirm-eyebrow">CONFIRM DECISION</div>
+            <div class="decision-confirm-eyebrow">CONFIRM</div>
             <div class="decision-confirm-title" id="pendingDecisionTitle">Confirm decision</div>
             <div class="decision-confirm-impact" id="pendingDecisionImpact"></div>
             <label class="decision-ack-row" for="decisionEvidenceAck">
               <input type="checkbox" id="decisionEvidenceAck">
-              <span>I reviewed the payment signals, triggered rules, and customer history for this alert.</span>
+              <span>I reviewed the signals and customer history.</span>
             </label>
             <div class="decision-commit-error" id="decisionCommitError" role="alert" hidden></div>
             <div class="decision-confirm-actions">
@@ -382,7 +377,7 @@
 
           <!-- Audit Trail Stamp -->
           <div class="decision-audit-stamp">
-            <strong>Audit Trail:</strong> Every decision, reason, and timestamp is saved to the review ledger for chargeback defense and compliance.
+            Logged to Audit Log for dispute defense.
           </div>
         </aside>
 

@@ -633,11 +633,12 @@ class SentryFraudConsole {
           <span class="alert-card-select">${selectBox}<span class="alert-card-id mono">${alert.id}</span></span>
           ${statusBadge}
         </div>
-        <div class="alert-card-cust">${alert.customer.name}</div>
-        <div class="alert-card-amt mono">${alert.transaction.amountFormatted}</div>
-        <div class="alert-card-merchant">${alert.transaction.merchant}</div>
-        <div class="alert-card-bottom">
-          <span class="alert-card-rule mono">${alert.triggeredRules[0] ? alert.triggeredRules[0].name : 'BASELINE'}</span>
+        <div class="alert-card-main-row">
+          <span class="alert-card-cust">${alert.customer.name}</span>
+          <span class="alert-card-amt mono">${alert.transaction.amountFormatted}</span>
+        </div>
+        <div class="alert-card-sub-row">
+          <span class="alert-card-merchant">${alert.transaction.merchant}</span>
           <span class="alert-card-time mono">${alert.transaction.timestamp.split('(')[1].replace(')', '')}</span>
         </div>
         ${assigneeLine}
@@ -698,7 +699,7 @@ class SentryFraudConsole {
     // Customer Identity Summary in Header Strip
     const custInfoEl = document.getElementById('evidenceCustomerInfo');
     if (custInfoEl) {
-      custInfoEl.innerHTML = `<a class="bold evidence-cust-link" href="#customers/${encodeURIComponent(alert.customer.id)}">${alert.customer.name}</a> <span class="text-muted">(${alert.customer.id})</span> <span class="badge-tag tag-clean">${alert.customer.trustTier}</span> <span>Age ${alert.customer.accountAge}</span> <span>Vol ${alert.customer.lifetimeVolume}</span>`;
+      custInfoEl.innerHTML = `<a class="evidence-cust-link" href="#customers/${encodeURIComponent(alert.customer.id)}">${alert.customer.id}</a> <span class="badge-tag tag-clean">${alert.customer.trustTier}</span> <span class="cust-stat-chip">${alert.customer.accountAge}</span> <span class="cust-stat-chip">${alert.customer.lifetimeVolume} vol</span> <span class="cust-stat-chip">${alert.customer.priorDisputes} disputes</span>`;
     }
 
     // Render Visual Diagrams via SentryVisuals (Visual-First Architecture)
@@ -854,9 +855,13 @@ class SentryFraudConsole {
         : '';
 
       const scoreColor = score >= 25 ? 'var(--ds-feedback-danger-text)' : (score < 0 ? 'var(--ds-feedback-success-text)' : 'var(--ds-text-primary)');
+      const pct = Math.min(100, Math.max(8, Math.round((Math.abs(score) / (seg.max || 35)) * 100)));
       pill.innerHTML = `
-        <span class="spectrum-cat">${iconSvg}<span class="spectrum-dot" style="background-color: ${color};"></span>${label}</span>
-        <span class="spectrum-pts mono bold" style="color: ${scoreColor};">${score >= 0 ? '+' : ''}${score}</span>
+        <div class="spectrum-row-top">
+          <span class="spectrum-cat">${label}</span>
+          <span class="spectrum-pts mono bold" style="color: ${scoreColor};">${score >= 0 ? '+' : ''}${score}</span>
+        </div>
+        <div class="spectrum-bar-track"><div class="spectrum-bar-fill" style="width:${pct}%;background:${color};"></div></div>
       `;
       container.appendChild(pill);
     });
@@ -908,15 +913,15 @@ class SentryFraudConsole {
       rules.forEach(rule => {
         const item = document.createElement('div');
         const sevClass = (rule.severity || 'HIGH').toLowerCase();
+        const readableName = rule.label || String(rule.name || '').replaceAll('_', ' ').toLowerCase().replace(/^\w/, c => c.toUpperCase());
         item.className = `rule-item-card sev-${sevClass}`;
         item.innerHTML = `
           <div class="rule-top">
             <span class="rule-id mono">${rule.id}</span>
-            <span class="rule-name">${rule.name}</span>
+            <span class="rule-name">${readableName}</span>
             <span class="badge-severity ${sevClass}">${rule.severity || 'TRIGGERED'}</span>
           </div>
-          <div class="rule-condition mono">${rule.condition || 'Pre-configured Operational Risk Trigger'}</div>
-          <div class="rule-action">Action: <span class="mono bold">${rule.action || 'Hold for Manual Review'}</span></div>
+          <div class="rule-condition">${rule.condition || 'Risk rule triggered'}</div>
         `;
         container.appendChild(item);
       });

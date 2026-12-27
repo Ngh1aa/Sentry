@@ -254,7 +254,7 @@
       const statuses = [...new Set([...CASE_STATUSES, CLOSED, ...S.cases.map(c => c.status)])];
 
       root.innerHTML = `
-        ${introHTML('Case management', 'Cases, SLA Command Center', 'Track open payment investigations, coordinate analyst ownership, attach evidence, and resolve high-risk alerts within SLA.', [['Open cases', open.length], ['P0 critical', critical], ['Desk', 'Payments Risk'], ['Closed', S.cases.length - open.length]])}
+        ${introHTML('Cases', 'Open Cases & SLA', 'Assign owners, attach evidence, and close payment investigations on time.', [['Open', open.length], ['P0', critical], ['Closed', S.cases.length - open.length]])}
         <div class="ops-toolbar">
           <div class="ops-search-wrap">${icon('search')}<input id="caseSearch" class="ops-search" value="${esc(ui.caseQuery)}" placeholder="Search case, customer, alert or queue" aria-label="Search cases"></div>
           <select id="casePriority" class="ops-select" aria-label="Filter by priority">
@@ -559,7 +559,7 @@
       const counts = RULE_STATUSES.map(st => [st, S.rules.filter(r => r.status === st).length]);
 
       root.innerHTML = `
-        ${introHTML('Decisioning', 'Rules Engine, Test Before You Ship', 'Build controls, inspect rule health, surface conflicts and backtest policy changes before they affect live traffic.', [['Rules', S.rules.length], ['24h executions', hits.toLocaleString()], ['Conflicts', conflicts.length], ['Decision p95', '31 ms']])}
+        ${introHTML('Rules', 'Rules Engine', 'Edit risk rules, resolve conflicts, and backtest on 30 days of traffic.', [['Rules', S.rules.length], ['24h hits', hits.toLocaleString()], ['Conflicts', conflicts.length]])}
         <div class="ops-toolbar">
           <div class="ops-search-wrap">${icon('search')}<input id="ruleSearch" class="ops-search" value="${esc(ui.ruleQuery)}" placeholder="Search rule ID, logic or category" aria-label="Search rules"></div>
           <select id="ruleCategory" class="ops-select" aria-label="Filter by category"><option value="ALL">All categories</option>${[...new Set(S.rules.map(r => r.category))].map(cat => `<option value="${esc(cat)}">${esc(cat)}</option>`).join('')}</select>
@@ -804,7 +804,7 @@
         .map(([name, fn]) => [name, S.customers.filter(fn).length]);
       const total = Math.max(1, S.customers.length);
       root.innerHTML = `
-        ${introHTML('Account risk directory', 'Customers, Risk &amp; Trust Directory', 'Inspect wallet identity, device trust, dispute history, and take account-level actions without switching tools.', [['Monitored', S.customers.length], ['High risk', high], ['Frozen', S.customers.filter(c => c.accountStatus === 'FROZEN').length], ['Watchlist', S.customers.filter(c => c.watchlist).length]])}
+        ${introHTML('Customers', 'Customer Risk Directory', 'Check wallet trust, devices, disputes, and freeze or watchlist accounts.', [['Profiles', S.customers.length], ['High risk', high], ['Frozen', S.customers.filter(c => c.accountStatus === 'FROZEN').length]])}
         <div class="ops-toolbar">
           <div class="ops-search-wrap">${icon('search')}<input id="customerSearch" class="ops-search" value="${esc(ui.customerQuery)}" placeholder="Search customer, email, geography or segment" aria-label="Search customers"></div>
           <select id="customerRisk" class="ops-select" aria-label="Filter by risk"><option value="ALL">All risk</option><option value="HIGH">High, 75 and above</option><option value="MEDIUM">Medium, 50 to 74</option><option value="LOW">Low, under 50</option></select>
@@ -970,7 +970,7 @@
       const area = `${px},${h - py} ${line(a)} ${(px + (points.length - 1) * step).toFixed(1)},${h - py}`;
       const labelEvery = Math.max(1, Math.ceil(points.length / 7));
       const total = key => points.reduce((s, p) => s + p[key], 0);
-      return `<svg class="ops-chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Alerts created (${total('alerts')}) and autonomous blocks (${total('blocked')}) from ${points[0].date} to ${points[points.length - 1].date}"><defs><linearGradient id="opsAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#066d5e"/><stop offset="1" stop-color="#066d5e" stop-opacity="0"/></linearGradient></defs>${[.25, .5, .75].map(v => `<line class="ops-chart-gridline" x1="${px}" x2="${w - px}" y1="${h - py - v * (h - py * 2)}" y2="${h - py - v * (h - py * 2)}"/>`).join('')}<polygon class="ops-chart-area" points="${area}"/><polyline class="ops-chart-line" points="${line(a)}"/><polyline class="ops-chart-line secondary" points="${line(b)}"/>${points.map((p, i) => i % labelEvery === 0 ? `<text class="ops-chart-axis" x="${(px + i * step).toFixed(1)}" y="${h - 3}" text-anchor="middle">${p.date.slice(5)}</text>` : '').join('')}</svg>`;
+      return `<svg class="ops-chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Alerts created (${total('alerts')}) and autonomous blocks (${total('blocked')}) from ${points[0].date} to ${points[points.length - 1].date}"><defs><linearGradient id="opsAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#322761"/><stop offset="1" stop-color="#322761" stop-opacity="0"/></linearGradient></defs>${[.25, .5, .75].map(v => `<line class="ops-chart-gridline" x1="${px}" x2="${w - px}" y1="${h - py - v * (h - py * 2)}" y2="${h - py - v * (h - py * 2)}"/>`).join('')}<polygon class="ops-chart-area" points="${area}"/><polyline class="ops-chart-line" points="${line(a)}"/><polyline class="ops-chart-line secondary" points="${line(b)}"/>${points.map((p, i) => i % labelEvery === 0 ? `<text class="ops-chart-axis" x="${(px + i * step).toFixed(1)}" y="${h - 3}" text-anchor="middle">${p.date.slice(5)}</text>` : '').join('')}</svg>`;
     }
 
     function renderAnalytics(root) {
@@ -990,7 +990,7 @@
       const rangeError = ui.errors.analyticsRange;
 
       root.innerHTML = `
-        ${introHTML('Risk intelligence', 'Analytics, Control Performance', 'Track alert pressure, decision outcomes and rule activity across typologies and channels.', [['Range', `${from} to ${to}`], ['Alerts', totalAlerts.toLocaleString()], ['Blocked', sum('blocked').toLocaleString()], ['Step-up', sum('stepUp').toLocaleString()]])}
+        ${introHTML('Analytics', 'Risk Performance', 'Alert volume, block rate, and rule performance by date and channel.', [['Range', `${from} to ${to}`], ['Alerts', totalAlerts.toLocaleString()], ['Blocked', sum('blocked').toLocaleString()]])}
         <div class="ops-toolbar" role="group" aria-label="Analytics filters">
           <div class="ops-segmented" role="group" aria-label="Date range">${['7d', '30d', '90d'].map(range => `<button type="button" class="ops-btn small ${ui.analyticsRange === range ? 'primary' : ''}" data-analytics-range="${range}" aria-pressed="${ui.analyticsRange === range}">${range.toUpperCase()}</button>`).join('')}</div>
           <label class="ops-date-field"><span>From</span><input type="date" class="ops-select" id="analyticsFrom" value="${esc(from)}" min="${DATA_START}" max="${DATA_END}" ${rangeError ? 'aria-invalid="true" aria-describedby="err-analyticsRange"' : ''}></label>
@@ -1103,7 +1103,7 @@
       const headHash = tinyHash(all.map(r => `${r.id}:${r.timestamp}:${r.action}`).join('|'));
       const verify = ui.auditVerify;
       root.innerHTML = `
-        ${introHTML('Audit &amp; compliance', 'Audit Log, Decision Ledger', 'Review every analyst and automated action with written rationale, linked entities, and verifiable chain integrity for dispute defense.', [['Events', all.length], ['Human actions', all.filter(r => !r.actor.includes('SENTRY')).length], ['System actions', all.filter(r => r.actor.includes('SENTRY')).length], ['Integrity', verify ? (verify.ok ? 'VERIFIED' : 'MISMATCH') : 'NOT CHECKED']])}
+        ${introHTML('Audit', 'Audit Log', 'Search every analyst and automated decision with verified ledger integrity.', [['Events', all.length], ['Analyst', all.filter(r => !r.actor.includes('SENTRY')).length], ['Integrity', verify ? (verify.ok ? 'VERIFIED' : 'MISMATCH') : 'UNCHECKED']])}
         <div class="ops-integrity-banner"><div class="ops-integrity-copy"><div class="ops-integrity-icon">${icon('shieldCheck')}</div><div><div class="ops-integrity-title">${verify ? `Chain verified at ${esc(verify.at)} across ${verify.count} events` : 'Ledger chain not yet verified'}</div><div class="ops-integrity-sub">Head ${headHash}</div></div></div><button type="button" class="ops-btn" id="verifyAuditBtn">Verify chain</button></div>
         <div class="ops-toolbar" role="group" aria-label="Audit filters">
           <div class="ops-search-wrap">${icon('search')}<input id="auditSearch" class="ops-search" value="${esc(ui.auditQuery)}" placeholder="Search actor, entity, action, rationale or outcome" aria-label="Search audit ledger"></div>

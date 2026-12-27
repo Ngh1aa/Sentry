@@ -39,9 +39,9 @@ const SENTRY_DATA = {
         panMasked: "•••• 8912",
         cardholder: "RACHEL KIM",
         expiry: "08/29",
-        gradient: "linear-gradient(135deg, #67080f 0%, #3a1115 100%)",
+        gradient: "linear-gradient(135deg, #322761 0%, #b8254d 100%)",
         brand: "VISA",
-        chipColor: "#e9bf8c",
+        chipColor: "#fde68a",
         status: "FLAGGED_FOR_FREEZE"
       },
       transaction: {
@@ -72,7 +72,7 @@ const SENTRY_DATA = {
         timeDeltaMin: "38 min",
         speedKmh: "12,960 km/h",
         isImpossible: true,
-        verdict: "IMPOSSIBLE TRAVEL: Login from Frankfurt 38m after Seattle session"
+        verdict: "Impossible travel · 38m after Seattle login"
       },
       beneficiary: {
         name: "External Checking •••• 7741",
@@ -100,28 +100,28 @@ const SENTRY_DATA = {
         grade: "HIGH_RISK",
         recommendation: "BLOCK & FREEZE ACCOUNT",
         breakdown: [
-          { category: "Unrecognized Cloud Device", score: 30, max: 35, color: "#c33737", icon: "laptop" },
-          { category: "Impossible Login Distance", score: 26, max: 30, color: "#c33737", icon: "plane" },
-          { category: "Instant Cash-Out Spike", score: 20, max: 20, color: "#9a6406", icon: "trendingUp" },
-          { category: "Newly Linked Payout Bank", score: 15, max: 15, color: "#038471", icon: "bank" }
+          { category: "Cloud VM mismatch", score: 30, max: 35, color: "#fe678a", icon: "laptop" },
+          { category: "Impossible travel", score: 26, max: 30, color: "#fe678a", icon: "plane" },
+          { category: "Payout spike", score: 20, max: 20, color: "#5c49a8", icon: "trendingUp" },
+          { category: "New payout bank", score: 15, max: 15, color: "#4496c8", icon: "bank" }
         ]
       },
       entityGraph: [
-        { from: "Rachel Kim (Wallet)", to: "Balance ••••8912", status: "clean", label: "Owner (3y 4m)" },
-        { from: "Balance ••••8912", to: "Frankfurt Cloud VPN", status: "danger", label: "OTP Reset Session" },
-        { from: "Frankfurt Cloud VPN", to: "New Bank ••••7741", status: "danger", label: "Instant Payout $4,850" }
+        { from: "Rachel Kim", to: "Wallet ••8912", status: "clean", label: "Owner (3y)" },
+        { from: "Wallet ••8912", to: "Frankfurt VPN", status: "danger", label: "OTP Reset" },
+        { from: "Frankfurt VPN", to: "Bank ••7741", status: "danger", label: "Payout $4,850" }
       ],
       timeline: [
-        { time: "3 mo avg", title: "Normal Account Baseline", desc: "Routine software & supplier payments ($120–$450) from Seattle MacBook", type: "clean" },
-        { time: "Today 00:36", title: "SMS Password Reset", desc: "Recovery code triggered after suspicious login attempt", type: "warning" },
-        { time: "Today 00:42", title: "New Remote Browser Login", desc: "Frankfurt datacenter IP 185.199.x, headless browser mismatch", type: "critical" },
-        { time: "Today 01:00", title: "New Payout Bank Linked", desc: "External checking ••••7741 added immediately after login", type: "critical" },
-        { time: "Today 01:14 (NOW)", title: "Instant Payout ($4,850)", desc: "Held in review queue by RULE-402 & RULE-109", type: "current" }
+        { time: "Baseline", title: "Normal spend", desc: "$120–$450 vendor payments from Seattle MacBook", type: "clean" },
+        { time: "00:36", title: "Password reset", desc: "SMS recovery triggered from unknown session", type: "warning" },
+        { time: "00:42", title: "VPN login", desc: "Frankfurt cloud browser (headless Chrome)", type: "critical" },
+        { time: "01:00", title: "New bank linked", desc: "External checking ••••7741 added", type: "critical" },
+        { time: "01:14", title: "Payout held ($4,850)", desc: "Flagged by RULE-402 & RULE-109", type: "current" }
       ],
       triggeredRules: [
-        { id: "RULE-402", name: "NEW_PAYOUT_ACCOUNT_GT_3K", severity: "CRITICAL", condition: "PayoutAccountAge < 2h AND TransferAmount > $3,000", action: "Hold payout for analyst review" },
-        { id: "RULE-109", name: "IMPOSSIBLE_LOGIN_DISTANCE", severity: "CRITICAL", condition: "LoginDistanceKm / TimeDeltaHours > 900", action: "Require step-up or hold outbound transfer" },
-        { id: "RULE-214", name: "DATACENTER_VPN_PAYOUT", severity: "HIGH", condition: "IPType == 'Datacenter/VPN' AND Event == 'InstantPayout'", action: "Flag high risk & route to queue" }
+        { id: "RULE-402", name: "NEW_PAYOUT_ACCOUNT_GT_3K", label: "New payout bank > $3,000", severity: "CRITICAL", condition: "Added < 2h ago · $4,850 transfer", action: "Hold payout" },
+        { id: "RULE-109", name: "IMPOSSIBLE_LOGIN_DISTANCE", label: "Impossible login distance", severity: "CRITICAL", condition: "8,210 km jump in 38 min", action: "Hold & review" },
+        { id: "RULE-214", name: "DATACENTER_VPN_PAYOUT", label: "VPN on instant payout", severity: "HIGH", condition: "Datacenter IP during cash-out", action: "Route to queue" }
       ],
       status: "HIGH_RISK",
       ruleConflict: false,
@@ -150,9 +150,9 @@ const SENTRY_DATA = {
         panMasked: "•••• 4091",
         cardholder: "DAVID NGUYEN",
         expiry: "11/28",
-        gradient: "linear-gradient(135deg, #023f35 0%, #015649 100%)",
+        gradient: "linear-gradient(135deg, #322761 0%, #5c49a8 100%)",
         brand: "MASTERCARD",
-        chipColor: "#dfdcd7",
+        chipColor: "#e2e8f0",
         status: "RULE_CONFLICT_HOLD"
       },
       transaction: {
@@ -183,7 +183,7 @@ const SENTRY_DATA = {
         timeDeltaMin: "14h 30m",
         speedKmh: "571 km/h",
         isImpossible: false,
-        verdict: "PLAUSIBLE TRAVEL: Matches ANA flight ticket bought 2 days ago"
+        verdict: "Plausible travel · Matches ANA flight"
       },
       beneficiary: {
         name: "Shibuya Excel Hotel Tokyo",
@@ -211,25 +211,24 @@ const SENTRY_DATA = {
         grade: "RULE_CONFLICT",
         recommendation: "OVERRIDE & ALLOW (VERIFIED TRAVEL)",
         breakdown: [
-          { category: "Cross-Border Rule 301", score: 38, max: 40, color: "#9a6406", icon: "alertTriangle" },
-          { category: "Trusted Traveler Rule 012", score: -20, max: 20, color: "#038471", icon: "shieldCheck" },
-          { category: "Face ID + Known Merchant", score: 4, max: 20, color: "#038471", icon: "bank" },
-          { category: "Matches Recent Flight Spend", score: 0, max: 20, color: "#038471", icon: "checkCircle" }
+          { category: "Cross-border rule", score: 38, max: 40, color: "#fe678a", icon: "alertTriangle" },
+          { category: "Trusted traveler", score: -20, max: 20, color: "#12805c", icon: "shieldCheck" },
+          { category: "Face ID POS tap", score: 4, max: 20, color: "#4496c8", icon: "bank" }
         ]
       },
       entityGraph: [
-        { from: "David Nguyen (Pro)", to: "Card ••••4091", status: "clean", label: "Trusted 4y 6m" },
-        { from: "Card ••••4091", to: "Apple Pay NFC (Face ID)", status: "clean", label: "Biometric Verified" },
-        { from: "Apple Pay NFC (Face ID)", to: "Shibuya Excel Hotel", status: "warning", label: "Rule Conflict Hold" }
+        { from: "David Nguyen", to: "Card ••4091", status: "clean", label: "Trusted 4y" },
+        { from: "Card ••4091", to: "Apple Pay NFC", status: "clean", label: "Face ID" },
+        { from: "Apple Pay NFC", to: "Shibuya Hotel", status: "warning", label: "Rule Conflict" }
       ],
       timeline: [
-        { time: "2 days ago", title: "Flight Ticket Purchased", desc: "Booked SFO → HND round-trip on ANA ($1,380) with same card", type: "clean" },
-        { time: "14h 30m ago", title: "SFO Airport Coffee", desc: "Verified Apple Pay tap at San Francisco Terminal ($12.40)", type: "clean" },
-        { time: "Today 01:08 (NOW)", title: "Hotel Check-In ($1,640)", desc: "RULE-301 cross-border hold collided with RULE-012 traveler exemption", type: "warning" }
+        { time: "2d ago", title: "Flight booked", desc: "SFO → Tokyo on ANA ($1,380)", type: "clean" },
+        { time: "14h ago", title: "SFO airport tap", desc: "Verified Apple Pay coffee ($12.40)", type: "clean" },
+        { time: "01:08", title: "Hotel check-in ($1,640)", desc: "RULE-301 conflicted with RULE-012", type: "warning" }
       ],
       triggeredRules: [
-        { id: "RULE-301", name: "CROSS_BORDER_HIGH_TICKET_HOLD", severity: "HIGH", condition: "Country != HomeCountry AND MCC in [7011, 5732, 5944] AND Amount > $1,000", action: "Hold & route for conflict review" },
-        { id: "RULE-012", name: "TRUSTED_TRAVELER_EXEMPTION", severity: "LOW", condition: "TrustTier == 'Trusted Pro' AND AccountAge > 2y AND PriorDisputes == 0", action: "Allow with silent push receipt" }
+        { id: "RULE-301", name: "CROSS_BORDER_HIGH_TICKET_HOLD", label: "Cross-border hold > $1,000", severity: "HIGH", condition: "Foreign hotel tap ($1,640)", action: "Conflict review" },
+        { id: "RULE-012", name: "TRUSTED_TRAVELER_EXEMPTION", label: "Trusted traveler exemption", severity: "LOW", condition: "4y tenure · 0 disputes", action: "Allow silently" }
       ],
       status: "RULE_CONFLICT",
       ruleConflict: true,
@@ -258,9 +257,9 @@ const SENTRY_DATA = {
         panMasked: "•••• 1084",
         cardholder: "KEVIN TRAN",
         expiry: "03/27",
-        gradient: "linear-gradient(135deg, #211f1c 0%, #383531 100%)",
+        gradient: "linear-gradient(135deg, #1b1438 0%, #322761 100%)",
         brand: "VISA",
-        chipColor: "#93908c",
+        chipColor: "#4496c8",
         status: "FROZEN_CARDING"
       },
       transaction: {
@@ -291,7 +290,7 @@ const SENTRY_DATA = {
         timeDeltaMin: "Instant",
         speedKmh: "Automated",
         isImpossible: true,
-        verdict: "AUTOMATED SCRIPT: 34 rapid card probes from rotating proxy"
+        verdict: "Automated script · 34 probes via proxy"
       },
       beneficiary: {
         name: "Razer Gold Digital Store",
@@ -319,24 +318,24 @@ const SENTRY_DATA = {
         grade: "HIGH_RISK",
         recommendation: "PERMANENT CARD & ACCOUNT LOCK",
         breakdown: [
-          { category: "Rapid Card Testing Burst", score: 38, max: 40, color: "#c33737", icon: "zap" },
-          { category: "Automated Script Detected", score: 32, max: 35, color: "#c33737", icon: "laptop" },
-          { category: "Disposable Email Signup", score: 16, max: 15, color: "#9a6406", icon: "alertTriangle" },
-          { category: "Rotating Proxy IP", score: 10, max: 10, color: "#9a6406", icon: "shield" }
+          { category: "Card testing burst", score: 38, max: 40, color: "#fe678a", icon: "zap" },
+          { category: "Automated script", score: 32, max: 35, color: "#fe678a", icon: "laptop" },
+          { category: "Disposable email", score: 16, max: 15, color: "#5c49a8", icon: "alertTriangle" },
+          { category: "Rotating proxy", score: 10, max: 10, color: "#4496c8", icon: "shield" }
         ]
       },
       entityGraph: [
-        { from: "Automated Proxy (SG)", to: "Virtual Card ••••1084", status: "danger", label: "34 CVV / Auth Probes" },
-        { from: "Virtual Card ••••1084", to: "Razer Gold Gift Cards", status: "danger", label: "Auto-Blocked by Rule 001" }
+        { from: "SG Proxy Bot", to: "Card ••1084", status: "danger", label: "34 Probes" },
+        { from: "Card ••1084", to: "Razer Gold", status: "danger", label: "Auto-Locked" }
       ],
       timeline: [
-        { time: "4 days ago", title: "Account Created", desc: "Signed up using disposable email domain @tempmail.plus", type: "warning" },
-        { time: "Today 01:00", title: "Small-Amount Card Testing", desc: "34 rapid charges ($1.99–$9.99) attempting digital gift-card top-ups", type: "critical" },
-        { time: "Today 01:02 (NOW)", title: "Velocity Limit Tripped", desc: "RULE-001 triggered. Card automatically locked by Sentry Autopilot", type: "critical" }
+        { time: "4d ago", title: "Account signup", desc: "Disposable email @tempmail.plus", type: "warning" },
+        { time: "01:00", title: "Card testing burst", desc: "34 rapid charges ($1.99–$9.99)", type: "critical" },
+        { time: "01:02", title: "Auto-frozen", desc: "Locked by RULE-001", type: "critical" }
       ],
       triggeredRules: [
-        { id: "RULE-001", name: "RAPID_CARD_TESTING_VELOCITY", severity: "CRITICAL", condition: "AuthAttempts60s > 10 AND AvgAmount < $15", action: "Lock virtual card & block IP" },
-        { id: "RULE-509", name: "MULTI_CARD_DEVICE_CLUSTER", severity: "CRITICAL", condition: "DistinctCards24h > 5 ON SameDeviceID", action: "Freeze account & flag cluster" }
+        { id: "RULE-001", name: "RAPID_CARD_TESTING_VELOCITY", label: "Rapid card testing velocity", severity: "CRITICAL", condition: "34 attempts in 90s (< $15)", action: "Auto-lock card" },
+        { id: "RULE-509", name: "MULTI_CARD_DEVICE_CLUSTER", label: "Multi-card device cluster", severity: "CRITICAL", condition: "14 failed cards on same device", action: "Freeze account" }
       ],
       status: "FROZEN",
       ruleConflict: false,
@@ -365,9 +364,9 @@ const SENTRY_DATA = {
         panMasked: "•••• 6215",
         cardholder: "PRIYA SHARMA",
         expiry: "05/28",
-        gradient: "linear-gradient(135deg, #06488c 0%, #145dac 100%)",
+        gradient: "linear-gradient(135deg, #4496c8 0%, #322761 100%)",
         brand: "VISA",
-        chipColor: "#e9bf8c",
+        chipColor: "#fde68a",
         status: "VERIFY_PENDING"
       },
       transaction: {
@@ -398,7 +397,7 @@ const SENTRY_DATA = {
         timeDeltaMin: "2h 15m",
         speedKmh: "Local",
         isImpossible: false,
-        verdict: "SAME HOME CITY & ISP: Likely phone upgrade, needs 2FA check"
+        verdict: "Same home Wi-Fi · Likely new phone"
       },
       beneficiary: {
         name: "Apex Residential Rentals Ltd.",
@@ -426,24 +425,23 @@ const SENTRY_DATA = {
         grade: "NEEDS_VERIFICATION",
         recommendation: "REQUEST STEP-UP 2FA",
         breakdown: [
-          { category: "Newly Enrolled Phone", score: 28, max: 35, color: "#9a6406", icon: "laptop" },
-          { category: "First Transfer to Recipient", score: 22, max: 25, color: "#2170cb", icon: "bank" },
-          { category: "Above Typical Transfer Size", score: 16, max: 25, color: "#2170cb", icon: "trendingUp" },
-          { category: "Matched Home IP & Genuine App", score: 0, max: 15, color: "#038471", icon: "shieldCheck" }
+          { category: "New iPhone 16 Pro", score: 28, max: 35, color: "#b4690e", icon: "laptop" },
+          { category: "First-time payee", score: 22, max: 25, color: "#5c49a8", icon: "bank" },
+          { category: "Larger transfer", score: 16, max: 25, color: "#4496c8", icon: "trendingUp" }
         ]
       },
       entityGraph: [
-        { from: "Priya Sharma (2y 1m)", to: "New iPhone 16 Pro", status: "warning", label: "Enrolled 22m ago" },
-        { from: "New iPhone 16 Pro", to: "Home Wi-Fi (Toronto)", status: "clean", label: "Known ISP Match" },
-        { from: "Home Wi-Fi (Toronto)", to: "Apex Rentals ($1,250)", status: "warning", label: "Step-Up 2FA Hold" }
+        { from: "Priya Sharma", to: "New iPhone", status: "warning", label: "22m old" },
+        { from: "New iPhone", to: "Home Wi-Fi", status: "clean", label: "Known ISP" },
+        { from: "Home Wi-Fi", to: "Apex Rentals", status: "warning", label: "2FA Hold" }
       ],
       timeline: [
-        { time: "2h 15m ago", title: "Routine Grocery Payment", desc: "Verified tap at Loblaws Toronto ($60.00) on previous iPhone", type: "clean" },
-        { time: "Today 00:32", title: "New Phone Sign-In", desc: "Signed into wallet app on iPhone 16 Pro from usual home Wi-Fi", type: "warning" },
-        { time: "Today 00:54 (NOW)", title: "Rent Transfer ($1,250)", desc: "Held for biometric or SMS OTP confirmation before releasing funds", type: "current" }
+        { time: "2h ago", title: "Local grocery tap", desc: "Loblaws Toronto ($60) on previous iPhone", type: "clean" },
+        { time: "00:32", title: "New phone login", desc: "iPhone 16 Pro on usual home Wi-Fi", type: "warning" },
+        { time: "00:54", title: "Rent transfer ($1,250)", desc: "Waiting for 2FA confirmation", type: "current" }
       ],
       triggeredRules: [
-        { id: "RULE-208", name: "NEW_DEVICE_FIRST_TRANSFER_GT_1K", severity: "MEDIUM", condition: "DeviceAge < 24h AND TransferAmount > $1,000", action: "Trigger in-app biometric or SMS step-up" }
+        { id: "RULE-208", name: "NEW_DEVICE_FIRST_TRANSFER_GT_1K", label: "New device transfer > $1,000", severity: "MEDIUM", condition: "Device age < 24h · $1,250 P2P", action: "Request 2FA" }
       ],
       status: "NEEDS_VERIFICATION",
       ruleConflict: false,

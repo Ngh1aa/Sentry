@@ -209,24 +209,22 @@ const SentryVisuals = {
     `;
   },
 
-  // 5. Payment & Session Flow Steps
+  // 5. Horizontal 3-Step Visual Payment Flow
   renderEntityGraph(containerId, graphData) {
     const container = document.getElementById(containerId);
     if (!container || !graphData) return;
 
     let nodesHtml = '';
-    graphData.forEach(step => {
+    graphData.forEach((step, idx) => {
       const tone = step.status === 'danger' ? 'node-danger' : (step.status === 'warning' ? 'node-warning' : 'node-clean');
       nodesHtml += `
         <div class="entity-step-node ${tone}">
-          <div class="entity-name">${step.from}</div>
-          <div class="entity-arrow-wrap">
-            <span class="entity-link-lbl mono">${step.label}</span>
-            <svg class="sentry-icon sentry-icon-sm entity-arrow" viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
+          <div class="entity-node-top">
+            <span class="entity-step-num">0${idx + 1}</span>
+            <span class="entity-link-lbl">${step.label}</span>
           </div>
-          <div class="entity-target">${step.to}</div>
+          <div class="entity-name">${step.from}</div>
+          <div class="entity-target">→ ${step.to}</div>
         </div>
       `;
     });
