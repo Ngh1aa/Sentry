@@ -30,7 +30,7 @@
       lifetimeVolume: alert.customer.lifetimeVolume,
       disputes: alert.customer.priorDisputes,
       risk: alert.riskSpectrum.totalScore,
-      segment: alert.customer.trustTier.includes('VIP') ? 'Private Wealth' : 'Consumer',
+      segment: alert.customer.kycLevel?.includes('Business') || alert.customer.trustTier.includes('Pro') ? 'Business Wallet' : 'Personal Wallet',
       status: alert.status === 'FROZEN' ? 'RESTRICTED' : (alert.riskSpectrum.totalScore >= 75 ? 'REVIEW' : 'MONITOR'),
       devices: alert.customer.activeCards,
       home: alert.customer.homeLocation
@@ -184,7 +184,7 @@
   const ACCOUNT = {
     name: 'Hannah Cole',
     initials: 'HC',
-    role: 'Senior Analyst',
+    role: 'Payment Risk Lead',
     email: 'hannah.cole@sentryrisk.app',
     password: 'Sentry-2026'
   };
@@ -220,7 +220,7 @@
           <span>SENTRY</span>
         </div>
         <h1 class="signin-title" id="signInTitle">Sign in to the risk console</h1>
-        <p class="signin-sub">Fraud &amp; Risk Operations, Day Shift (EMEA / AMER)</p>
+        <p class="signin-sub">Payment &amp; Wallet Risk Operations</p>
         <button type="button" class="signin-continue" id="signInContinue">
           <span class="analyst-avatar" aria-hidden="true">${ACCOUNT.initials}</span>
           <span>Continue as ${ACCOUNT.name}</span>

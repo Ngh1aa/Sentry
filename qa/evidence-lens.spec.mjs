@@ -178,14 +178,14 @@ test('Sentry decision safety visibly flags a model recommendation override', asy
     window.sentryConsole.renderActiveAlert();
     return window.sentryConsole.alerts.find(alert => alert.id === 'ALT-8920')?.riskSpectrum.recommendation;
   });
-  expect(recommendation).toBe('OVERRIDE & ALLOW (VIP TRAVEL)');
+  expect(recommendation).toBe('OVERRIDE & ALLOW (VERIFIED TRAVEL)');
 
   const note = page.locator('#analystNoteInput');
-  await note.fill('The rule conflict remains unresolved, so containment is preferred despite the model recommendation to allow VIP travel.');
+  await note.fill('The rule conflict remains unresolved, so containment is preferred despite the model recommendation to allow verified travel.');
   await page.locator('#btnActionFreeze').click();
   await expect(page.locator('#pendingDecisionTitle')).toContainText('BLOCK & FREEZE');
   await expect(page.locator('#pendingDecisionImpact')).toContainText('overrides the model recommendation');
-  await expect(page.locator('#pendingDecisionImpact')).toContainText('OVERRIDE & ALLOW (VIP TRAVEL)');
+  await expect(page.locator('#pendingDecisionImpact')).toContainText('OVERRIDE & ALLOW (VERIFIED TRAVEL)');
   await page.locator('#btnCancelDecision').click();
 
   await fs.mkdir('qa-artifacts', { recursive: true });
@@ -208,7 +208,7 @@ test('Sentry primary investigation remains keyboard-operable with visible focus 
   await expect(options.nth(0)).toHaveAttribute('aria-selected', 'true');
   await expect(options.nth(0)).toHaveAttribute('tabindex', '0');
   await expect(options.nth(1)).toHaveAttribute('tabindex', '-1');
-  await expect(options.nth(0)).toHaveAttribute('aria-label', /ALT-8921, Eleanor Vance/);
+  await expect(options.nth(0)).toHaveAttribute('aria-label', /ALT-8921, Rachel Kim/);
 
   await options.nth(0).focus();
   const outlineStyle = await options.nth(0).evaluate(element => getComputedStyle(element).outlineStyle);
@@ -222,7 +222,7 @@ test('Sentry primary investigation remains keyboard-operable with visible focus 
   await expect(queue.getByRole('option', { name: /ALT-8920/ })).toBeFocused();
   await expect(queue.getByRole('option', { name: /ALT-8920/ })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#alertSelectionStatus')).toContainText('Selected alert ALT-8920');
-  await expect(page.locator('#alertSelectionStatus')).toContainText('Marcus Aurelius Thorne');
+  await expect(page.locator('#alertSelectionStatus')).toContainText('David Nguyen');
 
   await page.keyboard.press('End');
   const lastOption = queue.getByRole('option').last();

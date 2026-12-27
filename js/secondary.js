@@ -254,7 +254,7 @@
       const statuses = [...new Set([...CASE_STATUSES, CLOSED, ...S.cases.map(c => c.status)])];
 
       root.innerHTML = `
-        ${introHTML('Investigation orchestration', 'Cases, SLA Command Center', 'Prioritize investigations, coordinate ownership, inspect linked evidence and keep high-risk work inside response-time targets.', [['Open cases', open.length], ['P0 critical', critical], ['Shift', 'EMEA / AMER'], ['Closed', S.cases.length - open.length]])}
+        ${introHTML('Case management', 'Cases, SLA Command Center', 'Track open payment investigations, coordinate analyst ownership, attach evidence, and resolve high-risk alerts within SLA.', [['Open cases', open.length], ['P0 critical', critical], ['Desk', 'Payments Risk'], ['Closed', S.cases.length - open.length]])}
         <div class="ops-toolbar">
           <div class="ops-search-wrap">${icon('search')}<input id="caseSearch" class="ops-search" value="${esc(ui.caseQuery)}" placeholder="Search case, customer, alert or queue" aria-label="Search cases"></div>
           <select id="casePriority" class="ops-select" aria-label="Filter by priority">
@@ -322,7 +322,7 @@
         <div class="ops-panel-body">
           ${actionErrorHTML('cases')}
           <div class="ops-form-grid">
-            <label class="ops-field"><span>Case title</span><input class="ops-input" data-draft="newCaseTitle" id="newCaseTitle" value="${esc(draft('newCaseTitle'))}" placeholder="For example: Wire takeover, Vance household" ${invalid('newCaseTitle')}>${fieldError('newCaseTitle')}</label>
+            <label class="ops-field"><span>Case title</span><input class="ops-input" data-draft="newCaseTitle" id="newCaseTitle" value="${esc(draft('newCaseTitle'))}" placeholder="For example: Instant payout takeover, Rachel Kim" ${invalid('newCaseTitle')}>${fieldError('newCaseTitle')}</label>
             <label class="ops-field"><span>Priority</span><select class="ops-input" data-draft="newCasePriority" id="newCasePriority">${['P0 CRITICAL', 'P1 HIGH', 'P2 REVIEW'].map(p => `<option ${draft('newCasePriority', 'P1 HIGH') === p ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
             <label class="ops-field"><span>Primary customer (manual case)</span><select class="ops-input" data-draft="newCaseCustomer" id="newCaseCustomer" ${invalid('newCaseCustomer')}><option value="">Derive from linked alerts</option>${S.customers.map(c => `<option value="${esc(c.id)}" ${draft('newCaseCustomer') === c.id ? 'selected' : ''}>${esc(c.name)} (${esc(c.id)})</option>`).join('')}</select>${fieldError('newCaseCustomer')}</label>
           </div>
@@ -804,7 +804,7 @@
         .map(([name, fn]) => [name, S.customers.filter(fn).length]);
       const total = Math.max(1, S.customers.length);
       root.innerHTML = `
-        ${introHTML('Portfolio intelligence', 'Customers, 360° Risk Directory', 'Move from a directory to a decision surface: identity health, device trust, behavioral risk and recent activity in one record.', [['Monitored', S.customers.length], ['High risk', high], ['Frozen', S.customers.filter(c => c.accountStatus === 'FROZEN').length], ['Watchlist', S.customers.filter(c => c.watchlist).length]])}
+        ${introHTML('Account risk directory', 'Customers, Risk &amp; Trust Directory', 'Inspect wallet identity, device trust, dispute history, and take account-level actions without switching tools.', [['Monitored', S.customers.length], ['High risk', high], ['Frozen', S.customers.filter(c => c.accountStatus === 'FROZEN').length], ['Watchlist', S.customers.filter(c => c.watchlist).length]])}
         <div class="ops-toolbar">
           <div class="ops-search-wrap">${icon('search')}<input id="customerSearch" class="ops-search" value="${esc(ui.customerQuery)}" placeholder="Search customer, email, geography or segment" aria-label="Search customers"></div>
           <select id="customerRisk" class="ops-select" aria-label="Filter by risk"><option value="ALL">All risk</option><option value="HIGH">High, 75 and above</option><option value="MEDIUM">Medium, 50 to 74</option><option value="LOW">Low, under 50</option></select>
@@ -1103,7 +1103,7 @@
       const headHash = tinyHash(all.map(r => `${r.id}:${r.timestamp}:${r.action}`).join('|'));
       const verify = ui.auditVerify;
       root.innerHTML = `
-        ${introHTML('Forensic accountability', 'Audit Log, Evidence Ledger', 'Trace every human and automated decision with searchable rationale, entity context and a visible integrity chain for review-ready operations.', [['Events', all.length], ['Human actions', all.filter(r => !r.actor.includes('SENTRY')).length], ['System actions', all.filter(r => r.actor.includes('SENTRY')).length], ['Integrity', verify ? (verify.ok ? 'VERIFIED' : 'MISMATCH') : 'NOT CHECKED']])}
+        ${introHTML('Audit &amp; compliance', 'Audit Log, Decision Ledger', 'Review every analyst and automated action with written rationale, linked entities, and verifiable chain integrity for dispute defense.', [['Events', all.length], ['Human actions', all.filter(r => !r.actor.includes('SENTRY')).length], ['System actions', all.filter(r => r.actor.includes('SENTRY')).length], ['Integrity', verify ? (verify.ok ? 'VERIFIED' : 'MISMATCH') : 'NOT CHECKED']])}
         <div class="ops-integrity-banner"><div class="ops-integrity-copy"><div class="ops-integrity-icon">${icon('shieldCheck')}</div><div><div class="ops-integrity-title">${verify ? `Chain verified at ${esc(verify.at)} across ${verify.count} events` : 'Ledger chain not yet verified'}</div><div class="ops-integrity-sub">Head ${headHash}</div></div></div><button type="button" class="ops-btn" id="verifyAuditBtn">Verify chain</button></div>
         <div class="ops-toolbar" role="group" aria-label="Audit filters">
           <div class="ops-search-wrap">${icon('search')}<input id="auditSearch" class="ops-search" value="${esc(ui.auditQuery)}" placeholder="Search actor, entity, action, rationale or outcome" aria-label="Search audit ledger"></div>

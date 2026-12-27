@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SENTRY — Fraud & Risk Operations Console</title>
-  <meta name="description" content="Visual-first fraud risk operations console with real-time velocity curves, radial risk gauges, and geolocation hop diagrams.">
+  <title>SENTRY — Payment &amp; Wallet Risk Operations</title>
+  <meta name="description" content="Real-time fraud review console for digital wallets and payment gateways: risk breakdowns, spend velocity, login distance, device checks, and auditable decisions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -24,7 +24,7 @@
           <path d="M12 16h.01"/>
         </svg>
         <span class="brand-name">SENTRY</span>
-        <span class="console-label">Fraud & Risk Operations Console</span>
+        <span class="console-label">Payment &amp; Wallet Risk Operations</span>
       </div>
     </div>
 
@@ -54,23 +54,23 @@
     <div class="header-right">
       <div class="shift-status-pill">
         <span class="shift-status-dot"></span>
-        <span>Day Shift (EMEA / AMER)</span>
+        <span>Payments Risk Desk</span>
       </div>
       <div class="account-menu">
         <button type="button" class="analyst-badge" id="accountMenuButton" aria-haspopup="true" aria-expanded="false" aria-controls="accountMenuPanel">
           <span class="analyst-avatar" aria-hidden="true">HC</span>
-          <span>Hannah Cole (Senior Analyst)</span>
+          <span>Hannah Cole (Risk Lead)</span>
         </button>
         <div class="account-menu-panel" id="accountMenuPanel" role="group" aria-label="Account" hidden>
           <div class="account-menu-name">Hannah Cole</div>
-          <div class="account-menu-meta">Senior Fraud Analyst (L3)</div>
+          <div class="account-menu-meta">Payment Risk Lead</div>
           <div class="account-menu-meta mono">hannah.cole@sentryrisk.app</div>
           <button type="button" class="account-menu-action" id="signOutButton">Sign out</button>
         </div>
       </div>
-      <div class="system-status-indicator" title="Console Core Engine Active">
+      <div class="system-status-indicator" title="Payment Gateway Risk Engine Active">
         <span class="pulse-dot"></span>
-        <span>Online</span>
+        <span>Live</span>
       </div>
     </div>
   </header>
@@ -79,19 +79,19 @@
   <aside class="sentry-kpi-strip" aria-label="Shift overview">
     <div class="kpi-block">
       <span class="kpi-lbl">Queue Workload:</span>
-      <span class="kpi-val text-danger" id="kpiOpenAlerts">24 Pending Reviews</span>
+      <span class="kpi-val text-danger" id="kpiOpenAlerts">3 Pending Reviews</span>
     </div>
     <div class="kpi-block">
-      <span class="kpi-lbl">Decision SLA:</span>
-      <span class="kpi-val">15 min (P0) / 60 min (P1)</span>
+      <span class="kpi-lbl">Review SLA:</span>
+      <span class="kpi-val">15 min (High) / 60 min (Standard)</span>
     </div>
     <div class="kpi-block">
-      <span class="kpi-lbl">Step-up Channels:</span>
-      <span class="kpi-val">App push, SMS OTP</span>
+      <span class="kpi-lbl">Verification Channels:</span>
+      <span class="kpi-val">In-App Biometric, SMS OTP</span>
     </div>
     <div class="kpi-block">
-      <span class="kpi-lbl">Risk Appetite Threshold:</span>
-      <span class="kpi-val">75 / 100</span>
+      <span class="kpi-lbl">Auto-Hold Threshold:</span>
+      <span class="kpi-val">Score 75+</span>
     </div>
   </aside>
 
@@ -106,10 +106,10 @@
         <aside class="split-queue-rail" aria-label="Investigation Queue">
           <div class="queue-header-box">
             <div class="queue-title-row">
-              <span class="queue-title">Investigation Queue</span>
-              <span class="queue-count-pill" id="queueCountBadge">5 Alerts</span>
+              <span class="queue-title">Review Queue</span>
+              <span class="queue-count-pill" id="queueCountBadge">4 Alerts</span>
             </div>
-            <input type="text" class="queue-search-input" id="alertSearchInput" placeholder="Search customer, ID, IP, or merchant...">
+            <input type="text" class="queue-search-input" id="alertSearchInput" placeholder="Search customer, alert ID, merchant, or IP...">
             <div class="filter-buttons-row">
               <button class="filter-btn active" data-filter="ALL">All</button>
               <button class="filter-btn" data-filter="HIGH_RISK">High Risk</button>
@@ -124,7 +124,7 @@
             </div>
             <div class="queue-bulk-bar" id="queueBulkBar" hidden>
               <div class="queue-bulk-count" id="queueBulkCount" role="status" aria-live="polite">0 selected</div>
-              <input type="text" class="queue-bulk-input" id="queueBulkRationale" aria-label="Bulk rationale" placeholder="Bulk rationale, at least 20 characters">
+              <input type="text" class="queue-bulk-input" id="queueBulkRationale" aria-label="Bulk rationale" placeholder="Reason for this bulk action (min 20 chars)">
               <div class="queue-bulk-actions">
                 <button type="button" class="queue-tool-btn" data-bulk-action="assign">Assign to me</button>
                 <button type="button" class="queue-tool-btn" data-bulk-action="case">Create case</button>
@@ -141,8 +141,8 @@
         </aside>
 
         <!-- Center Canvas: Evidence Workspace (1fr) -->
-        <section class="split-evidence-canvas" aria-label="Forensic Evidence Canvas">
-          
+        <section class="split-evidence-canvas" aria-label="Transaction Evidence Workspace">
+
           <!-- Alert Summary Header Strip -->
           <div class="evidence-header-strip">
             <div class="evidence-header-left">
@@ -151,7 +151,7 @@
               <span class="badge-status badge-danger" id="evidenceStateBadge">HIGH RISK</span>
               <span class="evidence-cust-pill mono" id="evidenceCustomerInfo"></span>
             </div>
-            <div class="evidence-header-time mono" id="evidenceTimestamp">2026-09-16 01:14:22 UTC</div>
+            <div class="evidence-header-time mono" id="evidenceTimestamp">Today 01:14 UTC (6m ago)</div>
             <div class="evidence-header-actions">
               <span class="evidence-assignee" id="evidenceAssignee">Unassigned</span>
               <button type="button" class="queue-tool-btn" id="btnAssignAlert">Assign to me</button>
@@ -159,91 +159,91 @@
             </div>
           </div>
 
-          <!-- TOP ROW: 3 Visual Widgets (Radial Donut Gauge | Velocity Wave Chart | Virtual Card) -->
+          <!-- TOP ROW: 3 Visual Widgets (Risk Score | Velocity Chart | Payment Method) -->
           <div class="visual-top-row">
 
-            <!-- 1. Radial Donut Risk Gauge -->
+            <!-- 1. Risk Score Breakdown -->
             <div class="diagram-card donut-risk-card">
-              <div class="diagram-card-title">COMPOSITE RISK GAUGE</div>
+              <div class="diagram-card-title">RISK SCORE BREAKDOWN</div>
               <div class="donut-card-body">
                 <div id="radialRiskGauge" class="donut-container"></div>
                 <div class="donut-legend-column" id="riskSpectrumBreakdown"></div>
               </div>
             </div>
 
-            <!-- 2. Smooth Spend Velocity Spline Chart -->
+            <!-- 2. Spend Velocity Chart -->
             <div class="diagram-card velocity-chart-card">
               <div class="diagram-card-title-row">
-                <span class="diagram-card-title">VELOCITY SURGE & BASELINE SPIKE</span>
+                <span class="diagram-card-title">SPEND VELOCITY VS. NORMAL</span>
                 <span class="chart-tag mono" id="velocityCardSubtitle">10m Window</span>
               </div>
               <div id="velocitySplineChart" class="spline-chart-container"></div>
             </div>
 
-            <!-- 3. Virtual Payment Card Widget -->
+            <!-- 3. Payment Method Widget -->
             <div class="diagram-card virtual-card-card">
-              <div class="diagram-card-title">PAYMENT INSTRUMENT</div>
+              <div class="diagram-card-title">CARD &amp; WALLET INSTRUMENT</div>
               <div id="virtualCardContainer" class="virtual-card-wrapper"></div>
             </div>
 
           </div>
 
-          <!-- MIDDLE ROW: Geolocation Hop Map & Device Authenticity Dissector -->
+          <!-- MIDDLE ROW: Location & Login Distance | Device & Network Check -->
           <div class="visual-mid-row">
 
-            <!-- Geolocation Flight Hop Map Diagram -->
+            <!-- Location & Login Distance -->
             <div class="diagram-card geo-hop-card">
-              <div class="diagram-card-title">GEOLOCATION HOP & IMPOSSIBLE TRAVEL DELTA</div>
+              <div class="diagram-card-title">LOCATION &amp; LOGIN DISTANCE</div>
               <div id="geoHopDiagramContainer"></div>
             </div>
 
-            <!-- Device Authenticity & Hardware Leak -->
+            <!-- Device & Network Check -->
             <div class="diagram-card device-authenticity-card">
-              <div class="diagram-card-title">DEVICE FINGERPRINT & HARDWARE LEAK</div>
+              <div class="diagram-card-title">DEVICE &amp; NETWORK CHECK</div>
               <div class="device-dissector-grid">
                 <div class="dissect-box">
-                  <div class="dissect-lbl">CLAIMED USER-AGENT</div>
-                  <div class="dissect-val bold" id="evDeviceOS">macOS 14.5 (Safari)</div>
-                  <div class="dissect-sub mono text-clean">Form factor: Desktop</div>
+                  <div class="dissect-lbl">REPORTED DEVICE</div>
+                  <div class="dissect-val bold" id="evDeviceOS">macOS 14.5 (Chrome)</div>
+                  <div class="dissect-sub mono text-clean" id="evDeviceFormFactor">Browser session</div>
                 </div>
                 <div class="dissect-box" id="evDeviceHardwareBox">
-                  <div class="dissect-lbl">ACTUAL HARDWARE LEAK</div>
-                  <div class="dissect-val bold" id="evDeviceCanvas">Linux x86_64 (Puppeteer)</div>
-                  <div class="dissect-sub mono" id="evDeviceCanvasSub">Canvas Hash Spoof Detected</div>
+                  <div class="dissect-lbl">DETECTED ENVIRONMENT</div>
+                  <div class="dissect-val bold" id="evDeviceCanvas">Headless Chrome (Cloud VM)</div>
+                  <div class="dissect-sub mono" id="evDeviceCanvasSub">Device mismatch flagged</div>
                 </div>
                 <div class="dissect-box">
-                  <div class="dissect-lbl">FINGERPRINT HASH</div>
-                  <div class="dissect-val mono" id="evDeviceFp">fp_9f4b23_c91d8e</div>
-                  <div class="dissect-sub mono" id="evDeviceHistory">First seen 42m ago</div>
+                  <div class="dissect-lbl">DEVICE ID</div>
+                  <div class="dissect-val mono" id="evDeviceFp">dev_8c41a9_f02e</div>
+                  <div class="dissect-sub mono" id="evDeviceHistory">First seen 38m ago</div>
                 </div>
                 <div class="dissect-box">
-                  <div class="dissect-lbl">NETWORK PROXY TYPE</div>
-                  <div class="dissect-val" id="evNetProxy">Tor Exit Node (Known Relay)</div>
-                  <div class="dissect-sub mono text-danger" id="evDeviceTz">Timezone Mismatch</div>
+                  <div class="dissect-lbl">CONNECTION &amp; IP</div>
+                  <div class="dissect-val" id="evNetProxy">Datacenter VPN / Proxy</div>
+                  <div class="dissect-sub mono text-danger" id="evDeviceTz">Location mismatch</div>
                 </div>
               </div>
             </div>
 
           </div>
 
-          <!-- BOTTOM ROW: Entity Relationship Graph & Evidence Trace Timeline -->
+          <!-- BOTTOM ROW: Payment Flow | Recent Activity | Triggered Rules -->
           <div class="visual-bottom-row">
 
-            <!-- Entity Relationship Flow Graph -->
+            <!-- Payment & Session Flow -->
             <div class="diagram-card entity-flow-card">
-              <div class="diagram-card-title">360° ENTITY RELATIONSHIP & EXFILTRATION PATH</div>
+              <div class="diagram-card-title">PAYMENT &amp; SESSION FLOW</div>
               <div id="entityGraphContainer"></div>
             </div>
 
-            <!-- Evidence Trace Timeline -->
+            <!-- Recent Account Activity -->
             <div class="diagram-card evidence-timeline-card">
-              <div class="diagram-card-title">CHRONOLOGICAL EVIDENCE TRACE</div>
+              <div class="diagram-card-title">RECENT ACCOUNT ACTIVITY</div>
               <div class="timeline-list" id="evidenceTimelineList"></div>
             </div>
 
-            <!-- Triggered Rules & Conflict Resolution Banner -->
+            <!-- Triggered Rules & Policy Check -->
             <div class="diagram-card rules-card">
-              <div class="diagram-card-title">POLICY RULES & CONFLICT RESOLUTION</div>
+              <div class="diagram-card-title">TRIGGERED RULES &amp; POLICY CHECK</div>
               <div id="evidenceRulesList"></div>
             </div>
 
@@ -251,15 +251,15 @@
 
         </section>
 
-        <!-- Right Dock: Decision Panel (300px) -->
-        <aside class="split-decision-dock" aria-label="High-Stakes Decision Dock">
-          <div class="decision-dock-title">Analyst Decision Panel</div>
+        <!-- Right Dock: Review Decision Panel (300px) -->
+        <aside class="split-decision-dock" aria-label="Review Decision Dock">
+          <div class="decision-dock-title">Review Decision</div>
 
           <!-- Score Card -->
           <div class="score-dock-card">
-            <span class="score-dock-lbl">RECOMMENDED ACTION</span>
-            <div class="score-dock-val" id="decisionScoreDisplay">94 / 100</div>
-            <div class="score-dock-recommendation text-danger" id="decisionRecommendation">IMMEDIATE ACCOUNT FREEZE</div>
+            <span class="score-dock-lbl">SUGGESTED ACTION</span>
+            <div class="score-dock-val" id="decisionScoreDisplay">91 / 100</div>
+            <div class="score-dock-recommendation text-danger" id="decisionRecommendation">BLOCK &amp; FREEZE ACCOUNT</div>
           </div>
 
           <!-- Decision Action Buttons -->
@@ -301,15 +301,15 @@
 
           <!-- Analyst Rationale & Note Box -->
           <div class="rationale-dock-box">
-            <span class="rationale-lbl">Mandatory Rationale Note:</span>
+            <span class="rationale-lbl">Decision Reason (Required):</span>
             <div class="tag-buttons-cloud">
-              <button class="tag-btn" data-tag="Account Takeover (ATO)">ATO</button>
-              <button class="tag-btn" data-tag="Carding Botnet">Carding Bot</button>
-              <button class="tag-btn" data-tag="Impossible Travel">Impossible Travel</button>
-              <button class="tag-btn" data-tag="Friendly Fraud">Friendly Fraud</button>
-              <button class="tag-btn" data-tag="Legitimate Travel">Legit Travel</button>
+              <button class="tag-btn" data-tag="Account Takeover (ATO)">Account Takeover</button>
+              <button class="tag-btn" data-tag="Card Testing">Card Testing</button>
+              <button class="tag-btn" data-tag="Unusual Location">Location Jump</button>
+              <button class="tag-btn" data-tag="Friendly Fraud">Dispute Abuse</button>
+              <button class="tag-btn" data-tag="Verified Travel">Verified Travel</button>
             </div>
-            <textarea class="analyst-note-textarea" id="analystNoteInput" aria-describedby="rationaleValidationMessage" placeholder="Explain the evidence reviewed and why this action is justified..."></textarea>
+            <textarea class="analyst-note-textarea" id="analystNoteInput" aria-describedby="rationaleValidationMessage" placeholder="Summarize the signals you checked and why you chose this action..."></textarea>
             <div class="rationale-validation-message" id="rationaleValidationMessage" role="status" aria-live="polite">Explain the evidence and reasoning in at least 20 characters. Classification tags do not count as rationale.</div>
           </div>
 
@@ -318,12 +318,12 @@
             Rationale + evidence-review confirmation required before any decision is committed.
           </div>
           <div class="decision-confirm-panel" id="decisionConfirmPanel" hidden>
-            <div class="decision-confirm-eyebrow">SECOND-STEP CONFIRMATION</div>
+            <div class="decision-confirm-eyebrow">CONFIRM DECISION</div>
             <div class="decision-confirm-title" id="pendingDecisionTitle">Confirm decision</div>
             <div class="decision-confirm-impact" id="pendingDecisionImpact"></div>
             <label class="decision-ack-row" for="decisionEvidenceAck">
               <input type="checkbox" id="decisionEvidenceAck">
-              <span>I reviewed the evidence, triggered rules and customer context for this alert.</span>
+              <span>I reviewed the payment signals, triggered rules, and customer history for this alert.</span>
             </label>
             <div class="decision-commit-error" id="decisionCommitError" role="alert" hidden></div>
             <div class="decision-confirm-actions">
@@ -332,9 +332,9 @@
             </div>
           </div>
 
-          <!-- Audit Compliance Stamp -->
+          <!-- Audit Trail Stamp -->
           <div class="decision-audit-stamp">
-            <strong>Compliance Note:</strong> All actions logged in immutable audit ledger per Basel III & AML guidelines with cryptographic session hash.
+            <strong>Audit Trail:</strong> Every decision, reason, and timestamp is saved to the review ledger for chargeback defense and compliance.
           </div>
         </aside>
 
@@ -344,7 +344,7 @@
     <!-- VIEW 2: CASES -->
     <section class="console-view secondary-view-container" id="view-cases">
       <div class="view-header-row">
-        <h2 class="view-heading">Investigation Cases & SLA Management</h2>
+        <h2 class="view-heading">Investigation Cases &amp; SLA Management</h2>
       </div>
       <div class="data-table-wrapper">
         <table class="forensic-table">
@@ -352,7 +352,7 @@
             <tr>
               <th>CASE ID</th>
               <th>PRIORITY</th>
-              <th>PRIMARY ENTITY</th>
+              <th>CUSTOMER</th>
               <th>ASSIGNED ANALYST</th>
               <th>ALERTS ATTACHED</th>
               <th>SLA REMAINING</th>
@@ -363,27 +363,27 @@
             <tr>
               <td class="mono-cell">CASE-4401</td>
               <td><span class="badge-status badge-danger">CRITICAL (P0)</span></td>
-              <td class="bold">Eleanor Vance (CUST-90412)</td>
+              <td class="bold">Rachel Kim (CUST-90412)</td>
               <td>Hannah Cole</td>
-              <td class="mono-cell">1 Alert ($8,450.00 Wire)</td>
+              <td class="mono-cell">1 Alert ($4,850.00 Instant Payout)</td>
               <td class="mono-cell text-danger">08m 14s</td>
               <td><span class="badge-status badge-danger">UNDER_REVIEW</span></td>
             </tr>
             <tr>
               <td class="mono-cell">CASE-4402</td>
               <td><span class="badge-status badge-conflict">RULE_CONFLICT (P1)</span></td>
-              <td class="bold">Marcus Aurelius Thorne (VIP)</td>
+              <td class="bold">David Nguyen (Trusted Pro)</td>
               <td>Hannah Cole</td>
-              <td class="mono-cell">1 Alert (€4,200.00 POS)</td>
+              <td class="mono-cell">1 Alert ($1,640.00 Hotel POS)</td>
               <td class="mono-cell">32m 00s</td>
               <td><span class="badge-status badge-conflict">CONFLICT_TRIAGE</span></td>
             </tr>
             <tr>
               <td class="mono-cell">CASE-4403</td>
               <td><span class="badge-status badge-frozen">AUTOMATED (P0)</span></td>
-              <td class="bold">Devon Bradley (Carding Swarm)</td>
+              <td class="bold">Kevin Tran (Card Testing)</td>
               <td>Sentry Autopilot</td>
-              <td class="mono-cell">48 Micro-transactions</td>
+              <td class="mono-cell">34 Gift-Card Probes</td>
               <td class="mono-cell text-clean">COMPLETED</td>
               <td><span class="badge-status badge-frozen">FROZEN</span></td>
             </tr>
@@ -395,7 +395,7 @@
     <!-- VIEW 3: RULES ENGINE -->
     <section class="console-view secondary-view-container" id="view-rules">
       <div class="view-header-row">
-        <h2 class="view-heading">Rules Engine & Velocity Limits</h2>
+        <h2 class="view-heading">Rules Engine &amp; Velocity Controls</h2>
       </div>
       <div class="rules-inventory-grid" id="rulesListContainer">
         <!-- Rendered dynamically -->
@@ -405,7 +405,7 @@
     <!-- VIEW 4: CUSTOMERS -->
     <section class="console-view secondary-view-container" id="view-customers">
       <div class="view-header-row">
-        <h2 class="view-heading">Customer 360° Risk Directory</h2>
+        <h2 class="view-heading">Customer Risk Directory</h2>
       </div>
       <div class="data-table-wrapper">
         <table class="forensic-table">
@@ -416,8 +416,8 @@
               <th>EMAIL</th>
               <th>TRUST TIER</th>
               <th>ACCOUNT AGE</th>
-              <th>LIFETIME SPEND</th>
-              <th>DISPUTE RISK</th>
+              <th>LIFETIME VOLUME</th>
+              <th>DISPUTES</th>
               <th>ACTION</th>
             </tr>
           </thead>
@@ -431,7 +431,7 @@
     <!-- VIEW 5: ANALYTICS -->
     <section class="console-view secondary-view-container" id="view-analytics">
       <div class="view-header-row">
-        <h2 class="view-heading">Risk Operations Analytics & Performance</h2>
+        <h2 class="view-heading">Payment Risk Analytics &amp; Rule Performance</h2>
       </div>
       <div class="analytics-cards-grid" id="analyticsMetrics">
         <!-- Rendered dynamically -->
@@ -441,7 +441,7 @@
     <!-- VIEW 6: AUDIT LOG -->
     <section class="console-view secondary-view-container" id="view-audit">
       <div class="view-header-row">
-        <h2 class="view-heading">Immutable Forensic Audit Ledger</h2>
+        <h2 class="view-heading">Decision Audit Ledger</h2>
       </div>
       <div class="data-table-wrapper">
         <table class="forensic-table">
@@ -452,7 +452,7 @@
               <th>ACTOR / ROLE</th>
               <th>TARGET ENTITY</th>
               <th>ACTION TAKEN</th>
-              <th>INVESTIGATIVE RATIONALE</th>
+              <th>DECISION REASON</th>
               <th>OUTCOME</th>
             </tr>
           </thead>

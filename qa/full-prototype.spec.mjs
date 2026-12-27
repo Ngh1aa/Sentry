@@ -164,7 +164,7 @@ test('cases: create, view, note, evidence, status, close, reopen and not-found',
   await page.locator('#caseCreateBtn').click();
   await expect(page.locator('#err-newCaseTitle')).toContainText('at least 6 characters');
   await expect(page.locator('#err-newCaseCustomer')).toBeVisible();
-  await page.locator('#newCaseTitle').fill('Wire takeover, Vance household');
+  await page.locator('#newCaseTitle').fill('Instant payout takeover, Rachel Kim');
   await page.locator('#caseComposer input[value="ALT-8921"]').check();
   await page.locator('#caseCreateBtn').click();
   await page.waitForURL(/#cases\/CASE-4411$/);
@@ -265,10 +265,10 @@ test('rules: create with validation, edit, disable, test 30 days, delete', async
 test('customers: detail, freeze and unfreeze, watchlist note, export', async ({ page }) => {
   const errors = watchConsole(page);
   await open(page, 'customers.html');
-  await page.locator('#opsCustomersRoot a.ops-link', { hasText: 'Eleanor Vance' }).click();
+  await page.locator('#opsCustomersRoot a.ops-link', { hasText: 'Rachel Kim' }).click();
   await page.waitForURL(/#customers\/CUST-90412$/);
   const panel = page.locator('#customerDetailPanel');
-  await page.waitForSelector('#customerDetailPanel:has-text("Eleanor Vance")');
+  await page.waitForSelector('#customerDetailPanel:has-text("Rachel Kim")');
 
   await page.locator('[data-customer-action="freeze-form"]').click();
   await page.locator('[data-customer-action="freeze"]').click();
@@ -281,9 +281,9 @@ test('customers: detail, freeze and unfreeze, watchlist note, export', async ({ 
   await page.locator('[data-customer-action="freeze"]').click();
   await page.waitForSelector('#customerDetailPanel .ops-account-state:not(.is-frozen)');
 
-  await page.locator('#watchNoteInput').fill('Watch for new beneficiaries in Panama.');
+  await page.locator('#watchNoteInput').fill('Watch for newly linked external payout banks.');
   await page.locator('[data-customer-action="note"]').click();
-  await page.waitForSelector('#customerDetailPanel .ops-note:has-text("Panama")');
+  await page.waitForSelector('#customerDetailPanel .ops-note:has-text("payout banks")');
   await expect(panel.locator('[data-customer-action="watchlist"]')).toHaveText('Remove from watchlist');
 
   const downloadPromise = page.waitForEvent('download');
@@ -356,7 +356,7 @@ test('audit: filters, entry detail, CSV export, verify chain, not-found', async 
   await root.locator('a.ops-link', { hasText: 'AUD-99120' }).click();
   await page.waitForURL(/#audit\/AUD-99120$/);
   await page.waitForSelector('#auditDetailPanel .ops-dl');
-  await expect(page.locator('#auditDetailPanel')).toContainText('Carding bot swarm confirmed');
+  await expect(page.locator('#auditDetailPanel')).toContainText('Confirmed card testing script');
   await page.locator('#auditDetailPanel a.ops-link', { hasText: 'ALT-8919' }).click();
   await page.waitForURL(/#queue\/ALT-8919$/);
   await expect(page.locator('#evidenceAlertId')).toHaveText('ALT-8919');

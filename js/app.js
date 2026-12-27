@@ -541,7 +541,8 @@ class SentryFraudConsole {
         const matchName = alert.customer.name.toLowerCase().includes(term);
         const matchId = alert.id.toLowerCase().includes(term);
         const matchMerchant = alert.transaction.merchant.toLowerCase().includes(term);
-        const matchIp = alert.network.ip.toLowerCase().includes(term);
+        const ipPool = [alert.network?.ip, alert.geoHop?.origin?.ip, alert.geoHop?.destination?.ip].filter(Boolean).join(' ').toLowerCase();
+        const matchIp = ipPool.includes(term);
         if (!matchName && !matchId && !matchMerchant && !matchIp) return false;
       }
 
@@ -699,27 +700,28 @@ class SentryFraudConsole {
     setElemText('evCustVolume', alert.customer.lifetimeVolume);
     setElemText('evCustDisputes', `${alert.customer.priorDisputes} Prior Chargebacks`);
 
-    // Evidence Section 3: Device Fingerprint & Hardware Leak Dissector
+    // Evidence Section 3: Device & Network Check
     setElemText('evDeviceFp', alert.device.fingerprint);
     setElemText('evDeviceOS', alert.device.osReported);
+    setElemText('evDeviceFormFactor', alert.device.formFactor || 'Browser session');
     
     const canvasEl = document.getElementById('evDeviceCanvas');
     const canvasSub = document.getElementById('evDeviceCanvasSub');
     const hwBox = document.getElementById('evDeviceHardwareBox');
 
     if (alert.device.isMismatch) {
-      if (canvasEl) canvasEl.innerHTML = `<span class="badge-tag tag-danger">SPOOF DETECTED</span> ${alert.device.actualHardware}`;
+      if (canvasEl) canvasEl.innerHTML = `<span class="badge-tag tag-danger">MISMATCH</span> ${alert.device.actualHardware}`;
       if (canvasSub) {
         const warnIco = window.SentryIcons ? window.SentryIcons.alertTriangle : '';
-        canvasSub.innerHTML = `${warnIco} Canvas Hash Spoof Detected`;
+        canvasSub.innerHTML = `${warnIco} Reported browser does not match environment`;
         canvasSub.className = 'dissect-sub mono text-danger';
       }
       if (hwBox) hwBox.className = 'dissect-box highlight-danger';
     } else {
-      if (canvasEl) canvasEl.innerHTML = `<span class="badge-tag tag-clean">AUTHENTIC</span> ${alert.device.actualHardware || 'Hardware Verified'}`;
+      if (canvasEl) canvasEl.innerHTML = `<span class="badge-tag tag-clean">VERIFIED</span> ${alert.device.actualHardware || 'Verified Device'}`;
       if (canvasSub) {
         const checkIco = window.SentryIcons ? window.SentryIcons.check : '';
-        canvasSub.innerHTML = `${checkIco} Authentic Hardware Signature`;
+        canvasSub.innerHTML = `${checkIco} Genuine device attestation`;
         canvasSub.className = 'dissect-sub mono text-clean';
       }
       if (hwBox) hwBox.className = 'dissect-box';
@@ -730,21 +732,21 @@ class SentryFraudConsole {
     const proxyEl = document.getElementById('evNetProxy');
     if (proxyEl) {
       if (alert.device.isTor) {
-        proxyEl.innerHTML = `<span class="badge-tag tag-danger">TOR EXIT NODE</span> Known Relay Anonymizer`;
+        proxyEl.innerHTML = `<span class="badge-tag tag-danger">ANONYMIZER</span> ${alert.device.proxyLabel || 'Masked Exit Node'}`;
       } else if (alert.device.isVpn) {
-        proxyEl.innerHTML = `<span class="badge-tag tag-warning">VPN / PROXY SWARM</span> Datacenter Node`;
+        proxyEl.innerHTML = `<span class="badge-tag tag-warning">VPN / PROXY</span> ${alert.device.proxyLabel || 'Datacenter IP'}`;
       } else {
-        proxyEl.innerHTML = `<span class="badge-tag tag-clean">DIRECT / TRUSTED</span> Terminal Connection`;
+        proxyEl.innerHTML = `<span class="badge-tag tag-clean">DIRECT</span> ${alert.device.proxyLabel || 'Trusted ISP / POS'}`;
       }
     }
 
     const tzEl = document.getElementById('evDeviceTz');
     if (tzEl) {
       if (alert.geoHop && alert.geoHop.isImpossible) {
-        tzEl.textContent = `Geo Delta: ${alert.geoHop.distanceKm} (${alert.geoHop.speedKmh})`;
+        tzEl.textContent = `Distance: ${alert.geoHop.distanceKm} (${alert.geoHop.speedKmh})`;
         tzEl.className = 'dissect-sub mono text-danger';
       } else if (alert.geoHop) {
-        tzEl.textContent = `Transit: ${alert.geoHop.distanceKm} (${alert.geoHop.timeDeltaMin})`;
+        tzEl.textContent = `Travel: ${alert.geoHop.distanceKm} (${alert.geoHop.timeDeltaMin})`;
         tzEl.className = 'dissect-sub mono text-clean';
       } else {
         tzEl.textContent = 'Matched Location';
@@ -865,10 +867,10 @@ class SentryFraudConsole {
       conflictBanner.className = 'rule-conflict-banner';
       const warnIcon = window.SentryIcons ? window.SentryIcons.alertTriangle : '';
       conflictBanner.innerHTML = `
-        <div class="conflict-title">${warnIcon} SYSTEM RULE CONFLICT DETECTED</div>
+        <div class="conflict-title">${warnIcon} RULE CONFLICT DETECTED</div>
         <div class="conflict-detail">
-          <strong>RULE-301 (Cross-Border Luxury Hold)</strong> conflicts with <strong>RULE-012 (VIP Private Wealth Exemption)</strong>.
-          Analyst manual triage required to establish precedence and prevent false-positive VIP friction.
+          <strong>RULE-301 (Cross-Border High-Ticket Hold)</strong> conflicts with <strong>RULE-012 (Trusted Traveler Exemption)</strong>.
+          Confirm travel signals to prevent blocking a legitimate customer abroad.
         </div>
       `;
       container.appendChild(conflictBanner);

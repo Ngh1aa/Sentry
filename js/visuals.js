@@ -90,9 +90,9 @@ const SentryVisuals = {
         </g>
 
         <!-- X Axis Labels -->
-        <text x="${pointsActual[0].x}" y="${height - 6}" font-family="'JetBrains Mono', monospace" font-size="12" fill="#64748B">00:00</text>
-        <text x="${width / 2}" y="${height - 6}" font-family="'JetBrains Mono', monospace" font-size="12" fill="#64748B" text-anchor="middle">10m Window</text>
-        <text x="${lastPt.x}" y="${height - 6}" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#B4234B" text-anchor="end">Current</text>
+        <text x="${pointsActual[0].x}" y="${height - 6}" font-family="'JetBrains Mono', monospace" font-size="12" fill="#64748B">${curveData.labels?.[0] || '00:00'}</text>
+        <text x="${width / 2}" y="${height - 6}" font-family="'JetBrains Mono', monospace" font-size="12" fill="#64748B" text-anchor="middle">Recent Window</text>
+        <text x="${lastPt.x}" y="${height - 6}" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#B4234B" text-anchor="end">${curveData.labels?.[curveData.labels.length - 1] || 'Now'}</text>
       </svg>
     `;
   },
@@ -140,30 +140,33 @@ const SentryVisuals = {
 
     const isImpossible = geoData.isImpossible;
     const arcColor = isImpossible ? '#FE678A' : '#4496C8';
+    const shortCity = name => String(name || '').replace(/\s*\([^)]*\)\s*/g, '').trim();
+    const originCity = shortCity(geoData.origin.name);
+    const destCity = shortCity(geoData.destination.name);
 
     container.innerHTML = `
       <div class="geo-hop-box">
         <div class="geo-hop-header">
-          <span class="geo-tag mono" style="color: #5B6B80;">${geoData.distanceKm} // DELTA ${geoData.timeDeltaMin}</span>
+          <span class="geo-tag mono" style="color: #5B6B80;">${geoData.distanceKm} // ${geoData.timeDeltaMin}</span>
           <span class="badge-tag ${isImpossible ? 'tag-danger' : 'tag-clean'}">${geoData.speedKmh}</span>
         </div>
 
         <svg viewBox="0 0 320 80" class="geo-arc-svg" style="width: 100%; height: 80px;">
           <!-- Node 1 (Origin) in #4496C8 -->
-          <circle cx="45" cy="55" r="8" fill="rgba(68, 150, 200, 0.25)"/>
-          <circle cx="45" cy="55" r="4.5" fill="#4496C8"/>
-          <text x="45" y="74" font-family="'JetBrains Mono', monospace" font-size="12" fill="#475569" text-anchor="middle">${geoData.origin.name.split(' ')[0]}</text>
+          <circle cx="52" cy="52" r="8" fill="rgba(68, 150, 200, 0.25)"/>
+          <circle cx="52" cy="52" r="4.5" fill="#4496C8"/>
+          <text x="52" y="73" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#475569" text-anchor="middle">${originCity}</text>
 
           <!-- Parabolic Flight Arc -->
-          <path d="M 45 55 Q 160 5, 275 55" fill="none" stroke="${arcColor}" stroke-width="2.4" stroke-dasharray="5 4"/>
+          <path d="M 52 52 Q 160 5, 268 52" fill="none" stroke="${arcColor}" stroke-width="2.4" stroke-dasharray="5 4"/>
 
           <!-- Traveling packet icon -->
-          <circle cx="160" cy="30" r="3.5" fill="${arcColor}"/>
+          <circle cx="160" cy="28" r="3.5" fill="${arcColor}"/>
 
           <!-- Node 2 (Destination) -->
-          <circle cx="275" cy="55" r="${isImpossible ? 10 : 8}" fill="${isImpossible ? 'rgba(254, 103, 138, 0.25)' : 'rgba(68, 150, 200, 0.25)'}"/>
-          <circle cx="275" cy="55" r="4.5" fill="${arcColor}"/>
-          <text x="275" y="74" font-family="'JetBrains Mono', monospace" font-size="12" fill="${isImpossible ? '#B4234B' : '#475569'}" font-weight="700" text-anchor="middle">${geoData.destination.name.split(' ')[0]}</text>
+          <circle cx="268" cy="52" r="${isImpossible ? 10 : 8}" fill="${isImpossible ? 'rgba(254, 103, 138, 0.25)' : 'rgba(68, 150, 200, 0.25)'}"/>
+          <circle cx="268" cy="52" r="4.5" fill="${arcColor}"/>
+          <text x="268" y="73" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="${isImpossible ? '#B4234B' : '#475569'}" font-weight="700" text-anchor="middle">${destCity}</text>
         </svg>
 
         <div class="geo-verdict-bar ${isImpossible ? 'text-danger' : 'text-clean'} mono bold">
