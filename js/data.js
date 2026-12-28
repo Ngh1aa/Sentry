@@ -1,548 +1,552 @@
-// SENTRY // Smart Delivery Ops Dataset
-// Visual-first dispatch queue: delayed orders, reroutes, fleet couriers, and SLA rules
+/* ==========================================================================
+   SENTRY — Shipment Management Dataset (100% Original, Real Lat/Lng Coords)
+   ========================================================================== */
 
-const SENTRY_DATA = {
-  systemMetrics: {
-    shift: "City Dispatch",
-    analyst: "Hannah Cole",
-    analystRole: "Dispatch Lead",
-    openAlertsCount: 3,
-    criticalQueueCount: 1,
-    mttdSeconds: 28,
-    mttrMinutes: 1.8,
-    falsePositiveRate: "1.4%",
-    totalExaminedToday: 164,
-    autoBlockedToday: 42,
-    riskAppetiteThreshold: 75
-  },
-
-  alerts: [
-    {
-      id: "ORD-8921",
-      legacyId: "ALT-8921",
-      caseId: "INC-4401",
-      customer: {
-        id: "COU-9041",
-        name: "Rachel Kim",
-        email: "rachel.kim@freshbox.co",
-        phone: "+1 (415) 555-0194",
-        accountAge: "4.9★ VIP",
-        kycLevel: "Express Cold Chain",
-        trustTier: "VIP Member",
-        lifetimeVolume: "142 orders",
-        priorDisputes: 0,
-        activeCards: 3,
-        avgMonthlySpend: "14 / mo",
-        homeLocation: "420 Pine St · Downtown"
-      },
-      cardVisual: {
-        type: "E-Bike #14 · Cold Bag",
-        panMasked: "ALEX MENDEZ",
-        cardholder: "SF-8912 · 4°C",
-        expiry: "4.9★",
-        gradient: "linear-gradient(135deg, #322761 0%, #b8254d 100%)",
-        brand: "LIVE",
-        chipColor: "#fde68a",
-        status: "STALLED"
-      },
-      transaction: {
-        id: "DLV-99042",
-        amount: 24,
-        currency: "MIN",
-        amountFormatted: "+24m late",
-        type: "Express · Cold Chain",
-        merchant: "FreshBox Market",
-        mcc: "3 items · Perishable",
-        paymentMethod: "E-Bike #14",
-        timestamp: "01:14 (6m ago)",
-        velocity10m: "+24m",
-        velocity24h: "2.8 km",
-        baselineNormal: "18m ETA"
-      },
-      velocityCurve: {
-        labels: ["00:50", "00:55", "01:00", "01:04", "01:08", "01:11", "01:14"],
-        baselineValues: [10, 12, 14, 15, 16, 17, 18],
-        actualValues:   [10, 12, 15, 22, 29, 36, 42],
-        spikeValue: "+24 min",
-        spikeLabel: "ETA DRIFT"
-      },
-      geoHop: {
-        origin: { name: "Pier 14 Hub", lat: 37.79, lon: -122.39, ip: "ZONE-NE", country: "SF" },
-        destination: { name: "Downtown", lat: 37.79, lon: -122.40, ip: "ZONE-DT", country: "SF" },
-        distanceKm: "2.8 km",
-        timeDeltaMin: "18m left",
-        speedKmh: "Stalled",
-        isImpossible: true,
-        verdict: "Heavy rain jam near Embarcadero"
-      },
-      device: {
-        fingerprint: "3 items · Cold",
-        osReported: "Alex M. · E-Bike",
-        actualHardware: "Stalled 11m · Pier 14",
-        formFactor: "Battery 68%",
-        isMismatch: true,
-        isTor: false,
-        isVpn: true,
-        proxyLabel: "Heavy Rain",
-        screenRes: "4°C Insulated",
-        deviceHistory: "Cold bag · 18m left"
-      },
-      riskSpectrum: {
-        totalScore: 91,
-        grade: "HIGH_RISK",
-        recommendation: "REASSIGN COURIER",
-        breakdown: [
-          { category: "Traffic stall", score: 38, max: 40, color: "#fe678a" },
-          { category: "Cold chain SLA", score: 32, max: 35, color: "#5c49a8" },
-          { category: "VIP priority", score: 21, max: 25, color: "#4496c8" }
-        ]
-      },
-      entityGraph: [
-        { from: "FreshBox Hub", to: "Picked up", status: "clean", label: "00:52" },
-        { from: "Pier 14", to: "Stalled 11m", status: "danger", label: "Now" },
-        { from: "420 Pine St", to: "ETA +24m", status: "warning", label: "Target" }
-      ],
-      timeline: [
-        { time: "00:52", title: "Picked up", desc: "3 cold-chain items scanned", type: "clean" },
-        { time: "01:03", title: "Route stalled", desc: "No GPS movement for 11 min", type: "critical" },
-        { time: "01:14", title: "SLA alert", desc: "Nearby courier #22 is 400m away", type: "current" }
-      ],
-      triggeredRules: [
-        { id: "RULE-402", name: "COLD_CHAIN_STALL_GT_10M", label: "Cold bag stalled > 10m", severity: "CRITICAL", condition: "11m no movement · 4°C bag" },
-        { id: "RULE-109", name: "VIP_SLA_BREACH_RISK", label: "VIP ETA drift > 15m", severity: "HIGH", condition: "+24m over promised window" }
-      ],
-      status: "HIGH_RISK",
-      ruleConflict: false,
-      analystDecision: null
-    },
-
-    {
-      id: "ORD-8920",
-      legacyId: "ALT-8920",
-      caseId: "INC-4402",
-      customer: {
-        id: "COU-3810",
-        name: "David Nguyen",
-        email: "david@northstar.co",
-        phone: "+1 (415) 555-0842",
-        accountAge: "4.8★ Pro",
-        kycLevel: "Scheduled Drop",
-        trustTier: "Pro Account",
-        lifetimeVolume: "86 orders",
-        priorDisputes: 0,
-        activeCards: 2,
-        avgMonthlySpend: "9 / mo",
-        homeLocation: "88 Howard St · SoMa"
-      },
-      cardVisual: {
-        type: "Scooter #09 · Express",
-        panMasked: "MAYA CHEN",
-        cardholder: "SF-4091 · 24 km/h",
-        expiry: "5.0★",
-        gradient: "linear-gradient(135deg, #322761 0%, #5c49a8 100%)",
-        brand: "LIVE",
-        chipColor: "#e2e8f0",
-        status: "REROUTE"
-      },
-      transaction: {
-        id: "DLV-99041",
-        amount: 6,
-        currency: "MIN",
-        amountFormatted: "Pin check",
-        type: "Priority · Office Drop",
-        merchant: "Blue Bottle Roastery",
-        mcc: "2 boxes · Fragile",
-        paymentMethod: "Scooter #09",
-        timestamp: "01:08 (12m ago)",
-        velocity10m: "On time",
-        velocity24h: "1.9 km",
-        baselineNormal: "14m ETA"
-      },
-      velocityCurve: {
-        labels: ["00:54", "00:57", "01:00", "01:02", "01:04", "01:06", "01:08"],
-        baselineValues: [8, 10, 11, 12, 13, 14, 14],
-        actualValues:   [8, 10, 11, 12, 13, 16, 20],
-        spikeValue: "+6 min",
-        spikeLabel: "GATE HOLD"
-      },
-      geoHop: {
-        origin: { name: "Ferry Plaza", lat: 37.79, lon: -122.39, ip: "ZONE-FP", country: "SF" },
-        destination: { name: "SoMa Loft", lat: 37.78, lon: -122.40, ip: "ZONE-SM", country: "SF" },
-        distanceKm: "1.9 km",
-        timeDeltaMin: "4m left",
-        speedKmh: "24 km/h",
-        isImpossible: false,
-        verdict: "Arrived · Lobby drop-off approved by recipient"
-      },
-      device: {
-        fingerprint: "2 boxes · Coffee",
-        osReported: "Maya C. · Scooter",
-        actualHardware: "GPS Verified · At Gate",
-        formFactor: "Battery 84%",
-        isMismatch: false,
-        isTor: false,
-        isVpn: false,
-        proxyLabel: "Clear Sky",
-        screenRes: "Photo Ready",
-        deviceHistory: "Lobby pin confirmed"
-      },
-      riskSpectrum: {
-        totalScore: 58,
-        grade: "RULE_CONFLICT",
-        recommendation: "APPROVE DROP-OFF",
-        breakdown: [
-          { category: "Pin moved 120m", score: 34, max: 40, color: "#b4690e" },
-          { category: "Trusted customer", score: -18, max: 20, color: "#12805c" },
-          { category: "Photo proof ready", score: 6, max: 20, color: "#4496c8" }
-        ]
-      },
-      entityGraph: [
-        { from: "Blue Bottle", to: "Picked up", status: "clean", label: "00:55" },
-        { from: "SoMa Gate", to: "Pin shifted", status: "warning", label: "120m" },
-        { from: "Lobby Desk", to: "Ready to drop", status: "clean", label: "Photo" }
-      ],
-      timeline: [
-        { time: "00:55", title: "Picked up", desc: "2 coffee catering boxes", type: "clean" },
-        { time: "01:05", title: "Drop pin updated", desc: "Moved 120m to South Lobby", type: "warning" },
-        { time: "01:08", title: "Awaiting release", desc: "Courier ready with lobby photo", type: "warning" }
-      ],
-      triggeredRules: [
-        { id: "RULE-301", name: "PIN_SHIFT_GT_100M", label: "Drop pin shifted > 100m", severity: "HIGH", condition: "120m shift to South Lobby" },
-        { id: "RULE-012", name: "TRUSTED_LOBBY_DROP", label: "Verified office lobby", severity: "LOW", condition: "0 missing claims · 86 orders" }
-      ],
-      status: "RULE_CONFLICT",
-      ruleConflict: true,
-      analystDecision: null
-    },
-
-    {
-      id: "ORD-8919",
-      legacyId: "ALT-8919",
-      caseId: "INC-4403",
-      customer: {
-        id: "COU-1049",
-        name: "Kevin Tran",
-        email: "ktran@eastside.io",
-        phone: "+1 (415) 555-0812",
-        accountAge: "New",
-        kycLevel: "Standard Parcel",
-        trustTier: "Standard",
-        lifetimeVolume: "2 orders",
-        priorDisputes: 1,
-        activeCards: 1,
-        avgMonthlySpend: "1 / mo",
-        homeLocation: "910 Oak Ave · Eastside"
-      },
-      cardVisual: {
-        type: "Van #03 · Heavy",
-        panMasked: "OMAR FARUK",
-        cardholder: "SF-1084 · RETURN",
-        expiry: "4.7★",
-        gradient: "linear-gradient(135deg, #1b1438 0%, #322761 100%)",
-        brand: "HOLD",
-        chipColor: "#4496c8",
-        status: "FROZEN"
-      },
-      transaction: {
-        id: "DLV-99039",
-        amount: 3,
-        currency: "TRY",
-        amountFormatted: "3× failed",
-        type: "Signature Required",
-        merchant: "TechZone Hub",
-        mcc: "1 box · Electronics",
-        paymentMethod: "Van #03",
-        timestamp: "01:02 (18m ago)",
-        velocity10m: "3 attempts",
-        velocity24h: "5.4 km",
-        baselineNormal: "1 attempt"
-      },
-      velocityCurve: {
-        labels: ["00:35", "00:40", "00:45", "00:50", "00:54", "00:58", "01:02"],
-        baselineValues: [10, 12, 14, 15, 16, 17, 18],
-        actualValues:   [10, 14, 20, 26, 32, 38, 46],
-        spikeValue: "3 fails",
-        spikeLabel: "NO ANSWER"
-      },
-      geoHop: {
-        origin: { name: "TechZone Hub", lat: 37.76, lon: -122.41, ip: "ZONE-TZ", country: "SF" },
-        destination: { name: "Eastside", lat: 37.77, lon: -122.44, ip: "ZONE-ES", country: "SF" },
-        distanceKm: "5.4 km",
-        timeDeltaMin: "Return",
-        speedKmh: "Paused",
-        isImpossible: true,
-        verdict: "3 failed doorbells · Auto-return to hub"
-      },
-      device: {
-        fingerprint: "1 box · Laptop",
-        osReported: "Omar F. · Van #03",
-        actualHardware: "3× Unreachable Door",
-        formFactor: "Signature lock",
-        isMismatch: true,
-        isTor: false,
-        isVpn: true,
-        proxyLabel: "No Answer",
-        screenRes: "Locked Vault",
-        deviceHistory: "Returning to TechZone"
-      },
-      riskSpectrum: {
-        totalScore: 96,
-        grade: "HIGH_RISK",
-        recommendation: "RETURN TO HUB",
-        breakdown: [
-          { category: "3 failed handoffs", score: 40, max: 40, color: "#fe678a" },
-          { category: "High-value parcel", score: 34, max: 35, color: "#5c49a8" },
-          { category: "No phone reply", score: 22, max: 25, color: "#4496c8" }
-        ]
-      },
-      entityGraph: [
-        { from: "TechZone Hub", to: "Van #03", status: "clean", label: "00:34" },
-        { from: "910 Oak Ave", to: "3× No Answer", status: "danger", label: "Blocked" },
-        { from: "Return Route", to: "Hub Locker", status: "danger", label: "Auto-Hold" }
-      ],
-      timeline: [
-        { time: "00:34", title: "Dispatched", desc: "High-value electronics parcel", type: "clean" },
-        { time: "00:54", title: "3rd failed knock", desc: "Phone unreachable, gate locked", type: "critical" },
-        { time: "01:02", title: "Return triggered", desc: "Auto-routed back to TechZone Hub", type: "critical" }
-      ],
-      triggeredRules: [
-        { id: "RULE-001", name: "MAX_ATTEMPTS_RETURN", label: "3 failed attempts → Return", severity: "CRITICAL", condition: "Signature parcel unreachable" }
-      ],
-      status: "FROZEN",
-      ruleConflict: false,
-      analystDecision: "Auto-returned to hub after 3 failed attempts"
-    },
-
-    {
-      id: "ORD-8918",
-      legacyId: "ALT-8918",
-      caseId: "INC-4404",
-      customer: {
-        id: "COU-5520",
-        name: "Priya Sharma",
-        email: "priya@brightmail.com",
-        phone: "+1 (415) 555-0148",
-        accountAge: "4.9★",
-        kycLevel: "Rx Verified",
-        trustTier: "Verified",
-        lifetimeVolume: "34 orders",
-        priorDisputes: 0,
-        activeCards: 1,
-        avgMonthlySpend: "4 / mo",
-        homeLocation: "1450 Market · Midtown"
-      },
-      cardVisual: {
-        type: "E-Bike #22 · MedPack",
-        panMasked: "LIAM PATEL",
-        cardholder: "SF-6215 · 2m AWAY",
-        expiry: "4.9★",
-        gradient: "linear-gradient(135deg, #4496c8 0%, #322761 100%)",
-        brand: "OTP",
-        chipColor: "#fde68a",
-        status: "VERIFY"
-      },
-      transaction: {
-        id: "DLV-99038",
-        amount: 2,
-        currency: "MIN",
-        amountFormatted: "2m away",
-        type: "Pharmacy · OTP Required",
-        merchant: "MedCare Pharmacy",
-        mcc: "1 sealed pack · Rx",
-        paymentMethod: "E-Bike #22",
-        timestamp: "00:54 (26m ago)",
-        velocity10m: "2m ETA",
-        velocity24h: "1.4 km",
-        baselineNormal: "15m ETA"
-      },
-      velocityCurve: {
-        labels: ["00:40", "00:43", "00:46", "00:48", "00:50", "00:52", "00:54"],
-        baselineValues: [6, 8, 9, 11, 12, 13, 14],
-        actualValues:   [6, 8, 9, 11, 12, 14, 15],
-        spikeValue: "2m ETA",
-        spikeLabel: "OTP READY"
-      },
-      geoHop: {
-        origin: { name: "MedCare Hub", lat: 37.78, lon: -122.42, ip: "ZONE-MC", country: "SF" },
-        destination: { name: "Midtown", lat: 37.77, lon: -122.41, ip: "ZONE-MT", country: "SF" },
-        distanceKm: "1.4 km",
-        timeDeltaMin: "2m left",
-        speedKmh: "On Time",
-        isImpossible: false,
-        verdict: "Arriving in 2 min · Send handoff OTP"
-      },
-      device: {
-        fingerprint: "1 sealed Rx pack",
-        osReported: "Liam P. · E-Bike",
-        actualHardware: "GPS Live · 200m Away",
-        formFactor: "Battery 91%",
-        isMismatch: false,
-        isTor: false,
-        isVpn: false,
-        proxyLabel: "Clear Route",
-        screenRes: "Tamper Seal OK",
-        deviceHistory: "Awaiting customer OTP"
-      },
-      riskSpectrum: {
-        totalScore: 54,
-        grade: "NEEDS_VERIFICATION",
-        recommendation: "PING CUSTOMER (OTP)",
-        breakdown: [
-          { category: "Rx OTP required", score: 32, max: 40, color: "#5c49a8" },
-          { category: "2 min to arrival", score: 22, max: 30, color: "#4496c8" }
-        ]
-      },
-      entityGraph: [
-        { from: "MedCare", to: "Sealed Pack", status: "clean", label: "00:41" },
-        { from: "E-Bike #22", to: "200m away", status: "clean", label: "On time" },
-        { from: "Midtown", to: "OTP Handoff", status: "warning", label: "Ping" }
-      ],
-      timeline: [
-        { time: "00:41", title: "Pharmacy pickup", desc: "Tamper-sealed Rx bag scanned", type: "clean" },
-        { time: "00:54", title: "Arriving soon", desc: "200m from drop-off · OTP pending", type: "current" }
-      ],
-      triggeredRules: [
-        { id: "RULE-208", name: "RX_HANDOFF_OTP", label: "Pharmacy OTP handoff", severity: "MEDIUM", condition: "Send 4-digit code before drop" }
-      ],
-      status: "NEEDS_VERIFICATION",
-      ruleConflict: false,
-      analystDecision: null
-    }
-  ],
-
-  rulesInventory: [
-    {
-      id: "RULE-402",
-      name: "COLD_CHAIN_STALL_GT_10M",
-      category: "Cold Chain & SLA",
-      status: "ACTIVE",
-      logic: "BagType == 'Cold' AND StationaryMinutes > 10",
-      action: "HOLD_TRANSACTION_FOR_ANALYST_QUEUE",
-      triggered24h: 18,
-      falsePositiveRate: "1.2%",
-      author: "Dispatch Ops"
-    },
-    {
-      id: "RULE-109",
-      name: "VIP_SLA_BREACH_RISK",
-      category: "ETA & Routing",
-      status: "ACTIVE",
-      logic: "CustomerTier == 'VIP' AND EtaDriftMin > 15",
-      action: "SUSPEND_SESSION_AND_REQUIRE_STEP_UP",
-      triggered24h: 34,
-      falsePositiveRate: "2.4%",
-      author: "Routing Engine"
-    },
-    {
-      id: "RULE-001",
-      name: "MAX_ATTEMPTS_RETURN",
-      category: "Handoff & Returns",
-      status: "ACTIVE",
-      logic: "FailedAttempts >= 3 AND SignatureRequired == true",
-      action: "IMMEDIATE_CARD_LOCK_AND_IP_DROP",
-      triggered24h: 12,
-      falsePositiveRate: "0.0%",
-      author: "Hub Automation"
-    },
-    {
-      id: "RULE-301",
-      name: "PIN_SHIFT_GT_100M",
-      category: "Drop-Off Safety",
-      status: "ACTIVE",
-      logic: "PinMoveDistanceMeters > 100 AND OrderValue > $40",
-      action: "INTERACTIVE_HOLD",
-      triggered24h: 27,
-      falsePositiveRate: "9.8%",
-      author: "Delivery Quality",
-      hasConflictNotice: "Conflicts with RULE-012 on verified office lobbies"
-    },
-    {
-      id: "RULE-012",
-      name: "TRUSTED_LOBBY_DROP",
-      category: "VIP Experience",
-      status: "ACTIVE",
-      logic: "CompletedOrders > 25 AND MissingClaims == 0",
-      action: "BYPASS_FRICTION_SEND_SILENT_SMS",
-      triggered24h: 41,
-      falsePositiveRate: "0.0%",
-      author: "Customer Ops"
-    }
-  ],
-
-  auditLog: [
-    {
-      id: "AUD-99120",
-      timestamp: "2026-09-16 01:22:14 UTC",
-      actor: "Hannah Cole (Dispatch Lead)",
-      entity: "ORD-8919 / COU-1049",
-      action: "RETURN_TO_HUB",
-      rationale: "3 failed delivery attempts. Parcel routed back to TechZone Hub locker.",
-      verdict: "RETURNED",
-      riskScoreAfter: 96
-    },
-    {
-      id: "AUD-99119",
-      timestamp: "2026-09-16 01:04:38 UTC",
-      actor: "SENTRY Auto-Dispatch",
-      entity: "ORD-8919",
-      action: "AUTO_RETURN_TRIGGERED",
-      rationale: "3rd failed doorbell logged by Van #03.",
-      verdict: "CONTAINED",
-      riskScoreAfter: 96
-    },
-    {
-      id: "AUD-99118",
-      timestamp: "2026-09-16 00:32:10 UTC",
-      actor: "Sarah Jenkins (Zone Lead)",
-      entity: "ORD-8894 / COU-7721",
-      action: "REASSIGN_COURIER",
-      rationale: "Swapped to E-Bike #19 (300m away). Delivered 4m early.",
-      verdict: "ON_TIME",
-      riskScoreAfter: 12
-    }
-  ]
+window.SENTRY_HUBS = {
+  'Los Angeles, US':    { city: 'Los Angeles, US',    addr: 'Pier 400 Freight Gate, CA 90731',      coords: [33.749, -118.270] },
+  'San Jose, US':       { city: 'San Jose, US',       addr: '840 Montague Cold Hub, CA 95131',      coords: [37.394, -121.908] },
+  'Rotterdam, NL':      { city: 'Rotterdam, NL',      addr: 'Maasvlakte Plaza 14, 3199 DB',         coords: [51.955, 4.025] },
+  'Munich, DE':         { city: 'Munich, DE',         addr: 'Gutenbergstr. 22, 85748 Garching',     coords: [48.250, 11.651] },
+  'Tokyo, JP':          { city: 'Tokyo, JP',          addr: 'Narita Cargo Term. 4, Chiba 282-0004', coords: [35.772, 140.392] },
+  'Singapore, SG':      { city: 'Singapore, SG',      addr: 'Changi Airfreight Ctr, 819462',        coords: [1.364, 103.991] },
+  'Chicago, US':        { city: 'Chicago, US',        addr: 'O\'Hare Cargo Bldg 518, IL 60666',     coords: [41.974, -87.907] },
+  'Detroit, US':        { city: 'Detroit, US',        addr: '4120 Fort St Logistics, MI 48209',     coords: [42.311, -83.095] },
+  'Seattle, US':        { city: 'Seattle, US',        addr: 'Terminal 18 Harbor Island, WA 98134',  coords: [47.579, -122.353] },
+  'Vancouver, CA':      { city: 'Vancouver, CA',      addr: '2099 Roberts Bank Way, BC V4M 4G5',    coords: [49.019, -123.162] },
+  'Ho Chi Minh, VN':    { city: 'Ho Chi Minh, VN',    addr: 'Cat Lai Port Gate B, Thu Duc City',    coords: [10.761, 106.790] },
+  'Da Nang, VN':        { city: 'Da Nang, VN',        addr: 'Tien Sa Logistics Park, Son Tra',      coords: [16.122, 108.221] },
+  'Hamburg, DE':        { city: 'Hamburg, DE',        addr: 'Waltershofer Damm 18, 21129 Hamburg',  coords: [53.524, 9.918] },
+  'Frankfurt, DE':      { city: 'Frankfurt, DE',      addr: 'CargoCity South Bldg 537, 60549',      coords: [50.037, 8.562] }
 };
 
-SENTRY_DATA.cases = [
-  { id: "INC-4401", alertIds: ["ORD-8921"], priority: "P0 CRITICAL", status: "UNDER_REVIEW", owner: "Hannah Cole", queue: "Cold Chain", sla: "08m 14s", opened: "6m ago", customerId: "COU-9041", customer: "Rachel Kim", amount: "+24m late", risk: 91, title: "COLD CHAIN STALL · PIER 14", summary: "FreshBox cold bag stalled 11m in heavy rain", notes: [], evidence: [], resolution: null },
-  { id: "INC-4402", alertIds: ["ORD-8920"], priority: "P1 CONFLICT", status: "CONFLICT_TRIAGE", owner: "Hannah Cole", queue: "Office Drop", sla: "12m 00s", opened: "12m ago", customerId: "COU-3810", customer: "David Nguyen", amount: "Pin check", risk: 58, title: "PIN SHIFT · SOMA LOFT", summary: "Lobby drop-off moved 120m; photo ready", notes: [], evidence: [], resolution: null },
-  { id: "INC-4403", alertIds: ["ORD-8919"], priority: "P0 AUTO", status: "CONTAINED", owner: "SENTRY Auto-Dispatch", queue: "Returns", sla: "COMPLETED", opened: "18m ago", customerId: "COU-1049", customer: "Kevin Tran", amount: "3× failed", risk: 96, title: "3 FAILED ATTEMPTS · RETURN", summary: "TechZone parcel returning to hub locker", notes: [], evidence: [], resolution: null },
-  { id: "INC-4404", alertIds: ["ORD-8918"], priority: "P1 VERIFY", status: "AWAITING_CUSTOMER", owner: "Hannah Cole", queue: "Pharmacy", sla: "02m 10s", opened: "26m ago", customerId: "COU-5520", customer: "Priya Sharma", amount: "2m away", risk: 54, title: "RX OTP HANDOFF · MIDTOWN", summary: "Courier 200m away; waiting on 4-digit OTP", notes: [], evidence: [], resolution: null }
-];
+window.SENTRY_SEED = {
+  shipments: [
+    {
+      id: 'SHP-9042',
+      poRefs: 'PO-4418 · PO-4421',
+      mode: 'truck',
+      modeLabel: 'Road Freight',
+      status: 'delayed',
+      statusLabel: 'Delayed +42m',
+      etaShort: '+42m late',
+      etaFull: '28 Dec, 18:10 PST',
+      departureTime: '28 Dec, 08:30 PST',
+      totalDuration: '9h 40m',
+      distanceKm: 562,
+      remainingKm: 184,
+      nextWaypoint: 'I-5 North · Exit 309',
+      nextWaypointDist: '18 km',
+      speedKmh: 46,
+      delayReason: 'Heavy fog slowdown near Kettleman City corridor',
+      origin: { city: 'Los Angeles, US', addr: 'Pier 400 Freight Gate, CA 90731', coords: [33.749, -118.270] },
+      destination: { city: 'San Jose, US', addr: '840 Montague Cold Hub, CA 95131', coords: [37.394, -121.908] },
+      routeCoords: [
+        [33.749, -118.270],
+        [34.420, -118.597],
+        [35.373, -119.018],
+        [36.008, -119.961],
+        [36.968, -121.028],
+        [37.394, -121.908]
+      ],
+      progressIdx: 3,
+      carrier: 'Pacific Cold Freight',
+      manager: { name: 'Marcus Vance', initials: 'MV', role: 'Route Manager', phone: '+1 (310) 555-0148', email: 'm.vance@pacificcold.example' },
+      swapOption: { carrier: 'Sierra Express #19', manager: 'Elena Rostova', etaGain: 'Saves 35 min', coords: [36.12, -120.11] },
+      vehicle: {
+        type: 'truck',
+        code: 'E-420',
+        name: 'Nordic E-Hauler 420',
+        plate: 'CA-8492-FR',
+        spacePct: 82,
+        weightKg: '6,840 kg',
+        temp: '2.4 °C · Cold'
+      },
+      stops: [
+        { name: 'Pier 400 Freight Gate, Los Angeles', time: '28 Dec, 08:30', state: 'done' },
+        { name: 'Tejon Pass Weigh Station', time: '28 Dec, 10:45', state: 'done' },
+        { name: 'Kettleman City Relay (Fog Advisory)', time: '28 Dec, 14:15', state: 'current' },
+        { name: 'San Jose Cold Hub — Dock 4', time: 'Est. 28 Dec, 18:10', state: 'upcoming' }
+      ],
+      cargoItems: [
+        { sku: 'BIO-8812', name: 'Biologic Cold-Pack Vials', qty: '140 crates', weight: '3,200 kg', handling: '2–4 °C' },
+        { sku: 'ORG-3104', name: 'Organic Fresh Produce Pallets', qty: '18 pallets', weight: '3,640 kg', handling: '4 °C' }
+      ],
+      documents: [
+        { id: 'BOL-9042', title: 'Bill of Lading #9042', type: 'PDF · 420 KB', updated: '28 Dec, 08:25', status: 'Signed' },
+        { id: 'TMP-9042', title: 'Cold-Chain Telemetry Log', type: 'CSV · 118 KB', updated: '28 Dec, 14:10', status: 'Live' },
+        { id: 'INV-9042', title: 'Freight Invoice #FT-9042', type: 'PDF · 215 KB', updated: '28 Dec, 09:00', status: 'Approved' }
+      ],
+      activity: [
+        { author: 'Marcus Vance', initials: 'MV', role: 'Carrier', time: '28 Dec, 14:12', text: 'Reduced speed to 46 km/h due to Tule fog on I-5 north of Lost Hills. Cold-chain unit holding steady at 2.4 °C.' },
+        { author: 'Hannah Cole', initials: 'HC', role: 'Ops Lead', time: '28 Dec, 11:04', text: 'Confirmed Dock 4 priority unloading window with San Jose Cold Hub.' },
+        { author: 'SENTRY Auto-Sync', initials: 'SY', role: 'System', time: '28 Dec, 08:30', text: 'Departed Pier 400 Freight Gate with sealed manifest BOL-9042.' }
+      ]
+    },
+    {
+      id: 'SHP-9038',
+      poRefs: 'PO-4390 · PO-4394',
+      mode: 'truck',
+      modeLabel: 'Road Freight',
+      status: 'transit',
+      statusLabel: 'In transit',
+      etaShort: '4h 15m',
+      etaFull: '29 Dec, 07:45 CET',
+      departureTime: '28 Dec, 09:00 CET',
+      totalDuration: '22h 45m',
+      distanceKm: 836,
+      remainingKm: 312,
+      nextWaypoint: 'A3 · Würzburg East',
+      nextWaypointDist: '24 km',
+      speedKmh: 82,
+      delayReason: '',
+      origin: { city: 'Rotterdam, NL', addr: 'Maasvlakte Plaza 14, 3199 DB', coords: [51.955, 4.025] },
+      destination: { city: 'Munich, DE', addr: 'Gutenbergstr. 22, 85748 Garching', coords: [48.250, 11.651] },
+      routeCoords: [
+        [51.955, 4.025],
+        [51.441, 6.762],
+        [50.110, 8.682],
+        [49.791, 9.953],
+        [49.013, 10.950],
+        [48.250, 11.651]
+      ],
+      progressIdx: 3,
+      carrier: 'RhineLine Transport',
+      manager: { name: 'Clara Lindqvist', initials: 'CL', role: 'EU Dispatch Lead', phone: '+31 10 555 0192', email: 'c.lindqvist@rhineline.example' },
+      swapOption: null,
+      vehicle: {
+        type: 'truck',
+        code: 'EU-380',
+        name: 'EuroCargo Twin-Axle 380',
+        plate: 'NL-409-TR',
+        spacePct: 74,
+        weightKg: '9,120 kg',
+        temp: '18.0 °C · Dry'
+      },
+      stops: [
+        { name: 'Rotterdam Maasvlakte Terminal', time: '28 Dec, 09:00', state: 'done' },
+        { name: 'Duisburg Border Check', time: '28 Dec, 12:20', state: 'done' },
+        { name: 'Frankfurt A3 Relay', time: '28 Dec, 15:40', state: 'done' },
+        { name: 'Würzburg East Corridor', time: '28 Dec, 17:15', state: 'current' },
+        { name: 'Munich Logistics Park', time: 'Est. 29 Dec, 07:45', state: 'upcoming' }
+      ],
+      cargoItems: [
+        { sku: 'SOL-5020', name: 'Solar Inverter Modules Gen-4', qty: '48 units', weight: '5,760 kg', handling: 'Shock-sensor' },
+        { sku: 'CNC-1940', name: 'Precision Servo Actuators', qty: '24 crates', weight: '3,360 kg', handling: 'Dry secure' }
+      ],
+      documents: [
+        { id: 'CMR-9038', title: 'EU CMR Consignment Note', type: 'PDF · 380 KB', updated: '28 Dec, 08:50', status: 'Verified' },
+        { id: 'INV-9038', title: 'Freight Invoice #EU-9038', type: 'PDF · 195 KB', updated: '28 Dec, 09:15', status: 'Paid' }
+      ],
+      activity: [
+        { author: 'Clara Lindqvist', initials: 'CL', role: 'Carrier', time: '28 Dec, 15:52', text: 'Cleared Frankfurt relay right on schedule. Driver taking mandatory 45m rest stop near Würzburg.' },
+        { author: 'SENTRY Auto-Sync', initials: 'SY', role: 'System', time: '28 Dec, 09:00', text: 'Departed Rotterdam Europoort Bay 14.' }
+      ]
+    },
+    {
+      id: 'SHP-9035',
+      poRefs: 'PO-4361 · MED-09',
+      mode: 'plane',
+      modeLabel: 'Air Freight',
+      status: 'customs',
+      statusLabel: 'Customs check',
+      etaShort: 'Approval req.',
+      etaFull: '29 Dec, 02:15 SGT',
+      departureTime: '28 Dec, 13:20 JST',
+      totalDuration: '13h 55m',
+      distanceKm: 5348,
+      remainingKm: 1920,
+      nextWaypoint: 'Changi Customs Bay 2',
+      nextWaypointDist: 'Airway M750',
+      speedKmh: 840,
+      delayReason: 'HS-Code dual-use certificate pending Ops Lead sign-off',
+      origin: { city: 'Tokyo, JP', addr: 'Narita Cargo Term. 4, Chiba 282-0004', coords: [35.772, 140.392] },
+      destination: { city: 'Singapore, SG', addr: 'Changi Airfreight Ctr, 819462', coords: [1.364, 103.991] },
+      routeCoords: [
+        [35.772, 140.392],
+        [29.100, 131.800],
+        [21.400, 121.200],
+        [12.800, 113.500],
+        [1.364, 103.991]
+      ],
+      progressIdx: 3,
+      carrier: 'SkyBridge Cargo',
+      manager: { name: 'Kenji Takahashi', initials: 'KT', role: 'Air Freight Ops', phone: '+81 3 5550 1824', email: 'k.takahashi@skybridge.example' },
+      swapOption: null,
+      vehicle: {
+        type: 'plane',
+        code: 'SB-740',
+        name: 'AERO-740F Widebody',
+        plate: 'JA-740F',
+        spacePct: 91,
+        weightKg: '14,200 kg',
+        temp: '15.0 °C · Pressurized'
+      },
+      stops: [
+        { name: 'Narita Air Cargo Terminal 4', time: '28 Dec, 13:20', state: 'done' },
+        { name: 'Taipei FIR Checkpoint', time: '28 Dec, 16:40', state: 'done' },
+        { name: 'South China Sea Corridor', time: '28 Dec, 19:05', state: 'current' },
+        { name: 'Changi Airfreight Center (Pre-clearance)', time: 'Est. 29 Dec, 02:15', state: 'upcoming' }
+      ],
+      cargoItems: [
+        { sku: 'MED-4088', name: 'Diagnostic Optical Scanners', qty: '16 cases', weight: '4,800 kg', handling: 'Fragile Air' },
+        { sku: 'CHP-7721', name: 'Wafer Fab Sensor Kits', qty: '60 boxes', weight: '9,400 kg', handling: 'ESD Safe' }
+      ],
+      documents: [
+        { id: 'AWB-9035', title: 'Air Waybill #740-9035', type: 'PDF · 510 KB', updated: '28 Dec, 13:05', status: 'Signed' },
+        { id: 'CUS-9035', title: 'SG Customs HS-9027 Form', type: 'PDF · 290 KB', updated: '28 Dec, 17:30', status: 'Needs Approval' }
+      ],
+      activity: [
+        { author: 'Kenji Takahashi', initials: 'KT', role: 'Carrier', time: '28 Dec, 17:32', text: 'Singapore Customs requested Ops Lead pre-clearance sign-off on HS-9027 diagnostic scanners to avoid apron hold.' },
+        { author: 'SENTRY Auto-Sync', initials: 'SY', role: 'System', time: '28 Dec, 13:20', text: 'Flight SB-740 airborne from Tokyo Narita.' }
+      ]
+    },
+    {
+      id: 'SHP-9029',
+      poRefs: 'PO-4312',
+      mode: 'van',
+      modeLabel: 'Express Van',
+      status: 'transit',
+      statusLabel: 'In transit',
+      etaShort: '2h 05m',
+      etaFull: '28 Dec, 19:30 EST',
+      departureTime: '28 Dec, 13:45 CST',
+      totalDuration: '4h 45m',
+      distanceKm: 454,
+      remainingKm: 162,
+      nextWaypoint: 'I-94 East · Kalamazoo',
+      nextWaypointDist: '12 km',
+      speedKmh: 96,
+      delayReason: '',
+      origin: { city: 'Chicago, US', addr: 'O\'Hare Cargo Bldg 518, IL 60666', coords: [41.974, -87.907] },
+      destination: { city: 'Detroit, US', addr: '4120 Fort St Logistics, MI 48209', coords: [42.311, -83.095] },
+      routeCoords: [
+        [41.974, -87.907],
+        [41.653, -86.905],
+        [42.291, -85.587],
+        [42.280, -83.743],
+        [42.311, -83.095]
+      ],
+      progressIdx: 2,
+      carrier: 'GreatLakes Dispatch',
+      manager: { name: 'Nadia Okafor', initials: 'NO', role: 'Fleet Supervisor', phone: '+1 (312) 555-0174', email: 'n.okafor@greatlakes.example' },
+      swapOption: null,
+      vehicle: {
+        type: 'van',
+        code: 'EV-L3',
+        name: 'VoltVan Sprinter L3',
+        plate: 'IL-209-EV',
+        spacePct: 64,
+        weightKg: '1,420 kg',
+        temp: '5.0 °C · Chilled'
+      },
+      stops: [
+        { name: 'Chicago O\'Hare Cargo Bldg 518', time: '28 Dec, 13:45', state: 'done' },
+        { name: 'Michigan City Fast Charge', time: '28 Dec, 15:10', state: 'done' },
+        { name: 'Kalamazoo I-94 Corridor', time: '28 Dec, 17:15', state: 'current' },
+        { name: 'Detroit Metro Depot', time: 'Est. 28 Dec, 19:30', state: 'upcoming' }
+      ],
+      cargoItems: [
+        { sku: 'LAB-1180', name: 'Clinical Reagent Cartridges', qty: '92 cases', weight: '1,420 kg', handling: '2–8 °C' }
+      ],
+      documents: [
+        { id: 'MAN-9029', title: 'Express Manifest #9029', type: 'PDF · 180 KB', updated: '28 Dec, 13:40', status: 'Signed' }
+      ],
+      activity: [
+        { author: 'Nadia Okafor', initials: 'NO', role: 'Carrier', time: '28 Dec, 15:25', text: 'Battery at 88% after 15-min top-up in Michigan City. Clear road conditions ahead.' }
+      ]
+    },
+    {
+      id: 'SHP-9019',
+      poRefs: 'PO-4288 · VN-04',
+      mode: 'truck',
+      modeLabel: 'Road Freight',
+      status: 'transit',
+      statusLabel: 'In transit',
+      etaShort: '6h 40m',
+      etaFull: '29 Dec, 08:00 ICT',
+      departureTime: '28 Dec, 06:15 ICT',
+      totalDuration: '25h 45m',
+      distanceKm: 928,
+      remainingKm: 340,
+      nextWaypoint: 'QL1A · Quy Nhon Hub',
+      nextWaypointDist: '29 km',
+      speedKmh: 68,
+      delayReason: '',
+      origin: { city: 'Ho Chi Minh, VN', addr: 'Cat Lai Port Gate B, Thu Duc City', coords: [10.761, 106.790] },
+      destination: { city: 'Da Nang, VN', addr: 'Tien Sa Logistics Park, Son Tra', coords: [16.122, 108.221] },
+      routeCoords: [
+        [10.761, 106.790],
+        [10.980, 108.100],
+        [12.238, 109.196],
+        [13.782, 109.219],
+        [15.120, 108.800],
+        [16.122, 108.221]
+      ],
+      progressIdx: 3,
+      carrier: 'VietRoute Logistics',
+      manager: { name: 'Minh Hoang', initials: 'MH', role: 'Regional Lead', phone: '+84 28 5550 9120', email: 'm.hoang@vietroute.example' },
+      swapOption: null,
+      vehicle: {
+        type: 'truck',
+        code: 'VR-340',
+        name: 'V-Freight Heavy 340',
+        plate: '51C-892.41',
+        spacePct: 79,
+        weightKg: '8,450 kg',
+        temp: '21.0 °C · Dry'
+      },
+      stops: [
+        { name: 'Cat Lai Port Gate B, Ho Chi Minh', time: '28 Dec, 06:15', state: 'done' },
+        { name: 'Nha Trang Highway Rest Hub', time: '28 Dec, 13:50', state: 'done' },
+        { name: 'Quy Nhon Transfer Checkpoint', time: '28 Dec, 18:20', state: 'current' },
+        { name: 'Tien Sa Logistics Park, Da Nang', time: 'Est. 29 Dec, 08:00', state: 'upcoming' }
+      ],
+      cargoItems: [
+        { sku: 'AUD-6401', name: 'Studio Monitor Acoustic Panels', qty: '120 cartons', weight: '4,200 kg', handling: 'Dry upright' },
+        { sku: 'PWR-2290', name: 'Smart Grid Battery Enclosures', qty: '34 pallets', weight: '4,250 kg', handling: 'Hazmat Class 9' }
+      ],
+      documents: [
+        { id: 'VN-9019', title: 'Domestic Waybill #VN-9019', type: 'PDF · 310 KB', updated: '28 Dec, 06:00', status: 'Signed' }
+      ],
+      activity: [
+        { author: 'Minh Hoang', initials: 'MH', role: 'Carrier', time: '28 Dec, 18:10', text: 'Passed Nha Trang weighbridge with zero issues. Smooth highway flow toward Quy Nhon.' }
+      ]
+    },
+    {
+      id: 'SHP-9024',
+      poRefs: 'PO-4250 · SEA-12',
+      mode: 'ship',
+      modeLabel: 'Ocean Feeder',
+      status: 'delivered',
+      statusLabel: 'Delivered',
+      etaShort: 'Completed',
+      etaFull: '28 Dec, 11:20 PST',
+      departureTime: '27 Dec, 19:00 PST',
+      totalDuration: '16h 20m',
+      distanceKm: 238,
+      remainingKm: 0,
+      nextWaypoint: 'Deltaport Berth 3',
+      nextWaypointDist: 'Docked',
+      speedKmh: 0,
+      delayReason: '',
+      origin: { city: 'Seattle, US', addr: 'Terminal 18 Harbor Island, WA 98134', coords: [47.579, -122.353] },
+      destination: { city: 'Vancouver, CA', addr: '2099 Roberts Bank Way, BC V4M 4G5', coords: [49.019, -123.162] },
+      routeCoords: [
+        [47.579, -122.353],
+        [48.110, -122.760],
+        [48.550, -123.090],
+        [49.019, -123.162]
+      ],
+      progressIdx: 3,
+      carrier: 'Cascadia Marine',
+      manager: { name: 'David Reyes', initials: 'DR', role: 'Port Coordinator', phone: '+1 (206) 555-0136', email: 'd.reyes@cascadiamarine.example' },
+      swapOption: null,
+      vehicle: {
+        type: 'ship',
+        code: 'MV-02',
+        name: 'MV Sound Feeder II',
+        plate: 'IMO-984210',
+        spacePct: 100,
+        weightKg: '38,600 kg',
+        temp: 'Ambient · Container'
+      },
+      stops: [
+        { name: 'Seattle Terminal 18', time: '27 Dec, 19:00', state: 'done' },
+        { name: 'Strait of Juan de Fuca', time: '28 Dec, 03:15', state: 'done' },
+        { name: 'Vancouver Deltaport Berth 3', time: '28 Dec, 11:20', state: 'done' }
+      ],
+      cargoItems: [
+        { sku: 'IND-7090', name: 'Modular Warehouse Racking Kits', qty: '4 TEU', weight: '38,600 kg', handling: 'Containerized' }
+      ],
+      documents: [
+        { id: 'POD-9024', title: 'Signed Proof of Delivery', type: 'PDF · 490 KB', updated: '28 Dec, 11:24', status: 'Signed' }
+      ],
+      activity: [
+        { author: 'David Reyes', initials: 'DR', role: 'Port Ops', time: '28 Dec, 11:24', text: 'All 4 containers unloaded and cleared at Berth 3. Proof of delivery signed.' }
+      ]
+    }
+  ],
 
-SENTRY_DATA.extraCustomers = [
-  { id: "COU-7721", name: "Alex Mendez", email: "ebike-14@sentryfleet.app", trustTier: "4.9★ E-Bike", accountAge: "2y 4m", lifetimeVolume: "3,420 drops", disputes: 0, risk: 82, segment: "Downtown Zone", status: "STALLED", devices: 1, home: "Pier 14 · SF" },
-  { id: "COU-2201", name: "Maya Chen", email: "scooter-09@sentryfleet.app", trustTier: "5.0★ Scooter", accountAge: "1y 8m", lifetimeVolume: "2,180 drops", disputes: 0, risk: 24, segment: "SoMa Zone", status: "ACTIVE", devices: 1, home: "SoMa · SF" },
-  { id: "COU-6610", name: "Liam Patel", email: "ebike-22@sentryfleet.app", trustTier: "4.9★ MedPack", accountAge: "3y 1m", lifetimeVolume: "4,890 drops", disputes: 0, risk: 18, segment: "Midtown Zone", status: "ACTIVE", devices: 1, home: "Midtown · SF" },
-  { id: "COU-5102", name: "Omar Faruk", email: "van-03@sentryfleet.app", trustTier: "4.7★ Van", accountAge: "1y 2m", lifetimeVolume: "1,140 drops", disputes: 1, risk: 64, segment: "Eastside Zone", status: "RETURNING", devices: 1, home: "Eastside · SF" }
-];
+  inventory: [
+    {
+      sku: 'BIO-8812',
+      name: 'Biologic Cold-Pack Vials',
+      subtitle: '2–4 °C insulated medical batch',
+      category: 'Cold chain',
+      warehouse: 'San Jose Cold Hub',
+      shipper: 'NorthStar BioLabs',
+      stock: 420,
+      price: '$285',
+      updated: '28 Dec, 2026',
+      weight: '22.8 kg / crate',
+      dimensions: '60 × 40 × 35 cm',
+      tempRange: '2 °C – 4 °C',
+      linkedShipment: 'SHP-9042'
+    },
+    {
+      sku: 'SOL-5020',
+      name: 'Solar Inverter Modules Gen-4',
+      subtitle: '12kW hybrid commercial grade',
+      category: 'Industrial',
+      warehouse: 'Rotterdam Hub B',
+      shipper: 'Helios Grid GmbH',
+      stock: 118,
+      price: '$1,140',
+      updated: '28 Dec, 2026',
+      weight: '120 kg / unit',
+      dimensions: '88 × 54 × 28 cm',
+      tempRange: 'Ambient dry',
+      linkedShipment: 'SHP-9038'
+    },
+    {
+      sku: 'MED-4088',
+      name: 'Diagnostic Optical Scanners',
+      subtitle: 'High-precision clinical imaging',
+      category: 'Medical',
+      warehouse: 'Narita Air Vault',
+      shipper: 'Koto MedTech Co.',
+      stock: 34,
+      price: '$4,620',
+      updated: '27 Dec, 2026',
+      weight: '300 kg / case',
+      dimensions: '110 × 80 × 95 cm',
+      tempRange: '15 °C – 22 °C',
+      linkedShipment: 'SHP-9035'
+    },
+    {
+      sku: 'CHP-7721',
+      name: 'Wafer Fab Sensor Kits',
+      subtitle: 'ESD-shielded cleanroom packs',
+      category: 'Electronics',
+      warehouse: 'Changi Freezone',
+      shipper: 'Aether Silicon SG',
+      stock: 265,
+      price: '$890',
+      updated: '27 Dec, 2026',
+      weight: '156 kg / box',
+      dimensions: '75 × 55 × 45 cm',
+      tempRange: '18 °C · Low humidity',
+      linkedShipment: 'SHP-9035'
+    },
+    {
+      sku: 'LAB-1180',
+      name: 'Clinical Reagent Cartridges',
+      subtitle: 'Express chilled diagnostic packs',
+      category: 'Cold chain',
+      warehouse: 'Chicago O\'Hare Hub',
+      shipper: 'Midwest Diagnostics',
+      stock: 512,
+      price: '$145',
+      updated: '26 Dec, 2026',
+      weight: '15.4 kg / case',
+      dimensions: '48 × 32 × 28 cm',
+      tempRange: '2 °C – 8 °C',
+      linkedShipment: 'SHP-9029'
+    },
+    {
+      sku: 'PWR-2290',
+      name: 'Smart Grid Battery Enclosures',
+      subtitle: 'IP66 modular energy packs',
+      category: 'Industrial',
+      warehouse: 'Cat Lai Depot VN',
+      shipper: 'Mekong Power Systems',
+      stock: 86,
+      price: '$1,580',
+      updated: '26 Dec, 2026',
+      weight: '125 kg / pallet',
+      dimensions: '120 × 80 × 70 cm',
+      tempRange: 'Ambient · Class 9',
+      linkedShipment: 'SHP-9019'
+    },
+    {
+      sku: 'IND-7090',
+      name: 'Modular Warehouse Racking Kits',
+      subtitle: 'Heavy-duty galvanized steel',
+      category: 'Industrial',
+      warehouse: 'Vancouver Deltaport',
+      shipper: 'Cascadia Steelworks',
+      stock: 64,
+      price: '$2,340',
+      updated: '25 Dec, 2026',
+      weight: '9,650 kg / TEU',
+      dimensions: '605 × 244 × 259 cm',
+      tempRange: 'Ambient',
+      linkedShipment: 'SHP-9024'
+    }
+  ],
 
-SENTRY_DATA.auditLog.push(
-  { id: "AUD-99117", timestamp: "2026-09-15 23:51:12 UTC", actor: "SENTRY Auto-Dispatch", entity: "RULE-301", action: "PIN_CHECK_ROUTED", rationale: "120m lobby pin move matched verified office drop.", verdict: "REVIEW", riskScoreAfter: 58 },
-  { id: "AUD-99115", timestamp: "2026-09-15 23:18:44 UTC", actor: "SENTRY OTP Service", entity: "COU-6610", action: "STEP_UP_PASSED", rationale: "Customer confirmed 4-digit pharmacy handoff code.", verdict: "DELIVERED", riskScoreAfter: 12 }
-);
+  analytics: {
+    '30d': {
+      label: 'Last 30 days',
+      totalShipments: '184',
+      totalTrend: '+12.4% vs prior 30d',
+      avgTransit: '14.2h',
+      transitTrend: '-8.6% faster',
+      onTimeRate: '96.4%',
+      onTimeSub: 'SLA target 95.0%',
+      deltaBanner: '+4.8%',
+      deltaSub: 'on-time volume gain',
+      months: [
+        { m: 'W1', road: 24, air: 10, ocean: 8 },
+        { m: 'W2', road: 28, air: 12, ocean: 9 },
+        { m: 'W3', road: 31, air: 11, ocean: 7 },
+        { m: 'W4', road: 26, air: 14, ocean: 4 }
+      ]
+    },
+    '6m': {
+      label: 'Last 6 months',
+      totalShipments: '1,126',
+      totalTrend: '+18.1% vs H1',
+      avgTransit: '15.8h',
+      transitTrend: '-11.2% faster',
+      onTimeRate: '95.8%',
+      onTimeSub: 'SLA target 95.0%',
+      deltaBanner: '+6.2%',
+      deltaSub: 'to 6-month average',
+      months: [
+        { m: 'Jul', road: 94, air: 42, ocean: 34 },
+        { m: 'Aug', road: 108, air: 46, ocean: 38 },
+        { m: 'Sep', road: 102, air: 50, ocean: 31 },
+        { m: 'Oct', road: 121, air: 54, ocean: 40 },
+        { m: 'Nov', road: 132, air: 58, ocean: 44 },
+        { m: 'Dec', road: 118, air: 62, ocean: 38 }
+      ]
+    },
+    'ytd': {
+      label: 'YTD 2026',
+      totalShipments: '2,248',
+      totalTrend: '+22.5% YoY',
+      avgTransit: '16.1h',
+      transitTrend: '-13.0% faster',
+      onTimeRate: '96.1%',
+      onTimeSub: 'SLA target 95.0%',
+      deltaBanner: '+9.4%',
+      deltaSub: 'annual efficiency lift',
+      months: [
+        { m: 'Jan', road: 84, air: 32, ocean: 26 },
+        { m: 'Feb', road: 78, air: 30, ocean: 24 },
+        { m: 'Mar', road: 96, air: 38, ocean: 32 },
+        { m: 'Apr', road: 104, air: 44, ocean: 30 },
+        { m: 'May', road: 112, air: 48, ocean: 36 },
+        { m: 'Jun', road: 108, air: 45, ocean: 35 },
+        { m: 'Jul', road: 94, air: 42, ocean: 34 },
+        { m: 'Aug', road: 108, air: 46, ocean: 38 },
+        { m: 'Sep', road: 102, air: 50, ocean: 31 },
+        { m: 'Oct', road: 121, air: 54, ocean: 40 },
+        { m: 'Nov', road: 132, air: 58, ocean: 44 },
+        { m: 'Dec', road: 118, air: 62, ocean: 38 }
+      ]
+    }
+  },
 
-SENTRY_DATA.analyticsDaily = (() => {
-  let seed = 4401;
-  const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-  const typologies = ["Traffic delay", "Pin mismatch", "Failed handoff", "Weather surge"];
-  const channels = ["E-Bike", "Scooter", "Van"];
-  const end = Date.UTC(2026, 8, 16);
-  const rows = [];
-  for (let d = 89; d >= 0; d--) {
-    const date = new Date(end - d * 86400000).toISOString().slice(0, 10);
-    const weekday = new Date(end - d * 86400000).getUTCDay();
-    typologies.forEach((typology, ti) => {
-      channels.forEach((channel, ci) => {
-        const base = [12, 9, 5, 6][ti] * [1.3, 1.0, 0.7][ci] * (weekday === 0 || weekday === 6 ? 1.25 : 1);
-        const alerts = Math.max(0, Math.round(base * (0.65 + rand() * 0.85)));
-        const blocked = Math.round(alerts * (0.20 + rand() * 0.14));
-        const stepUp = Math.round(alerts * (0.08 + rand() * 0.08));
-        const escalated = Math.round(alerts * (0.02 + rand() * 0.04));
-        rows.push({ date, typology, channel, alerts, blocked, stepUp, escalated, approved: Math.max(0, alerts - blocked - stepUp - escalated) });
-      });
-    });
-  }
-  return rows;
-})();
-SENTRY_DATA.scenarioDate = "2026-09-16";
+  dashboardRates: [
+    { m: 'May', pct: 86 },
+    { m: 'Jun', pct: 91 },
+    { m: 'Jul', pct: 94 },
+    { m: 'Aug', pct: 89 },
+    { m: 'Sep', pct: 93 },
+    { m: 'Oct', pct: 97 },
+    { m: 'Nov', pct: 95 },
+    { m: 'Dec', pct: 96 }
+  ]
+};

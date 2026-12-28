@@ -3,414 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SENTRY — Smart Delivery Ops</title>
-  <meta name="description" content="Real-time delivery dispatch console: live ETA drift, courier routing, instant reassignment, and fleet analytics.">
+  <title>SENTRY — Shipment Management Dashboard</title>
+  <meta name="description" content="Real-time shipment management dashboard with live OpenStreetMap routing, fleet telemetry, cargo inventory, and AI logistics insights.">
+  <meta property="og:title" content="SENTRY — Shipment Management Dashboard">
+  <meta property="og:description" content="Real-time global shipment tracking with live OpenStreetMap corridors, carrier reassignment, cargo inventory, and AI logistics ops.">
+  <meta property="og:image" content="assets/thumbnail.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/thumbnail.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Unified Project Typography: JetBrains Mono across all UI elements -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Free Open-Source Leaflet Map Engine (BSD-2-Clause + OpenStreetMap) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/secondary.css">
-  <link rel="stylesheet" href="css/motion.css?v=20260917-1">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23322761'><path d='M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4zm0 2.18l7 3.12v4.7c0 4.58-3.15 8.87-7 9.94-3.85-1.07-7-5.36-7-9.94V7.3l7-3.12z'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 </head>
 <body>
 
-  <!-- Left Navigation Sidebar -->
-  <header class="sentry-top-bar">
-    <div class="brand-section">
-      <div class="brand-mark">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg class="brand-shield-svg sentry-icon sentry-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
-          </svg>
-        </div>
-        <div class="brand-text-stack">
-          <span class="brand-name">SENTRY</span>
-          <span class="console-label">Delivery Ops</span>
-        </div>
-      </div>
-    </div>
+  <!-- Unified Slim Navigation Rail with Clear 1-Word Labels -->
+  <aside class="icon-rail" aria-label="Main navigation">
+    <button type="button" class="rail-brand" id="railBrandBtn" title="SENTRY — Dashboard" aria-label="SENTRY Dashboard">
+      <img src="assets/logo.svg" alt="SENTRY logo" width="34" height="34" class="rail-logo-img">
+      <span class="rail-brand-word">SENTRY</span>
+    </button>
 
-    <!-- Navigation -->
-    <nav class="nav-tabs-group" aria-label="Dispatch Navigation">
-      <button class="nav-tab active" data-view="queue">
-        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        <span class="nav-tab-label">Live Queue</span>
-        <span class="tab-idx">1</span>
+    <nav class="rail-nav">
+      <button type="button" class="rail-item active" data-view="dashboard" title="Dashboard (1)" aria-label="Dashboard">
+        <span data-icon="dashboard"></span>
+        <span class="rail-label">Overview</span>
       </button>
-      <button class="nav-tab" data-view="cases">
-        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <span class="nav-tab-label">Incidents</span>
-        <span class="tab-idx">2</span>
+      <button type="button" class="rail-item" data-view="shipments" title="Active Shipments (2)" aria-label="Active Shipments">
+        <span data-icon="shipments"></span>
+        <span class="rail-label">Shipments</span>
       </button>
-      <button class="nav-tab" data-view="rules">
-        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
-        <span class="nav-tab-label">Auto-Rules</span>
-        <span class="tab-idx">3</span>
+      <button type="button" class="rail-item" data-view="detail" title="Track Shipment (3)" aria-label="Track Shipment">
+        <span data-icon="track"></span>
+        <span class="rail-label">Track</span>
       </button>
-      <button class="nav-tab" data-view="customers">
-        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
-        <span class="nav-tab-label">Couriers</span>
-        <span class="tab-idx">4</span>
+      <button type="button" class="rail-item" data-view="inventory" title="Cargo & Inventory (4)" aria-label="Cargo & Inventory">
+        <span data-icon="inventory"></span>
+        <span class="rail-label">Cargo</span>
       </button>
-      <button class="nav-tab" data-view="analytics">
-        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span class="nav-tab-label">Analytics</span>
-        <span class="tab-idx">5</span>
-      </button>
-      <button class="nav-tab" data-view="audit">
-        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span class="nav-tab-label">Activity</span>
-        <span class="tab-idx">6</span>
+      <button type="button" class="rail-item" data-view="analytics" title="Analytics & AI Ops (5)" aria-label="Analytics & AI Ops">
+        <span data-icon="analytics"></span>
+        <span class="rail-label">Analytics</span>
       </button>
     </nav>
 
-    <!-- Sidebar Footer -->
-    <div class="header-right">
-      <div class="sidebar-status-row">
-        <div class="shift-status-pill">
-          <span class="shift-status-dot"></span>
-          <span>SF Metro</span>
-        </div>
-        <div class="system-status-indicator" title="Live Fleet Telemetry">
-          <span class="pulse-dot"></span>
-          <span>42 Live</span>
-        </div>
-      </div>
-
-      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-pressed="false">
-        <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
-        <span id="themeToggleLabel">Dark mode</span>
+    <div class="rail-bottom">
+      <button type="button" class="rail-item" id="themeToggleBtn" title="Switch Light / Dark Mode" aria-label="Switch theme">
+        <span id="themeIconSlot" data-icon="sun"></span>
+        <span class="rail-label" id="themeLabelSlot">Light</span>
       </button>
-
-      <div class="account-menu">
-        <button type="button" class="analyst-badge" id="accountMenuButton" aria-haspopup="true" aria-expanded="false" aria-controls="accountMenuPanel">
-          <span class="analyst-avatar" aria-hidden="true">HC</span>
-          <span class="analyst-info">
-            <span class="analyst-name">Hannah Cole</span>
-            <span class="analyst-role">Dispatch Lead</span>
-          </span>
-        </button>
-        <div class="account-menu-panel" id="accountMenuPanel" role="group" aria-label="Account" hidden>
-          <div class="account-menu-name">Hannah Cole</div>
-          <div class="account-menu-meta">Dispatch Lead</div>
-          <div class="account-menu-meta mono">hannah.cole@sentryops.app</div>
-          <button type="button" class="account-menu-action" id="signOutButton">Sign out</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Minimal Top Status Strip -->
-  <aside class="sentry-kpi-strip" aria-label="Live fleet overview">
-    <div class="kpi-block">
-      <span class="kpi-lbl">Queue:</span>
-      <span class="kpi-val text-danger" id="kpiOpenAlerts">3 Active</span>
-    </div>
-    <div class="kpi-divider" aria-hidden="true"></div>
-    <div class="kpi-block">
-      <span class="kpi-lbl">SLA:</span>
-      <span class="kpi-val">15m Express · 45m Standard</span>
-    </div>
-    <div class="kpi-divider" aria-hidden="true"></div>
-    <div class="kpi-block">
-      <span class="kpi-lbl">Fleet:</span>
-      <span class="kpi-val">42 Couriers Online</span>
-    </div>
-    <div class="kpi-divider" aria-hidden="true"></div>
-    <div class="kpi-block">
-      <span class="kpi-lbl">On-Time:</span>
-      <span class="kpi-val mono">96.4%</span>
+      <button type="button" class="rail-avatar" id="btnProfile" title="Hannah Cole · Operations Lead" aria-label="Account profile">HC</button>
     </div>
   </aside>
 
-  <!-- Main Workspace -->
-  <main>
-
-    <!-- VIEW 1: LIVE DISPATCH QUEUE -->
-    <section class="console-view active" id="view-queue">
-      <div class="split-workspace-layout">
-
-        <!-- Left Rail: Active Orders -->
-        <aside class="split-queue-rail" aria-label="Live Delivery Queue">
-          <div class="queue-header-box">
-            <div class="queue-title-row">
-              <span class="queue-title">Live Queue</span>
-              <span class="queue-count-pill" id="queueCountBadge">4 Orders</span>
-            </div>
-            <input type="text" class="queue-search-input" id="alertSearchInput" placeholder="Search order, customer, store...">
-            <div class="filter-buttons-row">
-              <button class="filter-btn active" data-filter="ALL">All</button>
-              <button class="filter-btn" data-filter="HIGH_RISK">Delayed</button>
-              <button class="filter-btn" data-filter="RULE_CONFLICT">Reroute</button>
-              <button class="filter-btn" data-filter="NEEDS_VERIFICATION">OTP</button>
-              <button class="filter-btn" data-filter="FROZEN">Hold</button>
-              <button class="filter-btn" data-filter="RESOLVED">Done</button>
-            </div>
-            <div class="queue-tools-row">
-              <button type="button" class="queue-tool-btn" id="queueSelectToggle" aria-pressed="false">Select</button>
-              <button type="button" class="queue-tool-btn" id="queueRefresh">Refresh</button>
-            </div>
-            <div class="queue-bulk-bar" id="queueBulkBar" hidden>
-              <div class="queue-bulk-count" id="queueBulkCount" role="status" aria-live="polite">0 selected</div>
-              <input type="text" class="queue-bulk-input" id="queueBulkRationale" aria-label="Optional note" placeholder="Optional note">
-              <div class="queue-bulk-actions">
-                <button type="button" class="queue-tool-btn" data-bulk-action="assign">Claim</button>
-                <button type="button" class="queue-tool-btn" data-bulk-action="case">Log issue</button>
-                <button type="button" class="queue-tool-btn" data-bulk-action="escalate">Escalate</button>
-                <button type="button" class="queue-tool-btn" data-bulk-action="false-positive">Clear</button>
-              </div>
-              <div class="queue-bulk-error" id="queueBulkError" role="alert" hidden></div>
-            </div>
-          </div>
-
-          <div class="alert-queue-list" id="alertQueueList"></div>
-        </aside>
-
-        <!-- Center: Visual Dispatch Sheet -->
-        <section class="split-evidence-canvas" aria-label="Order Details">
-          <article class="clearing-dossier">
-
-            <!-- Top Strip -->
-            <div class="evidence-header-strip">
-              <div class="evidence-header-left">
-                <span class="evidence-header-id mono" id="evidenceAlertId">ORD-8921</span>
-                <span class="evidence-header-case mono" id="evidenceCaseId">INC-4401</span>
-                <span class="badge-status badge-danger" id="evidenceStateBadge">DELAYED</span>
-                <span class="evidence-header-time mono" id="evidenceTimestamp">01:14 (6m ago)</span>
-              </div>
-              <div class="evidence-header-actions">
-                <span class="evidence-assignee" id="evidenceAssignee">Unassigned</span>
-                <button type="button" class="queue-tool-btn" id="btnAssignAlert">Claim</button>
-                <button type="button" class="queue-tool-btn" id="btnAlertCase">Incident</button>
-              </div>
-            </div>
-
-            <!-- BAND 1: Visual Order Hero -->
-            <div class="dossier-hero-band">
-              <div class="dossier-hero-identity">
-                <div class="dossier-kicker" id="dossierTxType">EXPRESS · COLD CHAIN</div>
-                <div class="dossier-headline-row">
-                  <h1 class="dossier-customer-heading" id="dossierCustomerTitle">Rachel Kim</h1>
-                  <span class="dossier-amount-figure" id="dossierAmountTitle">+24m late</span>
-                </div>
-                <div class="dossier-merchant-line" id="dossierMerchantSub">FreshBox Market · 420 Pine St</div>
-                <div class="evidence-cust-pill" id="evidenceCustomerInfo"></div>
-              </div>
-
-              <div class="dossier-risk-summary">
-                <div id="radialRiskGauge" class="donut-container"></div>
-                <div class="donut-legend-column" id="riskSpectrumBreakdown"></div>
-              </div>
-            </div>
-
-            <!-- BAND 2: ETA Drift & Courier Card -->
-            <div class="dossier-band dossier-band-split-wide">
-              <div class="ledger-section">
-                <div class="ledger-section-head">
-                  <span class="diagram-card-title">ETA DRIFT</span>
-                  <span class="chart-tag mono" id="velocityCardSubtitle">ETA DRIFT</span>
-                </div>
-                <div id="velocitySplineChart" class="spline-chart-container"></div>
-              </div>
-
-              <div class="ledger-section ledger-section-bordered">
-                <div class="ledger-section-head">
-                  <span class="diagram-card-title">ASSIGNED COURIER</span>
-                </div>
-                <div id="virtualCardContainer" class="virtual-card-wrapper"></div>
-              </div>
-            </div>
-
-            <!-- BAND 3: Route Arc & Live Telemetry -->
-            <div class="dossier-band dossier-band-split-even visual-mid-row">
-              <div class="ledger-section">
-                <div class="ledger-section-head">
-                  <span class="diagram-card-title">LIVE ROUTE</span>
-                </div>
-                <div id="geoHopDiagramContainer"></div>
-              </div>
-
-              <div class="ledger-section ledger-section-bordered">
-                <div class="ledger-section-head">
-                  <span class="diagram-card-title">LIVE STATUS</span>
-                </div>
-                <div class="device-dissector-grid">
-                  <div class="dissect-row">
-                    <div class="dissect-lbl">COURIER</div>
-                    <div class="dissect-val bold" id="evDeviceOS">Alex M. · E-Bike</div>
-                    <div class="dissect-sub mono" id="evDeviceFormFactor">Battery 68%</div>
-                  </div>
-                  <div class="dissect-row" id="evDeviceHardwareBox">
-                    <div class="dissect-lbl">GPS</div>
-                    <div class="dissect-val bold" id="evDeviceCanvas">Stalled 11m</div>
-                    <div class="dissect-sub mono" id="evDeviceCanvasSub">Pier 14</div>
-                  </div>
-                  <div class="dissect-row">
-                    <div class="dissect-lbl">PARCEL</div>
-                    <div class="dissect-val mono" id="evDeviceFp">3 items · Cold</div>
-                    <div class="dissect-sub mono" id="evDeviceHistory">4°C Bag</div>
-                  </div>
-                  <div class="dissect-row">
-                    <div class="dissect-lbl">CONDITIONS</div>
-                    <div class="dissect-val" id="evNetProxy">Heavy Rain</div>
-                    <div class="dissect-sub mono text-danger" id="evDeviceTz">2.8 km · Stalled</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- BAND 4: 3-Step Journey + Active Triggers -->
-            <div class="dossier-band dossier-band-split-wide visual-bottom-row">
-              <div class="ledger-section">
-                <div class="ledger-section-head">
-                  <span class="diagram-card-title">ROUTE PROGRESS</span>
-                </div>
-                <div id="entityGraphContainer"></div>
-                <div class="timeline-list" id="evidenceTimelineList"></div>
-              </div>
-
-              <div class="ledger-section ledger-section-bordered">
-                <div class="ledger-section-head">
-                  <span class="diagram-card-title">ACTIVE ALERTS</span>
-                </div>
-                <div id="evidenceRulesList"></div>
-              </div>
-            </div>
-
-          </article>
-        </section>
-
-        <!-- Right Rail: 1-2 Tap Instant Actions -->
-        <aside class="split-decision-dock" aria-label="Quick Dispatch Actions">
-          <div class="decision-dock-head">
-            <h2 class="decision-dock-title">Quick Actions</h2>
-          </div>
-
-          <div class="score-dock-card">
-            <div class="score-dock-row">
-              <span class="score-dock-lbl">SUGGESTED</span>
-              <span class="score-dock-val mono" id="decisionScoreDisplay">91 / 100</span>
-            </div>
-            <div class="score-dock-recommendation text-danger" id="decisionRecommendation">REASSIGN COURIER</div>
-          </div>
-
-          <div class="decision-actions-stack">
-            <button class="btn-decision btn-freeze" id="btnActionFreeze">
-              <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-                REASSIGN COURIER
-              </span>
-              <span class="hotkey">R</span>
-            </button>
-            <button class="btn-decision btn-approve" id="btnActionApprove">
-              <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                APPROVE &amp; CLEAR
-              </span>
-              <span class="hotkey">A</span>
-            </button>
-
-            <div class="decision-secondary-label">MORE</div>
-
-            <button class="btn-decision btn-stepup" id="btnActionStepUp">
-              <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                PING CUSTOMER (OTP)
-              </span>
-              <span class="hotkey">V</span>
-            </button>
-            <button class="btn-decision btn-escalate" id="btnActionEscalate">
-              <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                ESCALATE TO LEAD
-              </span>
-            </button>
-            <button class="btn-decision btn-false-pos" id="btnActionFalsePositive">
-              <span class="btn-left">
-                <svg class="sentry-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                MARK ON TIME
-              </span>
-            </button>
-          </div>
-
-          <!-- 1-Tap Quick Reason Chips (Optional, No Long Essay!) -->
-          <div class="rationale-dock-box">
-            <span class="rationale-lbl">Quick Tag (Optional)</span>
-            <div class="tag-buttons-cloud">
-              <button class="tag-btn" data-tag="Traffic">Traffic</button>
-              <button class="tag-btn" data-tag="Weather">Weather</button>
-              <button class="tag-btn" data-tag="Pin Fixed">Pin Fixed</button>
-              <button class="tag-btn" data-tag="No Answer">No Answer</button>
-            </div>
-            <textarea class="analyst-note-textarea" id="analystNoteInput" aria-describedby="rationaleValidationMessage" placeholder="Optional short note..."></textarea>
-            <div class="rationale-validation-message" id="rationaleValidationMessage" role="status" aria-live="polite">1-tap actions ready.</div>
-          </div>
-
-          <!-- Clean 1-Click Confirm Panel -->
-          <div class="decision-confirm-panel" id="decisionConfirmPanel" hidden>
-            <div class="decision-confirm-eyebrow">CONFIRM ACTION</div>
-            <div class="decision-confirm-title" id="pendingDecisionTitle">Confirm action</div>
-            <div class="decision-confirm-impact" id="pendingDecisionImpact"></div>
-            <div class="decision-commit-error" id="decisionCommitError" role="alert" hidden></div>
-            <div class="decision-confirm-actions">
-              <button class="decision-confirm-btn secondary" id="btnCancelDecision" type="button">Cancel</button>
-              <button class="decision-confirm-btn primary" id="btnConfirmDecision" type="button">Confirm</button>
-            </div>
-          </div>
-
-          <div class="decision-safety-status" id="decisionSafetyStatus" role="status" aria-live="polite">
-            Ready · Press R, A, or V.
-          </div>
-
-          <div class="decision-audit-stamp">
-            Synced to Activity Log.
-          </div>
-        </aside>
-
+  <!-- Main Shell -->
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-identity">
+        <div class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+          <span class="crumb-muted">Overview</span>
+          <span class="crumb-dot">·</span>
+          <strong class="crumb-active">Dashboard</strong>
+        </div>
+        <h1 class="header-page-title" id="headerPageTitle">Shipment Overview</h1>
       </div>
-    </section>
 
-    <!-- VIEW 2: INCIDENTS -->
-    <section class="console-view secondary-view-container" id="view-cases">
-      <div class="view-header-row"><h2 class="view-heading">Incidents</h2></div>
-      <div class="data-table-wrapper"><table class="forensic-table"><tbody></tbody></table></div>
-    </section>
+      <div class="top-actions">
+        <div class="search-pill">
+          <span data-icon="search" data-icon-class="ic-sm"></span>
+          <input type="text" id="globalSearch" placeholder="Search ID, hub, carrier, SKU..." aria-label="Search">
+          <kbd>⌘/</kbd>
+        </div>
+        <button type="button" class="pill-cta-primary" id="btnNewShipmentTop">
+          <span data-icon="plus" data-icon-class="ic-sm"></span>
+          <span>New shipment</span>
+        </button>
+        <div class="header-icon-group">
+          <button type="button" class="circle-icon-btn" id="btnAlertsBell" title="Pending dispatch alerts" aria-label="Pending dispatch alerts">
+            <span data-icon="bell" data-icon-class="ic-sm"></span>
+            <span class="bell-dot" id="bellDot"></span>
+          </button>
+          <button type="button" class="circle-icon-btn" id="btnOpenAi" title="AI Logistics Assistant" aria-label="AI Logistics Assistant">
+            <span data-icon="sparkles" data-icon-class="ic-sm"></span>
+          </button>
+        </div>
+      </div>
+    </header>
 
-    <!-- VIEW 3: AUTO-RULES -->
-    <section class="console-view secondary-view-container" id="view-rules">
-      <div class="view-header-row"><h2 class="view-heading">Auto-Rules</h2></div>
-      <div class="rules-inventory-grid" id="rulesListContainer"></div>
-    </section>
+    <main class="stage" id="viewStage"></main>
 
-    <!-- VIEW 4: COURIERS -->
-    <section class="console-view secondary-view-container" id="view-customers">
-      <div class="view-header-row"><h2 class="view-heading">Couriers</h2></div>
-      <div class="data-table-wrapper"><table class="forensic-table"><tbody id="customersTableBody"></tbody></table></div>
-    </section>
+    <footer class="app-footer">SENTRY Shipment Management · Map data © OpenStreetMap contributors · Designed by Đỗ Anh Nghĩa.</footer>
+  </div>
 
-    <!-- VIEW 5: ANALYTICS -->
-    <section class="console-view secondary-view-container" id="view-analytics">
-      <div class="view-header-row"><h2 class="view-heading">Analytics</h2></div>
-      <div class="analytics-cards-grid" id="analyticsMetrics"></div>
-    </section>
+  <!-- Modal Host -->
+  <div class="modal-backdrop" id="modalHost" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- VIEW 6: ACTIVITY -->
-    <section class="console-view secondary-view-container" id="view-audit">
-      <div class="view-header-row"><h2 class="view-heading">Activity</h2></div>
-      <div class="data-table-wrapper"><table class="forensic-table"><tbody id="auditLogTableBody"></tbody></table></div>
-    </section>
-
-  </main>
-
-  <footer class="sentry-footer">Concept product designed by Đỗ Anh Nghĩa.</footer>
-
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="js/icons.js"></script>
   <script src="js/data.js"></script>
-  <script src="js/store.js"></script>
   <script src="js/visuals.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/secondary.js"></script>
-  <script src="js/accessibility.js"></script>
 </body>
 </html>
